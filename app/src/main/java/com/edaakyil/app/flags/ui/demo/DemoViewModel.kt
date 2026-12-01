@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.edaakyil.app.flags.data.network.MarsApi
+import com.edaakyil.app.flags.data.NetworkMarsPhotosRepository
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
@@ -41,7 +41,8 @@ class DemoViewModel : ViewModel() {
             // The demoUiState is a mutable state object that represents the status of the most recent web request.
             demoUiState = DemoUiState.Loading
             demoUiState = try {
-                val listResult = MarsApi.retrofitService.getPhotos()
+                val marsPhotosRepository = NetworkMarsPhotosRepository()
+                val listResult = marsPhotosRepository.getMarsPhotos()
 
                 DemoUiState.Success(
                     //photos = "Success: ${listResult.size} Mars photos retrieved"

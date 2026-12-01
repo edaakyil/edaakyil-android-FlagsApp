@@ -30,7 +30,7 @@ private val retrofit = Retrofit.Builder()
     .build()  // to create the Retrofit object
 
 // This interface defines how Retrofit talks to the web server using HTTP requests
-interface MarsApiService {
+interface IMarsApiService {
     // This function gets the response string from the web service
     // @GET annotation tells Retrofit that this is a GET request
     @GET("photos")
@@ -39,7 +39,7 @@ interface MarsApiService {
 
 // initialize the Retrofit service
 object MarsApi {
-    val retrofitService: MarsApiService by lazy {
-        retrofit.create(MarsApiService::class.java)
+    val retrofitService: IMarsApiService by lazy {
+        retrofit.create(IMarsApiService::class.java)
     }
 }
