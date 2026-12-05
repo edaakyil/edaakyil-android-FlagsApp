@@ -17,7 +17,7 @@ import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
-fun DemosApp() {
+fun DemoApp() {
     FlagsTheme {
         Surface(
             modifier = Modifier.fillMaxSize()
@@ -31,7 +31,7 @@ fun DemosApp() {
                 Surface(
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    val demoViewModel: DemoViewModel = viewModel()
+                    val demoViewModel: DemoViewModel = viewModel(factory = DemoViewModel.Factory)
 
                     DemoScreen(
                         demoUiState = demoViewModel.demoUiState,
