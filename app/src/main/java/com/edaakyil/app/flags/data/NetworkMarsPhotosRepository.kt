@@ -7,7 +7,9 @@ class NetworkMarsPhotosRepository(
     private val marsApiService: IMarsApiService
 ) : IMarsPhotosRepository {
     /**
-     * This function returns the data from calling MarsApi.retrofitService.getPhotos().
+     * Fetches list of MarsPhoto from marsApiService
+     *
+     * This function returns the data from calling IMarsApiService.getPhotos().
      */
     override suspend fun getMarsPhotos(): List<MarsPhoto> {
         // to retrieve data from marsApiService
