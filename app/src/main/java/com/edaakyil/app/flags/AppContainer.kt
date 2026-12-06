@@ -2,7 +2,7 @@ package com.edaakyil.app.flags
 
 import com.edaakyil.app.flags.data.IMarsPhotosRepository
 import com.edaakyil.app.flags.data.NetworkMarsPhotosRepository
-import com.edaakyil.app.flags.data.network.IMarsApiService
+import com.edaakyil.app.flags.data.network.IMarsPhotosApiService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -29,8 +29,8 @@ class DefaultAppContainer : IAppContainer {
     // initialize the Retrofit service
     // The private modifier is added because variable retrofitService is only used inside the class
     // by property marsPhotosRepository, so it does not need to be accessible outside the class.
-    private val retrofitService: IMarsApiService by lazy {
-        retrofit.create(IMarsApiService::class.java)
+    private val retrofitService: IMarsPhotosApiService by lazy {
+        retrofit.create(IMarsPhotosApiService::class.java)
     }
 
     override val marsPhotosRepository: IMarsPhotosRepository by lazy {

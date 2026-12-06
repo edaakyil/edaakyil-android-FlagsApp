@@ -43,7 +43,7 @@ class DemoViewModel(
      * Gets Mars photos information from the Mars API Retrofit service and updates the
      * [MarsPhoto] [List] [MutableList].
      */
-    fun getMarsPhotos() {
+    private fun getMarsPhotos() {
         // launch the coroutine using viewModelScope.launch
         viewModelScope.launch {
             // The demoUiState is a mutable state object that represents the status of the most recent web request.

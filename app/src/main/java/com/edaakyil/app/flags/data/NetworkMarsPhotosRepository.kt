@@ -1,10 +1,10 @@
 package com.edaakyil.app.flags.data
 
-import com.edaakyil.app.flags.data.network.IMarsApiService
+import com.edaakyil.app.flags.data.network.IMarsPhotosApiService
 import com.edaakyil.app.flags.model.MarsPhoto
 
 class NetworkMarsPhotosRepository(
-    private val marsApiService: IMarsApiService
+    private val marsApiService: IMarsPhotosApiService
 ) : IMarsPhotosRepository {
     /**
      * Fetches list of MarsPhoto from marsApiService
