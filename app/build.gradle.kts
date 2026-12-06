@@ -37,6 +37,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "API_USERNAME", "\"$apiUsername\"")
+        buildConfigField("String", "MARS_PHOTOS_BASE_URL", "\"https://android-kotlin-fun-mars-server.appspot.com/\"")
     }
 
     buildTypes {

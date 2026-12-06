@@ -1,5 +1,6 @@
 package com.edaakyil.app.flags.data.di
 
+import com.edaakyil.app.flags.BuildConfig.MARS_PHOTOS_BASE_URL
 import com.edaakyil.app.flags.data.network.IMarsPhotosApiService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
@@ -11,18 +12,18 @@ import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
 import javax.inject.Singleton
 
-private const val MARS_PHOTOS_BASE_URL = "https://android-kotlin-fun-mars-server.appspot.com"
-
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-    private val json = Json {
+    @Provides
+    @Singleton
+    fun provideJson(): Json = Json {
         ignoreUnknownKeys = true
     }
 
     @Provides
     @Singleton
-    fun provideMarsPhotosApiService(): IMarsPhotosApiService {
+    fun provideMarsPhotosApiService(json: Json): IMarsPhotosApiService {
         val retrofit =  Retrofit.Builder()
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .baseUrl(MARS_PHOTOS_BASE_URL)
