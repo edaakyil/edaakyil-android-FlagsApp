@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
@@ -31,10 +31,10 @@ fun DemoApp() {
                 Surface(
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    val demoViewModel: DemoViewModel = viewModel(factory = DemoViewModel.Factory)
+                    val viewModel: DemoViewModel = hiltViewModel()
 
                     DemoScreen(
-                        demoUiState = demoViewModel.demoUiState,
+                        demoUiState = viewModel.demoUiState,
                         contentPadding = it
                     )
                 }

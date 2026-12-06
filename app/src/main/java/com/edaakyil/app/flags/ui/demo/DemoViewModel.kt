@@ -4,16 +4,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.edaakyil.app.flags.FlagsApplication
 import com.edaakyil.app.flags.data.IMarsPhotosRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
+import javax.inject.Inject
 
 /**
  * UI state for the Home screen
@@ -24,7 +21,8 @@ sealed interface DemoUiState {
     object Loading : DemoUiState
 }
 
-class DemoViewModel(
+@HiltViewModel
+class DemoViewModel @Inject constructor(
     // the ViewModel can call the repository object to retrieve Mars data
     private val marsPhotosRepository: IMarsPhotosRepository  // Add repository to ViewModel
 ) : ViewModel() {
@@ -39,10 +37,6 @@ class DemoViewModel(
         getMarsPhotos()
     }
 
-    /**
-     * Gets Mars photos information from the Mars API Retrofit service and updates the
-     * [MarsPhoto] [List] [MutableList].
-     */
     private fun getMarsPhotos() {
         // launch the coroutine using viewModelScope.launch
         viewModelScope.launch {
@@ -51,24 +45,11 @@ class DemoViewModel(
             demoUiState = try {
                 val listResult = marsPhotosRepository.getMarsPhotos()
 
-                DemoUiState.Success(
-                    //photos = "Success: ${listResult.size} Mars photos retrieved"
-                    photos = listResult.toString()
-                )
+                DemoUiState.Success(photos = listResult.toString())
             } catch (e: IOException) {
                 DemoUiState.Error
             } catch (e: HttpException) {
                 DemoUiState.Error
-            }
-        }
-    }
-
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = (this[APPLICATION_KEY] as FlagsApplication)
-                val marsPhotosRepository = application.container.marsPhotosRepository
-                DemoViewModel(marsPhotosRepository = marsPhotosRepository)
             }
         }
     }

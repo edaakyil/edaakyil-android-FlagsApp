@@ -2,8 +2,9 @@ package com.edaakyil.app.flags.data
 
 import com.edaakyil.app.flags.data.network.IMarsPhotosApiService
 import com.edaakyil.app.flags.model.MarsPhoto
+import javax.inject.Inject
 
-class NetworkMarsPhotosRepository(
+class NetworkMarsPhotosRepository @Inject constructor(
     private val marsApiService: IMarsPhotosApiService
 ) : IMarsPhotosRepository {
     /**
