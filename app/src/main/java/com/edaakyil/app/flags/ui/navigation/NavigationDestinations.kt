@@ -27,8 +27,7 @@ val navigationBarDestinations = listOf(
     InterestsDestination,
     SearchDestination,
     QuizMenuDestination,
-    SettingsDestination,
-    InfoDestination
+    SettingsDestination
 )
 
 interface NavigationDestination {

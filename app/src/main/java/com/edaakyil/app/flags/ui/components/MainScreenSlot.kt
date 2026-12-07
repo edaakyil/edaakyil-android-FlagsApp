@@ -1,23 +1,28 @@
 package com.edaakyil.app.flags.ui.components
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.zIndex
 import com.edaakyil.app.flags.ui.home.HomeScreen
 import com.edaakyil.app.flags.ui.navigation.HomeDestination
 import com.edaakyil.app.flags.ui.navigation.NavigationBarDestination
@@ -33,6 +38,10 @@ fun MainScreenSlot(
     content: @Composable () -> Unit
 ) {
     var isNavigationRailVisible by rememberSaveable { mutableStateOf(false) }
+
+    BackHandler(enabled = isNavigationRailVisible) {
+        isNavigationRailVisible = false
+    }
 
     Scaffold(
         modifier = modifier,
@@ -50,39 +59,37 @@ fun MainScreenSlot(
                 .padding(innerPadding)
                 .fillMaxSize()
         ) {
-            if (isNavigationRailVisible) {
-                AnimatedVisibility(
-                    visible = isNavigationRailVisible,
-                    enter = slideInHorizontally(initialOffsetX = { -it }),
-                    exit = slideOutHorizontally(targetOffsetX = { -it }),
-                    modifier = Modifier.zIndex(2f)
-                ) {
+            content()
+
+            AnimatedVisibility(
+                visible = isNavigationRailVisible,
+                enter = slideInHorizontally(initialOffsetX = { -it }),
+                exit = slideOutHorizontally(targetOffsetX = { -it }),
+            ) {
+                Row(modifier = Modifier.fillMaxSize()) {
                     AppNavRail(
                         allDestinations = navigationBarDestinations,
                         currentDestination = currentDestination,
                         onTabSelected = {
-                            isNavigationRailVisible = !isNavigationRailVisible
+                            isNavigationRailVisible = false
                             onNavigationItemSelected(it)
-                        },
-                        modifier = Modifier.zIndex(1f)
+                        }
                     )
 
                     Spacer(
                         modifier = Modifier
-                            .fillMaxSize()
+                            .weight(1f)
+                            .fillMaxHeight()
                             .background(Color(0x66000000))
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null
+                            ) {
+                                isNavigationRailVisible = false
+                            }
                     )
                 }
             }
-
-            content()
-
-            //Surface(
-            //    color = Color.Red,
-            //    modifier = Modifier.fillMaxSize()
-            //) {
-            //    content()
-            //}
         }
     }
 }

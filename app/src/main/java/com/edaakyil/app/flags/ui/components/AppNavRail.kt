@@ -38,9 +38,9 @@ fun AppNavRail(
         HorizontalDivider()
 
         allDestinations.forEach {
-            if (it == InfoDestination) {
-                HorizontalDivider()
-            }
+            //if (it == InfoDestination) {
+            //    HorizontalDivider()
+            //}
 
             val selected = it.route == currentDestination.route
 
@@ -57,6 +57,21 @@ fun AppNavRail(
                 }
             )
         }
+
+        HorizontalDivider()
+
+        NavigationRailItem(
+            selected = InfoDestination.route == currentDestination.route,
+            alwaysShowLabel = false,
+            onClick = { onTabSelected(InfoDestination) },
+            label = { Text(stringResource(InfoDestination.titleResId)) },
+            icon = {
+                Icon(
+                    painter = painterResource(if (InfoDestination.route == currentDestination.route) InfoDestination.filledIconRes else InfoDestination.outlineIconRes),
+                    contentDescription = stringResource(InfoDestination.titleResId)
+                )
+            }
+        )
     }
 }
 
