@@ -40,7 +40,7 @@ fun DetailsDialogElement(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
             )
         ) {
-            Column() {
+            Column {
                 Image(
                     painter = painterResource(country.flagResId),
                     contentDescription = country.name,
