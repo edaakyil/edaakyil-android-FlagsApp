@@ -17,12 +17,13 @@ import com.edaakyil.app.flags.R
 //    const val ABOUT_ME_ROUTE = "aboutMe"
 //}
 
-val navigationBottomBarDestinations = listOf(
+val bottomBarNavigationDestinations = listOf(
     HomeDestination,
     InterestsDestination,
     QuizMenuDestination
 )
-val navigationBarDestinations = listOf(
+
+val destinations = listOf(
     HomeDestination,
     InterestsDestination,
     SearchDestination,
@@ -33,53 +34,44 @@ val navigationBarDestinations = listOf(
 interface NavigationDestination {
     val route: String
     val titleResId: Int
+    val iconResId: Int?
+        get() = null
 }
 
-sealed interface NavigationBarDestination : NavigationDestination {
-    val outlineIconRes: Int
-    val filledIconRes: Int
-}
-
-data object HomeDestination : NavigationBarDestination {
+data object HomeDestination : NavigationDestination {
     override val route = "home"
     override val titleResId = R.string.home_title
-    override val outlineIconRes = R.drawable.home
-    override val filledIconRes = R.drawable.home_filled
+    override val iconResId = R.drawable.home
 }
 
-data object InterestsDestination : NavigationBarDestination {
+data object InterestsDestination : NavigationDestination {
     override val route = "interests"
     override val titleResId = R.string.interests_title
-    override val outlineIconRes = R.drawable.list_alt
-    override val filledIconRes = R.drawable.list_alt_filled
+    override val iconResId = R.drawable.list_alt
 }
 
-data object SearchDestination : NavigationBarDestination {
+data object SearchDestination : NavigationDestination {
     override val route = "search"
     override val titleResId = R.string.search_title
-    override val outlineIconRes = R.drawable.search
-    override val filledIconRes = R.drawable.search
+    override val iconResId = R.drawable.search
 }
 
-data object SettingsDestination : NavigationBarDestination {
+data object SettingsDestination : NavigationDestination {
     override val route = "settings"
     override val titleResId = R.string.settings_title
-    override val outlineIconRes = R.drawable.settings
-    override val filledIconRes = R.drawable.settings_filled
+    override val iconResId = R.drawable.settings
 }
 
-data object InfoDestination : NavigationBarDestination {
+data object InfoDestination : NavigationDestination {
     override val route = "info"
     override val titleResId = R.string.info_title
-    override val outlineIconRes = R.drawable.info
-    override val filledIconRes = R.drawable.info_filled
+    override val iconResId = R.drawable.info
 }
 
-data object QuizMenuDestination : NavigationBarDestination {
+data object QuizMenuDestination : NavigationDestination {
     override val route = "quizMenu"
     override val titleResId = R.string.quiz_menu_title
-    override val outlineIconRes = R.drawable.quiz
-    override val filledIconRes = R.drawable.quiz_filled
+    override val iconResId = R.drawable.quiz
 }
 
 data object QuizDestination : NavigationDestination {

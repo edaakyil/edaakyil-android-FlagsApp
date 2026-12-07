@@ -10,15 +10,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.edaakyil.app.flags.ui.navigation.HomeDestination
-import com.edaakyil.app.flags.ui.navigation.NavigationBarDestination
-import com.edaakyil.app.flags.ui.navigation.navigationBottomBarDestinations
+import com.edaakyil.app.flags.ui.navigation.NavigationDestination
+import com.edaakyil.app.flags.ui.navigation.bottomBarNavigationDestinations
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
 fun FlagsBottomNavigation(
-    allBarDestinations: List<NavigationBarDestination>,
-    currentDestination: NavigationBarDestination,
-    onTabSelected: (NavigationBarDestination) -> Unit, // Parameter may be String
+    allBarDestinations: List<NavigationDestination>,
+    currentDestination: NavigationDestination,
+    onTabSelected: (NavigationDestination) -> Unit, // Parameter may be String
     modifier: Modifier = Modifier
 ) {
     // It may be BottomNavigation build-in composable function
@@ -32,7 +32,7 @@ fun FlagsBottomNavigation(
                 onClick = { onTabSelected(it) },
                 icon = {
                     Icon(
-                        painter = painterResource(if (selected) it.filledIconRes else it.outlineIconRes),
+                        painter = painterResource(it.iconResId!!),
                         contentDescription = stringResource(it.titleResId)
                     )
                 },
@@ -47,7 +47,7 @@ fun FlagsBottomNavigation(
 private fun FlagsBottomNavigationPreview() {
     FlagsTheme {
         FlagsBottomNavigation(
-            allBarDestinations = navigationBottomBarDestinations,
+            allBarDestinations = bottomBarNavigationDestinations,
             currentDestination = HomeDestination,
             onTabSelected = {}
         )

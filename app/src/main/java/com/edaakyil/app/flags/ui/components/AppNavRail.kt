@@ -15,15 +15,15 @@ import androidx.compose.ui.unit.dp
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.ui.navigation.HomeDestination
 import com.edaakyil.app.flags.ui.navigation.InfoDestination
-import com.edaakyil.app.flags.ui.navigation.NavigationBarDestination
-import com.edaakyil.app.flags.ui.navigation.navigationBarDestinations
+import com.edaakyil.app.flags.ui.navigation.NavigationDestination
+import com.edaakyil.app.flags.ui.navigation.destinations
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
 fun AppNavRail(
-    allDestinations: List<NavigationBarDestination>,
-    currentDestination: NavigationBarDestination,
-    onTabSelected: (NavigationBarDestination) -> Unit, // Parameter may be String
+    allDestinations: List<NavigationDestination>,
+    currentDestination: NavigationDestination,
+    onTabSelected: (NavigationDestination) -> Unit, // Parameter may be String
     modifier: Modifier = Modifier
 ) {
     NavigationRail(
@@ -51,7 +51,7 @@ fun AppNavRail(
                 label = { Text(stringResource(it.titleResId)) },
                 icon = {
                     Icon(
-                        painter = painterResource(if (selected) it.filledIconRes else it.outlineIconRes),
+                        painter = painterResource(it.iconResId!!),
                         contentDescription = stringResource(it.titleResId)
                     )
                 }
@@ -67,7 +67,7 @@ fun AppNavRail(
             label = { Text(stringResource(InfoDestination.titleResId)) },
             icon = {
                 Icon(
-                    painter = painterResource(if (InfoDestination.route == currentDestination.route) InfoDestination.filledIconRes else InfoDestination.outlineIconRes),
+                    painter = painterResource(InfoDestination.iconResId),
                     contentDescription = stringResource(InfoDestination.titleResId)
                 )
             }
@@ -80,7 +80,7 @@ fun AppNavRail(
 fun AppNavRailPreview() {
     FlagsTheme {
         AppNavRail(
-            allDestinations = navigationBarDestinations,
+            allDestinations = destinations,
             currentDestination = HomeDestination,
             onTabSelected = {}
         )

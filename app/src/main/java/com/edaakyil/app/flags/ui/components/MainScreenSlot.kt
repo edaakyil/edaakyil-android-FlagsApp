@@ -25,15 +25,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import com.edaakyil.app.flags.ui.home.HomeScreen
 import com.edaakyil.app.flags.ui.navigation.HomeDestination
-import com.edaakyil.app.flags.ui.navigation.NavigationBarDestination
-import com.edaakyil.app.flags.ui.navigation.navigationBarDestinations
-import com.edaakyil.app.flags.ui.navigation.navigationBottomBarDestinations
+import com.edaakyil.app.flags.ui.navigation.NavigationDestination
+import com.edaakyil.app.flags.ui.navigation.destinations
+import com.edaakyil.app.flags.ui.navigation.bottomBarNavigationDestinations
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
 fun MainScreenSlot(
-    currentDestination: NavigationBarDestination,
-    onNavigationItemSelected: (NavigationBarDestination) -> Unit, // Parameter may be String
+    currentDestination: NavigationDestination,
+    onNavigationItemSelected: (NavigationDestination) -> Unit, // Parameter may be String
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
@@ -46,9 +46,9 @@ fun MainScreenSlot(
     Scaffold(
         modifier = modifier,
         topBar = { FlagsTopBar({ isNavigationRailVisible = !isNavigationRailVisible }) },
-        bottomBar =  {
+        bottomBar = {
             FlagsBottomNavigation(
-                allBarDestinations = navigationBottomBarDestinations,
+                allBarDestinations = bottomBarNavigationDestinations,
                 currentDestination = currentDestination,
                 onTabSelected = onNavigationItemSelected
             )
@@ -68,7 +68,7 @@ fun MainScreenSlot(
             ) {
                 Row(modifier = Modifier.fillMaxSize()) {
                     AppNavRail(
-                        allDestinations = navigationBarDestinations,
+                        allDestinations = destinations,
                         currentDestination = currentDestination,
                         onTabSelected = {
                             isNavigationRailVisible = false
