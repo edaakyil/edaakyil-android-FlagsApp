@@ -1,7 +1,9 @@
 package com.edaakyil.app.flags.ui.details
 
+import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,9 +15,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,6 +46,7 @@ import com.edaakyil.app.flags.data.ContinentsData
 import com.edaakyil.app.flags.model.Country
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 import com.edaakyil.app.flags.ui.theme.bottomShadow
+import com.edaakyil.app.flags.ui.util.rememberTextToSpeech
 
 @Composable
 fun DetailsScreen(
@@ -52,6 +57,7 @@ fun DetailsScreen(
     val countries = continent.countries.toList()
     var openDetailsDialog by rememberSaveable { mutableStateOf(false) }
     var selectedCountryIndex by rememberSaveable { mutableIntStateOf(0) }
+    val tts = rememberTextToSpeech(languageTag = "en")
 
     Column(
         modifier = modifier,
@@ -72,7 +78,7 @@ fun DetailsScreen(
                 fontWeight = FontWeight.SemiBold,
                 fontStyle = FontStyle.Italic,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 24.dp, bottom = 8.dp)
+                modifier = Modifier.padding(top = 36.dp, bottom = 24.dp)
             )
         }
 
@@ -83,6 +89,22 @@ fun DetailsScreen(
             onImageClicked = { index ->
                 selectedCountryIndex = index
                 openDetailsDialog = !openDetailsDialog
+            },
+            onCountryNameRead = { text ->
+                tts?.speak(
+                    text,
+                    TextToSpeech.QUEUE_FLUSH,
+                    null,
+                    text
+                )
+            },
+            onCapitalNameRead = { text ->
+                tts?.speak(
+                    text,
+                    TextToSpeech.QUEUE_FLUSH,
+                    null,
+                    text
+                )
             },
             modifier = Modifier.weight(1f)
         )
@@ -100,6 +122,8 @@ fun DetailsScreen(
 fun DetailsList(
     countriesList: List<Country>,
     onImageClicked: (Int) -> Unit,
+    onCountryNameRead: (String) -> Unit,
+    onCapitalNameRead: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -110,8 +134,10 @@ fun DetailsList(
         itemsIndexed(countriesList) { index, country ->
             CountryDetailsCard(
                 country = country,
+                onCountryNameRead = { onCountryNameRead(country.nameCommon) },
+                onCapitalNameRead = { onCapitalNameRead(country.capital ?: "_") },
                 onImageClicked = { onImageClicked(index) },
-                modifier = Modifier.fillMaxHeight()
+                modifier = Modifier.wrapContentHeight()
             )
 
             if (index < countriesList.lastIndex) {
@@ -128,6 +154,8 @@ fun DetailsList(
 private fun CountryDetailsCard(
     country: Country,
     onImageClicked: () -> Unit,
+    onCountryNameRead: () -> Unit,
+    onCapitalNameRead: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -135,8 +163,8 @@ private fun CountryDetailsCard(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Image(
-            painter = painterResource(country.flagResId),
-            contentDescription = country.name,
+            painter = painterResource(country.flagIconResId ?: R.drawable.broken_image),
+            contentDescription = country.nameCommon,
             modifier = Modifier
                 .size(80.dp)
                 .clickable(
@@ -145,29 +173,61 @@ private fun CountryDetailsCard(
                 )
         )
 
-        Spacer(Modifier.width(16.dp))
+        Spacer(Modifier.width(24.dp))
 
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(),
+            modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.Start
         ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier
+                    .padding(all = 4.dp)
+                    .clickable(
+                        role = Role.Tab,
+                        onClick = onCountryNameRead
+                    )
+            ) {
+                Text(
+                    text = country.nameCommon,
+                    style = MaterialTheme.typography.headlineSmall,
+                    //fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFF242127)
+                )
 
-            Text(
-                text = country.name,
-                style = MaterialTheme.typography.headlineSmall,
-                //fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF242127)
-            )
+                Icon(
+                    painter = painterResource(R.drawable.volume_up),
+                    contentDescription = stringResource(R.string.speech_icon)
+                )
+            }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            //Spacer(modifier = Modifier.height(4.dp))
 
-            Text(
-                text = stringResource(R.string.capital, country.capital),
-                style = MaterialTheme.typography.bodyLarge,
-                color = Color(0xFF514A55)
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier
+                    .padding(all = 4.dp)
+                    .clickable(
+                        role = Role.Tab,
+                        onClick = onCapitalNameRead
+                    )
+            ) {
+                Text(
+                    text = stringResource(R.string.capital, country.capital ?: "_"),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color(0xFF514A55)
+                )
+
+                Icon(
+                    painter = painterResource(R.drawable.volume_up),
+                    contentDescription = stringResource(R.string.speech_icon),
+                    tint = Color(0xFF514A55),
+                    modifier = Modifier.size(16.dp)
+                        //.animateIcon()
+                )
+            }
         }
     }
 }

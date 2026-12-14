@@ -88,7 +88,7 @@ fun FlagsQuizScreen(
             QuestionCard(
                 flagCount = uiState.currentFlagCount,
                 isStarted = false,
-                flagResId = uiState.currentCountry.flagResId,
+                flagResId = uiState.currentCountry.flagIconResId ?: R.drawable.broken_image,
                 onStarIconClicked = {},
             )
 

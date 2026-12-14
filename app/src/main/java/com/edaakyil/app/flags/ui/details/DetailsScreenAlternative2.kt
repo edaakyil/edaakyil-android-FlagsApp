@@ -28,16 +28,16 @@ fun DetailsScreenAlternative2(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Image(
-                painter = painterResource(country.flagResId),
-                contentDescription = country.name
+                painter = painterResource(country.flagIconResId ?: R.drawable.broken_image),
+                contentDescription = country.nameCommon
             )
 
             Text(
-                text = country.name
+                text = country.nameCommon
             )
 
             Text(
-                text = stringResource(R.string.capital, country.capital)
+                text = stringResource(R.string.capital, country.capital ?: "_")
             )
         }
     }

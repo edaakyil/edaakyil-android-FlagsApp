@@ -48,11 +48,11 @@ class FlagsQuizViewModel @Inject constructor(handle: SavedStateHandle) : ViewMod
 
     private fun specifyOptions(country: Country): Set<String> {
         val randomThree = countries
-            .filter { it.id != country.id }
+            .filter { it.alpha2 != country.alpha2 }
             .shuffled()
             .take(3)
 
-        return (randomThree + country).shuffled().map { it.name }.toSet()
+        return (randomThree + country).shuffled().map { it.nameCommon }.toSet()
     }
 
     private fun updateQuizState(updatedScore: Int) {
@@ -99,7 +99,7 @@ class FlagsQuizViewModel @Inject constructor(handle: SavedStateHandle) : ViewMod
      * Increases the score accordingly.
      */
     fun checkUserGuess() {
-        if (userGuess.equals(selectedCountry.name, ignoreCase = true)) {
+        if (userGuess.equals(selectedCountry.nameCommon, ignoreCase = true)) {
             val updatedScore = _uiState.value.score.plus(10)
             updateQuizState(updatedScore)
         } else {

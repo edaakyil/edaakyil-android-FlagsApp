@@ -10,6 +10,7 @@
     <string name="submit">Submit</string>
     <string name="forward">Forward</string>
     <string name="star_icon">Star Icon</string>
+    <string name="speech_icon">Speech Icon</string>
     <string name="hamburger_menu">Hamburger Menu</string>
     <string name="number_of_countries">%d Countries</string>
 

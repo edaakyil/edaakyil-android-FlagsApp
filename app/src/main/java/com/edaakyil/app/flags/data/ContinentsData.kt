@@ -5,13 +5,13 @@ import com.edaakyil.app.flags.model.Continent
 
 object ContinentsData {
     val continentsList = listOf(
-        Continent(id = 1, name = "North America", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries),
-        Continent(id = 2, name = "South America", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries),
-        Continent(id = 3, name = "Europe", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries),
-        Continent(id = 4, name = "Asia", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries),
-        Continent(id = 5, name = "Africa", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries),
-        Continent(id = 6, name = "Australia", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries),
-        Continent(id = 7, name = "Antarctica", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries)
+        Continent(continentCode = "NA", name = "North America", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries.toList()),
+        Continent(continentCode = "SA", name = "South America", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries.toList()),
+        Continent(continentCode = "EU", name = "Europe", imageResId = R.drawable.africa_continent, countries = CountriesData.europeCountries.toList()),
+        Continent(continentCode = "AS", name = "Asia", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries.toList()),
+        Continent(continentCode = "AF", name = "Africa", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries.toList()),
+        Continent(continentCode = "OC", name = "Oceania", imageResId = R.drawable.africa_continent, countries = CountriesData.oceaniaCountries.toList()),
+        Continent(continentCode = "AN", "Antarctica", imageResId = R.drawable.africa_continent, countries = CountriesData.southAmericaCountries.toList())
     )
 
     fun getContinent(continentName: String): Continent = continentsList.find { it.name == continentName } ?: continentsList[0]

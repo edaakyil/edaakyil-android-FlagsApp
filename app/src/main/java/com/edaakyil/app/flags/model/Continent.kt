@@ -5,8 +5,8 @@ import androidx.compose.runtime.Immutable
 
 @Immutable
 data class Continent(
-    val id: Int,
+    val continentCode: String,
     val name: String,
     @DrawableRes val imageResId: Int,
-    val countries: Set<Country>
+    val countries: List<Country>
 )

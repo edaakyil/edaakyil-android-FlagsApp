@@ -42,8 +42,8 @@ fun DetailsDialogElement(
         ) {
             Column {
                 Image(
-                    painter = painterResource(country.flagResId),
-                    contentDescription = country.name,
+                    painter = painterResource(country.flagIconResId ?: R.drawable.broken_image),
+                    contentDescription = country.nameCommon,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -54,7 +54,7 @@ fun DetailsDialogElement(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    text = country.name,
+                    text = country.nameCommon,
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 24.dp)
@@ -63,7 +63,7 @@ fun DetailsDialogElement(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = country.capital,
+                    text = country.capital ?: "_",
                     style = MaterialTheme.typography.bodyLarge,
                     fontStyle = FontStyle.Italic,
                     color = Color(0xFF514A55),
@@ -79,9 +79,28 @@ fun DetailsDialogElement(
 @Preview(device = PIXEL_XL, showSystemUi = true)
 @Composable
 private fun DetailsDialogElementPreview() {
+    val country = Country(
+        alpha2 = "AR",
+        alpha3 = "ARG",
+        nameCommon = "Argentina",
+        nameOfficial = "Argentine Republic",
+        capital = "Buenos Aires",
+        officialLanguage = "Spanish",
+        isSovereignState = true,
+        currency = "ARS",
+        totalArea = 2780400.0,
+        callingCode = "+54",
+        timezone = "UTC-03:00",
+        flagPngUrl = "",
+        flagSvgUrl = "",
+        flagIconResId = 0,
+        continentCode = "SA",
+        memberOfOrganizationCodes = listOf("UN", "G20", "OAS")
+    )
+
     FlagsTheme {
         DetailsDialogElement(
-            country = Country(id = 1, name = "Argentina", capital = "Buenos Aires", flagResId = R.drawable.flag_of_argentina_svg),
+            country = country,
             onDismissRequest = {}
         )
     }

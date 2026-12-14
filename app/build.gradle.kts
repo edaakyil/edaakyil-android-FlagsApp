@@ -12,7 +12,7 @@ val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
 
     if (file.exists()) {
-        file.inputStream().use { load(it) }
+        file.inputStream().use { load(it) } // file.inputStream()..use(::load)
     }
 }
 
@@ -36,7 +36,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        buildConfigField("String", "API_USERNAME", "\"$apiUsername\"")
+        buildConfigField(type = "String", name = "API_USERNAME", value = "\"$apiUsername\"")
+        buildConfigField("String", "RESTCOUNTRIES_API_KEY", "\"${localProperties.getProperty("RESTCOUNTRIES_API_KEY", "")}\"")
     }
 
     buildTypes {
@@ -97,10 +98,10 @@ dependencies {
     implementation(libs.retrofit)
     // Retrofit with Gson Converter
     //implementation("com.squareup.retrofit2:converter-gson:3.0.0")
-    // Kotlin serialization
-    implementation(libs.kotlinx.serialization.json)
     // Retrofit with Kotlin serialization Converter
     implementation(libs.retrofit2.kotlinx.serialization.converter)
+    // Kotlin serialization
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
     // For Gson
     //implementation("com.google.code.gson:gson:2.15.0")
@@ -108,8 +109,8 @@ dependencies {
     // For Coil
     //implementation("io.coil-kt:coil-compose:2.4.0")
     implementation(libs.coil.compose)
-    implementation(libs.coil.svg)
-    implementation(libs.coil.network.okhttp)
+    //implementation(libs.coil.svg)  // It will be opened if necessary
+    //implementation(libs.coil.network.okhttp)   // It will be opened if necessary
 
     // The local test dependencies
     testImplementation(libs.junit)
