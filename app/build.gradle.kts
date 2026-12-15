@@ -115,4 +115,9 @@ dependencies {
     // The local test dependencies
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+
+    // For Room
+    implementation(libs.androidx.room3.runtime)
+    ksp(libs.androidx.room3.compiler)
+
 }
