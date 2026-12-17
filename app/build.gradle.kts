@@ -109,7 +109,7 @@ dependencies {
     // For Coil
     //implementation("io.coil-kt:coil-compose:2.4.0")
     implementation(libs.coil.compose)
-    //implementation(libs.coil.svg)  // It will be opened if necessary
+    implementation(libs.coil.svg)  // It will be opened if necessary
     //implementation(libs.coil.network.okhttp)   // It will be opened if necessary
 
     // The local test dependencies

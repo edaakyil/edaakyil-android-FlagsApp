@@ -1,0 +1,27 @@
+package com.edaakyil.app.flags.data
+
+import com.edaakyil.app.flags.model.Continent
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class ContinentRepository @Inject constructor() {
+    val continents: List<Continent> = listOf(
+        Continent(code = "NA", name = "North America", image = "africa_continent.png", countOfCountry = 42),
+        Continent(code = "SA", name = "South America", image = "africa_continent.png", countOfCountry = 14),
+        Continent(code = "EU", name = "Europe", image = "africa_continent.png", countOfCountry = 52),
+        Continent(code = "AS", name = "Asia", image = "africa_continent.png", countOfCountry = 52),
+        Continent(code = "AF", name = "Africa", image = "africa_continent.png", countOfCountry = 58),
+        Continent(code = "OC", name = "Oceania", image = "africa_continent.png", countOfCountry = 28),
+        Continent(code = "AN", name = "Antarctica", image = "africa_continent.png", countOfCountry = 4),
+    )
+
+    fun getNameByCode(code: String): String? =
+        continents.firstOrNull { it.code == code }?.name
+
+    fun getContinentByCode(code: String): Continent? =
+        continents.firstOrNull { it.code == code }
+}
+
+val Continent.imageUri: String
+    get() = image.let { "$ASSET_IMAGES_ROOT/continents/$it"}

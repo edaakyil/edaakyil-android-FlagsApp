@@ -1,0 +1,7749 @@
+{
+  "schemaVersion": 3,
+  "data": [
+    {
+      "country_codes": {
+        "alpha2": "AF",
+        "alpha3": "AFG"
+      },
+      "names": {
+        "common": "Afghanistan",
+        "official": "Islamic Republic of Afghanistan"
+      },
+      "continent_code": "AS",
+      "capital": "Kabul",
+      "calling_code": "+93",
+      "currency": "AFN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 652230.0,
+      "timezone": "UTC+04:30",
+      "official_language": "Pashto",
+      "independent": true,
+      "highest_point": {
+        "name": "Noshak",
+        "height": 7492.0
+      },
+      "lowest_point": {
+        "name": "Amu Darya",
+        "height": 258.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AL",
+        "alpha3": "ALB"
+      },
+      "names": {
+        "common": "Albania",
+        "official": "Republic of Albania"
+      },
+      "continent_code": "EU",
+      "capital": "Tirana",
+      "calling_code": "+355",
+      "currency": "ALL",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 28748.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Albanian",
+      "independent": true,
+      "highest_point": {
+        "name": "Maja Jezercë",
+        "height": 2694.0
+      },
+      "lowest_point": {
+        "name": "Adriatic Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "DZ",
+        "alpha3": "DZA"
+      },
+      "names": {
+        "common": "Algeria",
+        "official": "People's Democratic Republic of Algeria"
+      },
+      "continent_code": "AF",
+      "capital": "Algiers",
+      "calling_code": "+213",
+      "currency": "DZD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2381741.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Tahat",
+        "height": 2908.0
+      },
+      "lowest_point": {
+        "name": "Chott Melrhir",
+        "height": -40.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AS",
+        "alpha3": "ASM"
+      },
+      "names": {
+        "common": "American Samoa",
+        "official": "American Samoa"
+      },
+      "continent_code": "OC",
+      "capital": "Pago Pago",
+      "calling_code": "+1684",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 199.0,
+      "timezone": "UTC-11:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Lata Mountain",
+        "height": 966.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AD",
+        "alpha3": "AND"
+      },
+      "names": {
+        "common": "Andorra",
+        "official": "Principality of Andorra"
+      },
+      "continent_code": "EU",
+      "capital": "Andorra la Vella",
+      "calling_code": "+376",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 468.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Catalan",
+      "independent": true,
+      "highest_point": {
+        "name": "Coma Pedrosa",
+        "height": 2942.0
+      },
+      "lowest_point": {
+        "name": "Riu Runer",
+        "height": 840.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AO",
+        "alpha3": "AGO"
+      },
+      "names": {
+        "common": "Angola",
+        "official": "Republic of Angola"
+      },
+      "continent_code": "AF",
+      "capital": "Luanda",
+      "calling_code": "+244",
+      "currency": "AOA",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1246700.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Portuguese",
+      "independent": true,
+      "highest_point": {
+        "name": "Morro de Moco",
+        "height": 2620.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AI",
+        "alpha3": "AIA"
+      },
+      "names": {
+        "common": "Anguilla",
+        "official": "Anguilla"
+      },
+      "continent_code": "NA",
+      "capital": "The Valley",
+      "calling_code": "+1264",
+      "currency": "XCD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 91.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Crocus Hill",
+        "height": 65.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AQ",
+        "alpha3": "ATA"
+      },
+      "names": {
+        "common": "Antarctica",
+        "official": "Antarctica"
+      },
+      "continent_code": "AN",
+      "capital": null,
+      "calling_code": "+672",
+      "currency": null,
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 14000000.0,
+      "timezone": null,
+      "official_language": null,
+      "independent": false,
+      "highest_point": {
+        "name": "Vinson Massif",
+        "height": 4892.0
+      },
+      "lowest_point": {
+        "name": "Bentley Subglacial Trench",
+        "height": -2555.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AG",
+        "alpha3": "ATG"
+      },
+      "names": {
+        "common": "Antigua and Barbuda",
+        "official": "Antigua and Barbuda"
+      },
+      "continent_code": "NA",
+      "capital": "Saint John's",
+      "calling_code": "+1268",
+      "currency": "XCD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 442.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Boggy Peak",
+        "height": 402.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AR",
+        "alpha3": "ARG"
+      },
+      "names": {
+        "common": "Argentina",
+        "official": "Argentine Republic"
+      },
+      "continent_code": "SA",
+      "capital": "Buenos Aires",
+      "calling_code": "+54",
+      "currency": "ARS",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2780400.0,
+      "timezone": "UTC-03:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Aconcagua",
+        "height": 6962.0
+      },
+      "lowest_point": {
+        "name": "Laguna del Carbón",
+        "height": -105.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AM",
+        "alpha3": "ARM"
+      },
+      "names": {
+        "common": "Armenia",
+        "official": "Republic of Armenia"
+      },
+      "continent_code": "AS",
+      "capital": "Yerevan",
+      "calling_code": "+374",
+      "currency": "AMD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 29743.0,
+      "timezone": "UTC+04:00",
+      "official_language": "Armenian",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Aragats",
+        "height": 4090.0
+      },
+      "lowest_point": {
+        "name": "Debed River",
+        "height": 400.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AW",
+        "alpha3": "ABW"
+      },
+      "names": {
+        "common": "Aruba",
+        "official": "Aruba"
+      },
+      "continent_code": "NA",
+      "capital": "Oranjestad",
+      "calling_code": "+297",
+      "currency": "AWG",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 180.0,
+      "timezone": "UTC-04:00",
+      "official_language": "Dutch",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Jamanota",
+        "height": 188.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AU",
+        "alpha3": "AUS"
+      },
+      "names": {
+        "common": "Australia",
+        "official": "Commonwealth of Australia"
+      },
+      "continent_code": "OC",
+      "capital": "Canberra",
+      "calling_code": "+61",
+      "currency": "AUD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 7692024.0,
+      "timezone": "UTC+10:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Kosciuszko",
+        "height": 2228.0
+      },
+      "lowest_point": {
+        "name": "Lake Eyre",
+        "height": -15.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AT",
+        "alpha3": "AUT"
+      },
+      "names": {
+        "common": "Austria",
+        "official": "Republic of Austria"
+      },
+      "continent_code": "EU",
+      "capital": "Vienna",
+      "calling_code": "+43",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 83871.0,
+      "timezone": "UTC+01:00",
+      "official_language": "German",
+      "independent": true,
+      "highest_point": {
+        "name": "Grossglockner",
+        "height": 3798.0
+      },
+      "lowest_point": {
+        "name": "Neusiedler See",
+        "height": 115.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AZ",
+        "alpha3": "AZE"
+      },
+      "names": {
+        "common": "Azerbaijan",
+        "official": "Republic of Azerbaijan"
+      },
+      "continent_code": "AS",
+      "capital": "Baku",
+      "calling_code": "+994",
+      "currency": "AZN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 86600.0,
+      "timezone": "UTC+04:00",
+      "official_language": "Azerbaijani",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Bazardüzü",
+        "height": 4466.0
+      },
+      "lowest_point": {
+        "name": "Caspian Sea",
+        "height": -28.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BS",
+        "alpha3": "BHS"
+      },
+      "names": {
+        "common": "Bahamas",
+        "official": "Commonwealth of the Bahamas"
+      },
+      "continent_code": "NA",
+      "capital": "Nassau",
+      "calling_code": "+1242",
+      "currency": "BSD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 13943.0,
+      "timezone": "UTC-05:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Alvernia",
+        "height": 63.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BH",
+        "alpha3": "BHR"
+      },
+      "names": {
+        "common": "Bahrain",
+        "official": "Kingdom of Bahrain"
+      },
+      "continent_code": "AS",
+      "capital": "Manama",
+      "calling_code": "+973",
+      "currency": "BHD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 765.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Jabal ad Dukhan",
+        "height": 122.0
+      },
+      "lowest_point": {
+        "name": "Persian Gulf",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BD",
+        "alpha3": "BGD"
+      },
+      "names": {
+        "common": "Bangladesh",
+        "official": "People's Republic of Bangladesh"
+      },
+      "continent_code": "AS",
+      "capital": "Dhaka",
+      "calling_code": "+880",
+      "currency": "BDT",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 147570.0,
+      "timezone": "UTC+06:00",
+      "official_language": "Bengali",
+      "independent": true,
+      "highest_point": {
+        "name": "Keokradong",
+        "height": 1230.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BB",
+        "alpha3": "BRB"
+      },
+      "names": {
+        "common": "Barbados",
+        "official": "Barbados"
+      },
+      "continent_code": "NA",
+      "capital": "Bridgetown",
+      "calling_code": "+1246",
+      "currency": "BBD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 430.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Hillaby",
+        "height": 336.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BY",
+        "alpha3": "BLR"
+      },
+      "names": {
+        "common": "Belarus",
+        "official": "Republic of Belarus"
+      },
+      "continent_code": "EU",
+      "capital": "Minsk",
+      "calling_code": "+375",
+      "currency": "BYN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 207600.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Belarusian",
+      "independent": true,
+      "highest_point": {
+        "name": "Dzyarzhynskaya Hara",
+        "height": 346.0
+      },
+      "lowest_point": {
+        "name": "Neman River",
+        "height": 90.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BE",
+        "alpha3": "BEL"
+      },
+      "names": {
+        "common": "Belgium",
+        "official": "Kingdom of Belgium"
+      },
+      "continent_code": "EU",
+      "capital": "Brussels",
+      "calling_code": "+32",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 30528.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Dutch",
+      "independent": true,
+      "highest_point": {
+        "name": "Signal de Botrange",
+        "height": 694.0
+      },
+      "lowest_point": {
+        "name": "North Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BZ",
+        "alpha3": "BLZ"
+      },
+      "names": {
+        "common": "Belize",
+        "official": "Belize"
+      },
+      "continent_code": "NA",
+      "capital": "Belmopan",
+      "calling_code": "+501",
+      "currency": "BZD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 22966.0,
+      "timezone": "UTC-06:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Doyle's Delight",
+        "height": 1124.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BJ",
+        "alpha3": "BEN"
+      },
+      "names": {
+        "common": "Benin",
+        "official": "Republic of Benin"
+      },
+      "continent_code": "AF",
+      "capital": "Porto-Novo",
+      "calling_code": "+229",
+      "currency": "XOF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 112622.0,
+      "timezone": "UTC+01:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Sokbaro",
+        "height": 658.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BM",
+        "alpha3": "BMU"
+      },
+      "names": {
+        "common": "Bermuda",
+        "official": "Bermuda"
+      },
+      "continent_code": "NA",
+      "capital": "Hamilton",
+      "calling_code": "+1441",
+      "currency": "BMD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 54.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Town Hill",
+        "height": 76.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BT",
+        "alpha3": "BTN"
+      },
+      "names": {
+        "common": "Bhutan",
+        "official": "Kingdom of Bhutan"
+      },
+      "continent_code": "AS",
+      "capital": "Thimphu",
+      "calling_code": "+975",
+      "currency": "BTN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 38394.0,
+      "timezone": "UTC+06:00",
+      "official_language": "Dzongkha",
+      "independent": true,
+      "highest_point": {
+        "name": "Gangkhar Puensum",
+        "height": 7570.0
+      },
+      "lowest_point": {
+        "name": "Drangme Chhu",
+        "height": 97.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BO",
+        "alpha3": "BOL"
+      },
+      "names": {
+        "common": "Bolivia",
+        "official": "Plurinational State of Bolivia"
+      },
+      "continent_code": "SA",
+      "capital": "Sucre",
+      "calling_code": "+591",
+      "currency": "BOB",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1098581.0,
+      "timezone": "UTC-04:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Nevado Sajama",
+        "height": 6542.0
+      },
+      "lowest_point": {
+        "name": "Río Paraguay",
+        "height": 70.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BA",
+        "alpha3": "BIH"
+      },
+      "names": {
+        "common": "Bosnia and Herzegovina",
+        "official": "Bosnia and Herzegovina"
+      },
+      "continent_code": "EU",
+      "capital": "Sarajevo",
+      "calling_code": "+387",
+      "currency": "BAM",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 51209.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Bosnian",
+      "independent": true,
+      "highest_point": {
+        "name": "Maglić",
+        "height": 2386.0
+      },
+      "lowest_point": {
+        "name": "Adriatic Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BW",
+        "alpha3": "BWA"
+      },
+      "names": {
+        "common": "Botswana",
+        "official": "Republic of Botswana"
+      },
+      "continent_code": "AF",
+      "capital": "Gaborone",
+      "calling_code": "+267",
+      "currency": "BWP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 582000.0,
+      "timezone": "UTC+02:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Otse Hill",
+        "height": 1489.0
+      },
+      "lowest_point": {
+        "name": "Junction of Limpopo and Shashe rivers",
+        "height": 513.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BV",
+        "alpha3": "BVT"
+      },
+      "names": {
+        "common": "Bouvet Island",
+        "official": "Bouvet Island"
+      },
+      "continent_code": "AN",
+      "capital": null,
+      "calling_code": "+47",
+      "currency": "NOK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 49.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Norwegian",
+      "independent": false,
+      "highest_point": {
+        "name": "Olavtoppen",
+        "height": 780.0
+      },
+      "lowest_point": {
+        "name": "South Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BR",
+        "alpha3": "BRA"
+      },
+      "names": {
+        "common": "Brazil",
+        "official": "Federative Republic of Brazil"
+      },
+      "continent_code": "SA",
+      "capital": "Brasília",
+      "calling_code": "+55",
+      "currency": "BRL",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 8515767.0,
+      "timezone": "UTC-03:00",
+      "official_language": "Portuguese",
+      "independent": true,
+      "highest_point": {
+        "name": "Pico da Neblina",
+        "height": 2994.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "IO",
+        "alpha3": "IOT"
+      },
+      "names": {
+        "common": "British Indian Ocean Territory",
+        "official": "British Indian Ocean Territory"
+      },
+      "continent_code": "AS",
+      "capital": null,
+      "calling_code": "+246",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 60.0,
+      "timezone": "UTC+06:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Unnamed location on Diego Garcia",
+        "height": 15.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "VG",
+        "alpha3": "VGB"
+      },
+      "names": {
+        "common": "British Virgin Islands",
+        "official": "Virgin Islands"
+      },
+      "continent_code": "NA",
+      "capital": "Road Town",
+      "calling_code": "+1284",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 151.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Sage",
+        "height": 521.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BN",
+        "alpha3": "BRN"
+      },
+      "names": {
+        "common": "Brunei",
+        "official": "Nation of Brunei, Abode of Peace"
+      },
+      "continent_code": "AS",
+      "capital": "Bandar Seri Begawan",
+      "calling_code": "+673",
+      "currency": "BND",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 5765.0,
+      "timezone": "UTC+08:00",
+      "official_language": "Malay",
+      "independent": true,
+      "highest_point": {
+        "name": "Bukit Pagon",
+        "height": 1850.0
+      },
+      "lowest_point": {
+        "name": "South China Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BG",
+        "alpha3": "BGR"
+      },
+      "names": {
+        "common": "Bulgaria",
+        "official": "Republic of Bulgaria"
+      },
+      "continent_code": "EU",
+      "capital": "Sofia",
+      "calling_code": "+359",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 110879.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Bulgarian",
+      "independent": true,
+      "highest_point": {
+        "name": "Musala",
+        "height": 2925.0
+      },
+      "lowest_point": {
+        "name": "Black Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BF",
+        "alpha3": "BFA"
+      },
+      "names": {
+        "common": "Burkina Faso",
+        "official": "Burkina Faso"
+      },
+      "continent_code": "AF",
+      "capital": "Ouagadougou",
+      "calling_code": "+226",
+      "currency": "XOF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 272967.0,
+      "timezone": "UTC+00:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Tena Kourou",
+        "height": 749.0
+      },
+      "lowest_point": {
+        "name": "Mouhoun River",
+        "height": 200.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BI",
+        "alpha3": "BDI"
+      },
+      "names": {
+        "common": "Burundi",
+        "official": "Republic of Burundi"
+      },
+      "continent_code": "AF",
+      "capital": "Gitega",
+      "calling_code": "+257",
+      "currency": "BIF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 27834.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Kirundi",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Heha",
+        "height": 2685.0
+      },
+      "lowest_point": {
+        "name": "Lake Tanganyika",
+        "height": 772.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KH",
+        "alpha3": "KHM"
+      },
+      "names": {
+        "common": "Cambodia",
+        "official": "Kingdom of Cambodia"
+      },
+      "continent_code": "AS",
+      "capital": "Phnom Penh",
+      "calling_code": "+855",
+      "currency": "KHR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 181035.0,
+      "timezone": "UTC+07:00",
+      "official_language": "Khmer",
+      "independent": true,
+      "highest_point": {
+        "name": "Phnum Aoral",
+        "height": 1810.0
+      },
+      "lowest_point": {
+        "name": "Gulf of Thailand",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CM",
+        "alpha3": "CMR"
+      },
+      "names": {
+        "common": "Cameroon",
+        "official": "Republic of Cameroon"
+      },
+      "continent_code": "AF",
+      "capital": "Yaoundé",
+      "calling_code": "+237",
+      "currency": "XAF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 475442.0,
+      "timezone": "UTC+01:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Cameroon",
+        "height": 4040.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CA",
+        "alpha3": "CAN"
+      },
+      "names": {
+        "common": "Canada",
+        "official": "Canada"
+      },
+      "continent_code": "NA",
+      "capital": "Ottawa",
+      "calling_code": "+1",
+      "currency": "CAD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 9984670.0,
+      "timezone": "UTC-05:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Logan",
+        "height": 5959.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CV",
+        "alpha3": "CPV"
+      },
+      "names": {
+        "common": "Cape Verde",
+        "official": "Republic of Cabo Verde"
+      },
+      "continent_code": "AF",
+      "capital": "Praia",
+      "calling_code": "+238",
+      "currency": "CVE",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 4033.0,
+      "timezone": "UTC-01:00",
+      "official_language": "Portuguese",
+      "independent": true,
+      "highest_point": {
+        "name": "Pico do Fogo",
+        "height": 2829.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BQ",
+        "alpha3": "BES"
+      },
+      "names": {
+        "common": "Caribbean Netherlands",
+        "official": "Bonaire, Sint Eustatius and Saba"
+      },
+      "continent_code": "NA",
+      "capital": "Kralendijk",
+      "calling_code": "+599",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 328.0,
+      "timezone": "UTC-04:00",
+      "official_language": "Dutch",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Scenery",
+        "height": 887.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KY",
+        "alpha3": "CYM"
+      },
+      "names": {
+        "common": "Cayman Islands",
+        "official": "Cayman Islands"
+      },
+      "continent_code": "NA",
+      "capital": "George Town",
+      "calling_code": "+1345",
+      "currency": "KYD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 264.0,
+      "timezone": "UTC-05:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "The Bluff",
+        "height": 43.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CF",
+        "alpha3": "CAF"
+      },
+      "names": {
+        "common": "Central African Republic",
+        "official": "Central African Republic"
+      },
+      "continent_code": "AF",
+      "capital": "Bangui",
+      "calling_code": "+236",
+      "currency": "XAF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 622984.0,
+      "timezone": "UTC+01:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Ngaoui",
+        "height": 1410.0
+      },
+      "lowest_point": {
+        "name": "Oubangui River",
+        "height": 335.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TD",
+        "alpha3": "TCD"
+      },
+      "names": {
+        "common": "Chad",
+        "official": "Republic of Chad"
+      },
+      "continent_code": "AF",
+      "capital": "N'Djamena",
+      "calling_code": "+235",
+      "currency": "XAF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1284000.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Emi Koussi",
+        "height": 3445.0
+      },
+      "lowest_point": {
+        "name": "Djourab Depression",
+        "height": 160.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CL",
+        "alpha3": "CHL"
+      },
+      "names": {
+        "common": "Chile",
+        "official": "Republic of Chile"
+      },
+      "continent_code": "SA",
+      "capital": "Santiago",
+      "calling_code": "+56",
+      "currency": "CLP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 756102.0,
+      "timezone": "UTC-04:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Nevado Ojos del Salado",
+        "height": 6893.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CN",
+        "alpha3": "CHN"
+      },
+      "names": {
+        "common": "China",
+        "official": "People's Republic of China"
+      },
+      "continent_code": "AS",
+      "capital": "Beijing",
+      "calling_code": "+86",
+      "currency": "CNY",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 9706961.0,
+      "timezone": "UTC+08:00",
+      "official_language": "Chinese",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Everest",
+        "height": 8849.0
+      },
+      "lowest_point": {
+        "name": "Turpan Depression",
+        "height": -154.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CX",
+        "alpha3": "CXR"
+      },
+      "names": {
+        "common": "Christmas Island",
+        "official": "Territory of Christmas Island"
+      },
+      "continent_code": "OC",
+      "capital": "Flying Fish Cove",
+      "calling_code": "+61",
+      "currency": "AUD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 135.0,
+      "timezone": "UTC+07:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Murray Hill",
+        "height": 361.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CC",
+        "alpha3": "CCK"
+      },
+      "names": {
+        "common": "Cocos (Keeling) Islands",
+        "official": "Territory of the Cocos (Keeling) Islands"
+      },
+      "continent_code": "OC",
+      "capital": "West Island",
+      "calling_code": "+61",
+      "currency": "AUD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 14.0,
+      "timezone": "UTC+06:30",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Unnamed location",
+        "height": 5.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CO",
+        "alpha3": "COL"
+      },
+      "names": {
+        "common": "Colombia",
+        "official": "Republic of Colombia"
+      },
+      "continent_code": "SA",
+      "capital": "Bogotá",
+      "calling_code": "+57",
+      "currency": "COP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1141748.0,
+      "timezone": "UTC-05:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Pico Cristóbal Colón",
+        "height": 5730.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KM",
+        "alpha3": "COM"
+      },
+      "names": {
+        "common": "Comoros",
+        "official": "Union of the Comoros"
+      },
+      "continent_code": "AF",
+      "capital": "Moroni",
+      "calling_code": "+269",
+      "currency": "KMF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1862.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Comorian",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Karthala",
+        "height": 2360.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CG",
+        "alpha3": "COG"
+      },
+      "names": {
+        "common": "Congo",
+        "official": "Republic of the Congo"
+      },
+      "continent_code": "AF",
+      "capital": "Brazzaville",
+      "calling_code": "+242",
+      "currency": "XAF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 342000.0,
+      "timezone": "UTC+01:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Berongou",
+        "height": 903.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CK",
+        "alpha3": "COK"
+      },
+      "names": {
+        "common": "Cook Islands",
+        "official": "Cook Islands"
+      },
+      "continent_code": "OC",
+      "capital": "Avarua",
+      "calling_code": "+682",
+      "currency": "NZD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 236.0,
+      "timezone": "UTC-10:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Te Manga",
+        "height": 652.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CR",
+        "alpha3": "CRI"
+      },
+      "names": {
+        "common": "Costa Rica",
+        "official": "Republic of Costa Rica"
+      },
+      "continent_code": "NA",
+      "capital": "San José",
+      "calling_code": "+506",
+      "currency": "CRC",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 51100.0,
+      "timezone": "UTC-06:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Cerro Chirripó",
+        "height": 3820.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "HR",
+        "alpha3": "HRV"
+      },
+      "names": {
+        "common": "Croatia",
+        "official": "Republic of Croatia"
+      },
+      "continent_code": "EU",
+      "capital": "Zagreb",
+      "calling_code": "+385",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 56594.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Croatian",
+      "independent": true,
+      "highest_point": {
+        "name": "Dinara",
+        "height": 1831.0
+      },
+      "lowest_point": {
+        "name": "Adriatic Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CU",
+        "alpha3": "CUB"
+      },
+      "names": {
+        "common": "Cuba",
+        "official": "Republic of Cuba"
+      },
+      "continent_code": "NA",
+      "capital": "Havana",
+      "calling_code": "+53",
+      "currency": "CUP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 109884.0,
+      "timezone": "UTC-05:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Pico Turquino",
+        "height": 1974.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CW",
+        "alpha3": "CUW"
+      },
+      "names": {
+        "common": "Curaçao",
+        "official": "Country of Curaçao"
+      },
+      "continent_code": "NA",
+      "capital": "Willemstad",
+      "calling_code": "+599",
+      "currency": "XCG",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 444.0,
+      "timezone": "UTC-04:00",
+      "official_language": "Dutch",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Christoffel",
+        "height": 372.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CY",
+        "alpha3": "CYP"
+      },
+      "names": {
+        "common": "Cyprus",
+        "official": "Republic of Cyprus"
+      },
+      "continent_code": "AS",
+      "capital": "Nicosia",
+      "calling_code": "+357",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 9251.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Greek",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Olympus",
+        "height": 1952.0
+      },
+      "lowest_point": {
+        "name": "Mediterranean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CZ",
+        "alpha3": "CZE"
+      },
+      "names": {
+        "common": "Czechia",
+        "official": "Czech Republic"
+      },
+      "continent_code": "EU",
+      "capital": "Prague",
+      "calling_code": "+420",
+      "currency": "CZK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 78865.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Czech",
+      "independent": true,
+      "highest_point": {
+        "name": "Sněžka",
+        "height": 1603.0
+      },
+      "lowest_point": {
+        "name": "Elbe River",
+        "height": 115.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CD",
+        "alpha3": "COD"
+      },
+      "names": {
+        "common": "DR Congo",
+        "official": "Democratic Republic of the Congo"
+      },
+      "continent_code": "AF",
+      "capital": "Kinshasa",
+      "calling_code": "+243",
+      "currency": "CDF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2344858.0,
+      "timezone": "UTC+01:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Margherita Peak",
+        "height": 5110.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "DK",
+        "alpha3": "DNK"
+      },
+      "names": {
+        "common": "Denmark",
+        "official": "Kingdom of Denmark"
+      },
+      "continent_code": "EU",
+      "capital": "Copenhagen",
+      "calling_code": "+45",
+      "currency": "DKK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 43094.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Danish",
+      "independent": true,
+      "highest_point": {
+        "name": "Møllehøj",
+        "height": 171.0
+      },
+      "lowest_point": {
+        "name": "Lammefjord",
+        "height": -7.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "DJ",
+        "alpha3": "DJI"
+      },
+      "names": {
+        "common": "Djibouti",
+        "official": "Republic of Djibouti"
+      },
+      "continent_code": "AF",
+      "capital": "Djibouti",
+      "calling_code": "+253",
+      "currency": "DJF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 23200.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Mousa Ali",
+        "height": 2028.0
+      },
+      "lowest_point": {
+        "name": "Lac Assal",
+        "height": -155.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "DM",
+        "alpha3": "DMA"
+      },
+      "names": {
+        "common": "Dominica",
+        "official": "Commonwealth of Dominica"
+      },
+      "continent_code": "NA",
+      "capital": "Roseau",
+      "calling_code": "+1767",
+      "currency": "XCD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 751.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Morne Diablotins",
+        "height": 1447.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "DO",
+        "alpha3": "DOM"
+      },
+      "names": {
+        "common": "Dominican Republic",
+        "official": "Dominican Republic"
+      },
+      "continent_code": "NA",
+      "capital": "Santo Domingo",
+      "calling_code": "+1",
+      "currency": "DOP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 48671.0,
+      "timezone": "UTC-04:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Pico Duarte",
+        "height": 3098.0
+      },
+      "lowest_point": {
+        "name": "Lake Enriquillo",
+        "height": -46.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "EC",
+        "alpha3": "ECU"
+      },
+      "names": {
+        "common": "Ecuador",
+        "official": "Republic of Ecuador"
+      },
+      "continent_code": "SA",
+      "capital": "Quito",
+      "calling_code": "+593",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 276841.0,
+      "timezone": "UTC-05:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Chimborazo",
+        "height": 6267.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "EG",
+        "alpha3": "EGY"
+      },
+      "names": {
+        "common": "Egypt",
+        "official": "Arab Republic of Egypt"
+      },
+      "continent_code": "AF",
+      "capital": "Cairo",
+      "calling_code": "+20",
+      "currency": "EGP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1002450.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Catherine",
+        "height": 2629.0
+      },
+      "lowest_point": {
+        "name": "Qattara Depression",
+        "height": -133.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SV",
+        "alpha3": "SLV"
+      },
+      "names": {
+        "common": "El Salvador",
+        "official": "Republic of El Salvador"
+      },
+      "continent_code": "NA",
+      "capital": "San Salvador",
+      "calling_code": "+503",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 21041.0,
+      "timezone": "UTC-06:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Cerro El Pital",
+        "height": 2730.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GQ",
+        "alpha3": "GNQ"
+      },
+      "names": {
+        "common": "Equatorial Guinea",
+        "official": "Republic of Equatorial Guinea"
+      },
+      "continent_code": "AF",
+      "capital": "Malabo",
+      "calling_code": "+240",
+      "currency": "XAF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 28051.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Pico Basilé",
+        "height": 3011.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ER",
+        "alpha3": "ERI"
+      },
+      "names": {
+        "common": "Eritrea",
+        "official": "State of Eritrea"
+      },
+      "continent_code": "AF",
+      "capital": "Asmara",
+      "calling_code": "+291",
+      "currency": "ERN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 117600.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Tigrinya",
+      "independent": true,
+      "highest_point": {
+        "name": "Soira",
+        "height": 3018.0
+      },
+      "lowest_point": {
+        "name": "Denakil Depression",
+        "height": -75.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "EE",
+        "alpha3": "EST"
+      },
+      "names": {
+        "common": "Estonia",
+        "official": "Republic of Estonia"
+      },
+      "continent_code": "EU",
+      "capital": "Tallinn",
+      "calling_code": "+372",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 45227.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Estonian",
+      "independent": true,
+      "highest_point": {
+        "name": "Suur Munamägi",
+        "height": 318.0
+      },
+      "lowest_point": {
+        "name": "Baltic Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SZ",
+        "alpha3": "SWZ"
+      },
+      "names": {
+        "common": "Eswatini",
+        "official": "Kingdom of Eswatini"
+      },
+      "continent_code": "AF",
+      "capital": "Mbabane",
+      "calling_code": "+268",
+      "currency": "SZL",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 17364.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Swazi",
+      "independent": true,
+      "highest_point": {
+        "name": "Emlembe",
+        "height": 1862.0
+      },
+      "lowest_point": {
+        "name": "Great Usutu River",
+        "height": 21.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ET",
+        "alpha3": "ETH"
+      },
+      "names": {
+        "common": "Ethiopia",
+        "official": "Federal Democratic Republic of Ethiopia"
+      },
+      "continent_code": "AF",
+      "capital": "Addis Ababa",
+      "calling_code": "+251",
+      "currency": "ETB",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1104300.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Amharic",
+      "independent": true,
+      "highest_point": {
+        "name": "Ras Dejen",
+        "height": 4550.0
+      },
+      "lowest_point": {
+        "name": "Danakil Depression",
+        "height": -125.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "FK",
+        "alpha3": "FLK"
+      },
+      "names": {
+        "common": "Falkland Islands",
+        "official": "Falkland Islands"
+      },
+      "continent_code": "SA",
+      "capital": "Stanley",
+      "calling_code": "+500",
+      "currency": "FKP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 12173.0,
+      "timezone": "UTC-03:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Usborne",
+        "height": 705.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "FO",
+        "alpha3": "FRO"
+      },
+      "names": {
+        "common": "Faroe Islands",
+        "official": "Faroe Islands"
+      },
+      "continent_code": "EU",
+      "capital": "Tórshavn",
+      "calling_code": "+298",
+      "currency": "DKK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1393.0,
+      "timezone": "UTC+00:00",
+      "official_language": "Faroese",
+      "independent": false,
+      "highest_point": {
+        "name": "Slættaratindur",
+        "height": 882.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "FJ",
+        "alpha3": "FJI"
+      },
+      "names": {
+        "common": "Fiji",
+        "official": "Republic of Fiji"
+      },
+      "continent_code": "OC",
+      "capital": "Suva",
+      "calling_code": "+679",
+      "currency": "FJD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 18272.0,
+      "timezone": "UTC+12:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Tomanivi",
+        "height": 1324.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "FI",
+        "alpha3": "FIN"
+      },
+      "names": {
+        "common": "Finland",
+        "official": "Republic of Finland"
+      },
+      "continent_code": "EU",
+      "capital": "Helsinki",
+      "calling_code": "+358",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 338424.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Finnish",
+      "independent": true,
+      "highest_point": {
+        "name": "Halti",
+        "height": 1324.0
+      },
+      "lowest_point": {
+        "name": "Baltic Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "FR",
+        "alpha3": "FRA"
+      },
+      "names": {
+        "common": "France",
+        "official": "French Republic"
+      },
+      "continent_code": "EU",
+      "capital": "Paris",
+      "calling_code": "+33",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 551695.0,
+      "timezone": "UTC+01:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Blanc",
+        "height": 4807.0
+      },
+      "lowest_point": {
+        "name": "Rhône River delta",
+        "height": -2.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GF",
+        "alpha3": "GUF"
+      },
+      "names": {
+        "common": "French Guiana",
+        "official": "Guiana"
+      },
+      "continent_code": "SA",
+      "capital": "Cayenne",
+      "calling_code": "+594",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 83534.0,
+      "timezone": "UTC-03:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Bellevue de l'Inini",
+        "height": 851.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PF",
+        "alpha3": "PYF"
+      },
+      "names": {
+        "common": "French Polynesia",
+        "official": "French Polynesia"
+      },
+      "continent_code": "OC",
+      "capital": "Papeete",
+      "calling_code": "+689",
+      "currency": "XPF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 4167.0,
+      "timezone": "UTC-10:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Mont Orohena",
+        "height": 2241.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TF",
+        "alpha3": "ATF"
+      },
+      "names": {
+        "common": "French Southern and Antarctic Lands",
+        "official": "Territory of the French Southern and Antarctic Lands"
+      },
+      "continent_code": "AN",
+      "capital": "Port-aux-Français",
+      "calling_code": "+262",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 7747.0,
+      "timezone": "UTC+05:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Mont Ross",
+        "height": 1850.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GA",
+        "alpha3": "GAB"
+      },
+      "names": {
+        "common": "Gabon",
+        "official": "Gabonese Republic"
+      },
+      "continent_code": "AF",
+      "capital": "Libreville",
+      "calling_code": "+241",
+      "currency": "XAF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 267668.0,
+      "timezone": "UTC+01:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Iboundji",
+        "height": 1575.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GM",
+        "alpha3": "GMB"
+      },
+      "names": {
+        "common": "Gambia",
+        "official": "Republic of the Gambia"
+      },
+      "continent_code": "AF",
+      "capital": "Banjul",
+      "calling_code": "+220",
+      "currency": "GMD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 10689.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Unnamed location near Kedigni",
+        "height": 53.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GE",
+        "alpha3": "GEO"
+      },
+      "names": {
+        "common": "Georgia",
+        "official": "Georgia"
+      },
+      "continent_code": "AS",
+      "capital": "Tbilisi",
+      "calling_code": "+995",
+      "currency": "GEL",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 69700.0,
+      "timezone": "UTC+04:00",
+      "official_language": "Georgian",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Shkhara",
+        "height": 5193.0
+      },
+      "lowest_point": {
+        "name": "Black Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "DE",
+        "alpha3": "DEU"
+      },
+      "names": {
+        "common": "Germany",
+        "official": "Federal Republic of Germany"
+      },
+      "continent_code": "EU",
+      "capital": "Berlin",
+      "calling_code": "+49",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 357114.0,
+      "timezone": "UTC+01:00",
+      "official_language": "German",
+      "independent": true,
+      "highest_point": {
+        "name": "Zugspitze",
+        "height": 2963.0
+      },
+      "lowest_point": {
+        "name": "Neuendorf bei Wilster",
+        "height": -3.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GH",
+        "alpha3": "GHA"
+      },
+      "names": {
+        "common": "Ghana",
+        "official": "Republic of Ghana"
+      },
+      "continent_code": "AF",
+      "capital": "Accra",
+      "calling_code": "+233",
+      "currency": "GHS",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 238533.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Afadja",
+        "height": 880.0
+      },
+      "lowest_point": {
+        "name": "Gulf of Guinea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GI",
+        "alpha3": "GIB"
+      },
+      "names": {
+        "common": "Gibraltar",
+        "official": "Gibraltar"
+      },
+      "continent_code": "EU",
+      "capital": "Gibraltar",
+      "calling_code": "+350",
+      "currency": "GIP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 6.0,
+      "timezone": "UTC+01:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Rock of Gibraltar",
+        "height": 426.0
+      },
+      "lowest_point": {
+        "name": "Mediterranean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GR",
+        "alpha3": "GRC"
+      },
+      "names": {
+        "common": "Greece",
+        "official": "Hellenic Republic"
+      },
+      "continent_code": "EU",
+      "capital": "Athens",
+      "calling_code": "+30",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 131990.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Greek",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Olympus",
+        "height": 2917.0
+      },
+      "lowest_point": {
+        "name": "Mediterranean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GL",
+        "alpha3": "GRL"
+      },
+      "names": {
+        "common": "Greenland",
+        "official": "Greenland"
+      },
+      "continent_code": "NA",
+      "capital": "Nuuk",
+      "calling_code": "+299",
+      "currency": "DKK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2166086.0,
+      "timezone": "UTC-02:00",
+      "official_language": "Greenlandic",
+      "independent": false,
+      "highest_point": {
+        "name": "Gunnbjørn Fjeld",
+        "height": 3694.0
+      },
+      "lowest_point": {
+        "name": "Arctic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GD",
+        "alpha3": "GRD"
+      },
+      "names": {
+        "common": "Grenada",
+        "official": "Grenada"
+      },
+      "continent_code": "NA",
+      "capital": "Saint George's",
+      "calling_code": "+1473",
+      "currency": "XCD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 344.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Saint Catherine",
+        "height": 840.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GP",
+        "alpha3": "GLP"
+      },
+      "names": {
+        "common": "Guadeloupe",
+        "official": "Guadeloupe"
+      },
+      "continent_code": "NA",
+      "capital": "Basse-Terre",
+      "calling_code": "+590",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1628.0,
+      "timezone": "UTC-04:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "La Grande Soufrière",
+        "height": 1467.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GU",
+        "alpha3": "GUM"
+      },
+      "names": {
+        "common": "Guam",
+        "official": "Guam"
+      },
+      "continent_code": "OC",
+      "capital": "Hagåtña",
+      "calling_code": "+1671",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 549.0,
+      "timezone": "UTC+10:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Lamlam Mountain",
+        "height": 406.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GT",
+        "alpha3": "GTM"
+      },
+      "names": {
+        "common": "Guatemala",
+        "official": "Republic of Guatemala"
+      },
+      "continent_code": "NA",
+      "capital": "Guatemala City",
+      "calling_code": "+502",
+      "currency": "GTQ",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 108889.0,
+      "timezone": "UTC-06:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Volcán Tajumulco",
+        "height": 4220.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GG",
+        "alpha3": "GGY"
+      },
+      "names": {
+        "common": "Guernsey",
+        "official": "Bailiwick of Guernsey"
+      },
+      "continent_code": "EU",
+      "capital": "Saint Peter Port",
+      "calling_code": "+44",
+      "currency": "GBP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 78.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Le Moulin",
+        "height": 114.0
+      },
+      "lowest_point": {
+        "name": "English Channel",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GN",
+        "alpha3": "GIN"
+      },
+      "names": {
+        "common": "Guinea",
+        "official": "Republic of Guinea"
+      },
+      "continent_code": "AF",
+      "capital": "Conakry",
+      "calling_code": "+224",
+      "currency": "GNF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 245857.0,
+      "timezone": "UTC+00:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Nimba",
+        "height": 1752.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GW",
+        "alpha3": "GNB"
+      },
+      "names": {
+        "common": "Guinea-Bissau",
+        "official": "Republic of Guinea-Bissau"
+      },
+      "continent_code": "AF",
+      "capital": "Bissau",
+      "calling_code": "+245",
+      "currency": "XOF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 36125.0,
+      "timezone": "UTC+00:00",
+      "official_language": "Portuguese",
+      "independent": true,
+      "highest_point": {
+        "name": "Unnamed location in the northeast",
+        "height": 300.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GY",
+        "alpha3": "GUY"
+      },
+      "names": {
+        "common": "Guyana",
+        "official": "Co-operative Republic of Guyana"
+      },
+      "continent_code": "SA",
+      "capital": "Georgetown",
+      "calling_code": "+592",
+      "currency": "GYD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 214969.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Roraima",
+        "height": 2835.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "HT",
+        "alpha3": "HTI"
+      },
+      "names": {
+        "common": "Haiti",
+        "official": "Republic of Haiti"
+      },
+      "continent_code": "NA",
+      "capital": "Port-au-Prince",
+      "calling_code": "+509",
+      "currency": "HTG",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 27750.0,
+      "timezone": "UTC-05:00",
+      "official_language": "Haitian Creole",
+      "independent": true,
+      "highest_point": {
+        "name": "Chaîne de la Selle",
+        "height": 2680.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "HM",
+        "alpha3": "HMD"
+      },
+      "names": {
+        "common": "Heard Island and McDonald Islands",
+        "official": "Heard Island and McDonald Islands"
+      },
+      "continent_code": "OC",
+      "capital": null,
+      "calling_code": null,
+      "currency": "AUD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 412.0,
+      "timezone": "UTC+05:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Mawson Peak",
+        "height": 2745.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "HN",
+        "alpha3": "HND"
+      },
+      "names": {
+        "common": "Honduras",
+        "official": "Republic of Honduras"
+      },
+      "continent_code": "NA",
+      "capital": "Tegucigalpa",
+      "calling_code": "+504",
+      "currency": "HNL",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 112492.0,
+      "timezone": "UTC-06:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Cerro Las Minas",
+        "height": 2870.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "HK",
+        "alpha3": "HKG"
+      },
+      "names": {
+        "common": "Hong Kong",
+        "official": "Hong Kong Special Administrative Region of the People's Republic of China"
+      },
+      "continent_code": "AS",
+      "capital": "Hong Kong",
+      "calling_code": "+852",
+      "currency": "HKD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1104.0,
+      "timezone": "UTC+08:00",
+      "official_language": "Chinese",
+      "independent": false,
+      "highest_point": {
+        "name": "Tai Mo Shan",
+        "height": 957.0
+      },
+      "lowest_point": {
+        "name": "South China Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "HU",
+        "alpha3": "HUN"
+      },
+      "names": {
+        "common": "Hungary",
+        "official": "Hungary"
+      },
+      "continent_code": "EU",
+      "capital": "Budapest",
+      "calling_code": "+36",
+      "currency": "HUF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 93028.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Hungarian",
+      "independent": true,
+      "highest_point": {
+        "name": "Kékes",
+        "height": 1014.0
+      },
+      "lowest_point": {
+        "name": "Tisza River",
+        "height": 78.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "IS",
+        "alpha3": "ISL"
+      },
+      "names": {
+        "common": "Iceland",
+        "official": "Iceland"
+      },
+      "continent_code": "EU",
+      "capital": "Reykjavik",
+      "calling_code": "+354",
+      "currency": "ISK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 103000.0,
+      "timezone": "UTC+00:00",
+      "official_language": "Icelandic",
+      "independent": true,
+      "highest_point": {
+        "name": "Hvannadalshnúkur",
+        "height": 2110.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "IN",
+        "alpha3": "IND"
+      },
+      "names": {
+        "common": "India",
+        "official": "Republic of India"
+      },
+      "continent_code": "AS",
+      "capital": "New Delhi",
+      "calling_code": "+91",
+      "currency": "INR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 3287590.0,
+      "timezone": "UTC+05:30",
+      "official_language": "Hindi",
+      "independent": true,
+      "highest_point": {
+        "name": "Kangchenjunga",
+        "height": 8586.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ID",
+        "alpha3": "IDN"
+      },
+      "names": {
+        "common": "Indonesia",
+        "official": "Republic of Indonesia"
+      },
+      "continent_code": "AS",
+      "capital": "Jakarta",
+      "calling_code": "+62",
+      "currency": "IDR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1904569.0,
+      "timezone": "UTC+07:00",
+      "official_language": "Indonesian",
+      "independent": true,
+      "highest_point": {
+        "name": "Puncak Jaya",
+        "height": 4884.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "IR",
+        "alpha3": "IRN"
+      },
+      "names": {
+        "common": "Iran",
+        "official": "Islamic Republic of Iran"
+      },
+      "continent_code": "AS",
+      "capital": "Tehran",
+      "calling_code": "+98",
+      "currency": "IRR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1648195.0,
+      "timezone": "UTC+03:30",
+      "official_language": "Persian (Farsi)",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Damavand",
+        "height": 5610.0
+      },
+      "lowest_point": {
+        "name": "Caspian Sea",
+        "height": -28.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "IQ",
+        "alpha3": "IRQ"
+      },
+      "names": {
+        "common": "Iraq",
+        "official": "Republic of Iraq"
+      },
+      "continent_code": "AS",
+      "capital": "Baghdad",
+      "calling_code": "+964",
+      "currency": "IQD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 438317.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Cheekha Dar",
+        "height": 3611.0
+      },
+      "lowest_point": {
+        "name": "Persian Gulf",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "IE",
+        "alpha3": "IRL"
+      },
+      "names": {
+        "common": "Ireland",
+        "official": "Republic of Ireland"
+      },
+      "continent_code": "EU",
+      "capital": "Dublin",
+      "calling_code": "+353",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 70273.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Carrauntoohil",
+        "height": 1038.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "IM",
+        "alpha3": "IMN"
+      },
+      "names": {
+        "common": "Isle of Man",
+        "official": "Isle of Man"
+      },
+      "continent_code": "EU",
+      "capital": "Douglas",
+      "calling_code": "+44",
+      "currency": "GBP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 572.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Snaefell",
+        "height": 621.0
+      },
+      "lowest_point": {
+        "name": "Irish Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "IL",
+        "alpha3": "ISR"
+      },
+      "names": {
+        "common": "Israel",
+        "official": "State of Israel"
+      },
+      "continent_code": "AS",
+      "capital": "Jerusalem",
+      "calling_code": "+972",
+      "currency": "ILS",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 20770.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Hebrew",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Meron",
+        "height": 1208.0
+      },
+      "lowest_point": {
+        "name": "Dead Sea",
+        "height": -431.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "IT",
+        "alpha3": "ITA"
+      },
+      "names": {
+        "common": "Italy",
+        "official": "Italian Republic"
+      },
+      "continent_code": "EU",
+      "capital": "Rome",
+      "calling_code": "+39",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 301336.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Italian",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Blanc de Courmayeur",
+        "height": 4748.0
+      },
+      "lowest_point": {
+        "name": "Jolanda di Savoia",
+        "height": -3.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CI",
+        "alpha3": "CIV"
+      },
+      "names": {
+        "common": "Ivory Coast",
+        "official": "Republic of Côte d'Ivoire"
+      },
+      "continent_code": "AF",
+      "capital": "Yamoussoukro",
+      "calling_code": "+225",
+      "currency": "XOF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 322463.0,
+      "timezone": "UTC+00:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Nimba",
+        "height": 1752.0
+      },
+      "lowest_point": {
+        "name": "Gulf of Guinea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "JM",
+        "alpha3": "JAM"
+      },
+      "names": {
+        "common": "Jamaica",
+        "official": "Jamaica"
+      },
+      "continent_code": "NA",
+      "capital": "Kingston",
+      "calling_code": "+1876",
+      "currency": "JMD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 10991.0,
+      "timezone": "UTC-05:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Blue Mountain Peak",
+        "height": 2256.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "JP",
+        "alpha3": "JPN"
+      },
+      "names": {
+        "common": "Japan",
+        "official": "Japan"
+      },
+      "continent_code": "AS",
+      "capital": "Tokyo",
+      "calling_code": "+81",
+      "currency": "JPY",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 377930.0,
+      "timezone": "UTC+09:00",
+      "official_language": "Japanese",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Fuji",
+        "height": 3776.0
+      },
+      "lowest_point": {
+        "name": "Hachiro-gata",
+        "height": -4.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "JE",
+        "alpha3": "JEY"
+      },
+      "names": {
+        "common": "Jersey",
+        "official": "Bailiwick of Jersey"
+      },
+      "continent_code": "EU",
+      "capital": "Saint Helier",
+      "calling_code": "+44",
+      "currency": "GBP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 116.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Les Platons",
+        "height": 143.0
+      },
+      "lowest_point": {
+        "name": "English Channel",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "JO",
+        "alpha3": "JOR"
+      },
+      "names": {
+        "common": "Jordan",
+        "official": "Hashemite Kingdom of Jordan"
+      },
+      "continent_code": "AS",
+      "capital": "Amman",
+      "calling_code": "+962",
+      "currency": "JOD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 89342.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Jabal Umm ad Dami",
+        "height": 1854.0
+      },
+      "lowest_point": {
+        "name": "Dead Sea",
+        "height": -431.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KZ",
+        "alpha3": "KAZ"
+      },
+      "names": {
+        "common": "Kazakhstan",
+        "official": "Republic of Kazakhstan"
+      },
+      "continent_code": "AS",
+      "capital": "Astana",
+      "calling_code": "+7",
+      "currency": "KZT",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2724900.0,
+      "timezone": "UTC+05:00",
+      "official_language": "Kazakh",
+      "independent": true,
+      "highest_point": {
+        "name": "Khan Tengri Peak",
+        "height": 6995.0
+      },
+      "lowest_point": {
+        "name": "Vpadina Kaundy",
+        "height": -132.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KE",
+        "alpha3": "KEN"
+      },
+      "names": {
+        "common": "Kenya",
+        "official": "Republic of Kenya"
+      },
+      "continent_code": "AF",
+      "capital": "Nairobi",
+      "calling_code": "+254",
+      "currency": "KES",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 580367.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Swahili",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Kenya",
+        "height": 5199.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KI",
+        "alpha3": "KIR"
+      },
+      "names": {
+        "common": "Kiribati",
+        "official": "Independent and Sovereign Republic of Kiribati"
+      },
+      "continent_code": "OC",
+      "capital": "Tarawa",
+      "calling_code": "+686",
+      "currency": "AUD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 811.0,
+      "timezone": "UTC+12:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Unnamed location on Banaba",
+        "height": 81.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "XK",
+        "alpha3": "UNK"
+      },
+      "names": {
+        "common": "Kosovo",
+        "official": "Republic of Kosovo"
+      },
+      "continent_code": "EU",
+      "capital": "Pristina",
+      "calling_code": "+383",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 10908.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Albanian",
+      "independent": true,
+      "highest_point": {
+        "name": "Gjeravica",
+        "height": 2656.0
+      },
+      "lowest_point": {
+        "name": "Drin i Bardhë",
+        "height": 297.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KW",
+        "alpha3": "KWT"
+      },
+      "names": {
+        "common": "Kuwait",
+        "official": "State of Kuwait"
+      },
+      "continent_code": "AS",
+      "capital": "Kuwait City",
+      "calling_code": "+965",
+      "currency": "KWD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 17818.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Unnamed location",
+        "height": 306.0
+      },
+      "lowest_point": {
+        "name": "Persian Gulf",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KG",
+        "alpha3": "KGZ"
+      },
+      "names": {
+        "common": "Kyrgyzstan",
+        "official": "Kyrgyz Republic"
+      },
+      "continent_code": "AS",
+      "capital": "Bishkek",
+      "calling_code": "+996",
+      "currency": "KGS",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 199951.0,
+      "timezone": "UTC+06:00",
+      "official_language": "Kyrgyz",
+      "independent": true,
+      "highest_point": {
+        "name": "Jengish Chokusu",
+        "height": 7439.0
+      },
+      "lowest_point": {
+        "name": "Kara-Daryya",
+        "height": 132.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LA",
+        "alpha3": "LAO"
+      },
+      "names": {
+        "common": "Laos",
+        "official": "Lao People's Democratic Republic"
+      },
+      "continent_code": "AS",
+      "capital": "Vientiane",
+      "calling_code": "+856",
+      "currency": "LAK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 236800.0,
+      "timezone": "UTC+07:00",
+      "official_language": "Lao",
+      "independent": true,
+      "highest_point": {
+        "name": "Phou Bia",
+        "height": 2818.0
+      },
+      "lowest_point": {
+        "name": "Mekong River",
+        "height": 70.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LV",
+        "alpha3": "LVA"
+      },
+      "names": {
+        "common": "Latvia",
+        "official": "Republic of Latvia"
+      },
+      "continent_code": "EU",
+      "capital": "Riga",
+      "calling_code": "+371",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 64559.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Latvian",
+      "independent": true,
+      "highest_point": {
+        "name": "Gaiziņkalns",
+        "height": 312.0
+      },
+      "lowest_point": {
+        "name": "Baltic Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LB",
+        "alpha3": "LBN"
+      },
+      "names": {
+        "common": "Lebanon",
+        "official": "Lebanese Republic"
+      },
+      "continent_code": "AS",
+      "capital": "Beirut",
+      "calling_code": "+961",
+      "currency": "LBP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 10452.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Qurnat as Sawda'",
+        "height": 3088.0
+      },
+      "lowest_point": {
+        "name": "Mediterranean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LS",
+        "alpha3": "LSO"
+      },
+      "names": {
+        "common": "Lesotho",
+        "official": "Kingdom of Lesotho"
+      },
+      "continent_code": "AF",
+      "capital": "Maseru",
+      "calling_code": "+266",
+      "currency": "LSL",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 30355.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Sotho",
+      "independent": true,
+      "highest_point": {
+        "name": "Thabana Ntlenyana",
+        "height": 3482.0
+      },
+      "lowest_point": {
+        "name": "Junction of Orange and Makhaleng rivers",
+        "height": 1400.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LR",
+        "alpha3": "LBR"
+      },
+      "names": {
+        "common": "Liberia",
+        "official": "Republic of Liberia"
+      },
+      "continent_code": "AF",
+      "capital": "Monrovia",
+      "calling_code": "+231",
+      "currency": "LRD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 111369.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Wuteve",
+        "height": 1440.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LY",
+        "alpha3": "LBY"
+      },
+      "names": {
+        "common": "Libya",
+        "official": "State of Libya"
+      },
+      "continent_code": "AF",
+      "capital": "Tripoli",
+      "calling_code": "+218",
+      "currency": "LYD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1759540.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Bikku Bitti",
+        "height": 2267.0
+      },
+      "lowest_point": {
+        "name": "Sabkhat Ghuzayyil",
+        "height": -47.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LI",
+        "alpha3": "LIE"
+      },
+      "names": {
+        "common": "Liechtenstein",
+        "official": "Principality of Liechtenstein"
+      },
+      "continent_code": "EU",
+      "capital": "Vaduz",
+      "calling_code": "+423",
+      "currency": "CHF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 160.0,
+      "timezone": "UTC+01:00",
+      "official_language": "German",
+      "independent": true,
+      "highest_point": {
+        "name": "Grauspitz",
+        "height": 2599.0
+      },
+      "lowest_point": {
+        "name": "Ruggeller Riet",
+        "height": 430.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LT",
+        "alpha3": "LTU"
+      },
+      "names": {
+        "common": "Lithuania",
+        "official": "Republic of Lithuania"
+      },
+      "continent_code": "EU",
+      "capital": "Vilnius",
+      "calling_code": "+370",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 65300.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Lithuanian",
+      "independent": true,
+      "highest_point": {
+        "name": "Aukštojas Hill",
+        "height": 294.0
+      },
+      "lowest_point": {
+        "name": "Baltic Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LU",
+        "alpha3": "LUX"
+      },
+      "names": {
+        "common": "Luxembourg",
+        "official": "Grand Duchy of Luxembourg"
+      },
+      "continent_code": "EU",
+      "capital": "Luxembourg",
+      "calling_code": "+352",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2586.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Luxembourgish",
+      "independent": true,
+      "highest_point": {
+        "name": "Kneiff",
+        "height": 560.0
+      },
+      "lowest_point": {
+        "name": "Moselle River",
+        "height": 133.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MO",
+        "alpha3": "MAC"
+      },
+      "names": {
+        "common": "Macau",
+        "official": "Macao Special Administrative Region of the People's Republic of China"
+      },
+      "continent_code": "AS",
+      "capital": "Macao",
+      "calling_code": "+853",
+      "currency": "MOP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 30.0,
+      "timezone": "UTC+08:00",
+      "official_language": "Chinese",
+      "independent": false,
+      "highest_point": {
+        "name": "Coloane Alto",
+        "height": 172.0
+      },
+      "lowest_point": {
+        "name": "South China Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MG",
+        "alpha3": "MDG"
+      },
+      "names": {
+        "common": "Madagascar",
+        "official": "Republic of Madagascar"
+      },
+      "continent_code": "AF",
+      "capital": "Antananarivo",
+      "calling_code": "+261",
+      "currency": "MGA",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 587041.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Malagasy",
+      "independent": true,
+      "highest_point": {
+        "name": "Maromokotro",
+        "height": 2876.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MW",
+        "alpha3": "MWI"
+      },
+      "names": {
+        "common": "Malawi",
+        "official": "Republic of Malawi"
+      },
+      "continent_code": "AF",
+      "capital": "Lilongwe",
+      "calling_code": "+265",
+      "currency": "MWK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 118484.0,
+      "timezone": "UTC+02:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Sapitwa Peak",
+        "height": 3002.0
+      },
+      "lowest_point": {
+        "name": "Shire River",
+        "height": 37.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MY",
+        "alpha3": "MYS"
+      },
+      "names": {
+        "common": "Malaysia",
+        "official": "Malaysia"
+      },
+      "continent_code": "AS",
+      "capital": "Kuala Lumpur",
+      "calling_code": "+60",
+      "currency": "MYR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 330803.0,
+      "timezone": "UTC+08:00",
+      "official_language": "Malay",
+      "independent": true,
+      "highest_point": {
+        "name": "Gunung Kinabalu",
+        "height": 4095.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MV",
+        "alpha3": "MDV"
+      },
+      "names": {
+        "common": "Maldives",
+        "official": "Republic of the Maldives"
+      },
+      "continent_code": "AS",
+      "capital": "Malé",
+      "calling_code": "+960",
+      "currency": "MVR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 300.0,
+      "timezone": "UTC+05:00",
+      "official_language": "Dhivehi",
+      "independent": true,
+      "highest_point": {
+        "name": "Villingili",
+        "height": 5.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ML",
+        "alpha3": "MLI"
+      },
+      "names": {
+        "common": "Mali",
+        "official": "Republic of Mali"
+      },
+      "continent_code": "AF",
+      "capital": "Bamako",
+      "calling_code": "+223",
+      "currency": "XOF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1240192.0,
+      "timezone": "UTC+00:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Hombori Tondo",
+        "height": 1155.0
+      },
+      "lowest_point": {
+        "name": "Senegal River",
+        "height": 23.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MT",
+        "alpha3": "MLT"
+      },
+      "names": {
+        "common": "Malta",
+        "official": "Republic of Malta"
+      },
+      "continent_code": "EU",
+      "capital": "Valletta",
+      "calling_code": "+356",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 316.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Maltese",
+      "independent": true,
+      "highest_point": {
+        "name": "Ta' Dmejrek",
+        "height": 253.0
+      },
+      "lowest_point": {
+        "name": "Mediterranean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MH",
+        "alpha3": "MHL"
+      },
+      "names": {
+        "common": "Marshall Islands",
+        "official": "Republic of the Marshall Islands"
+      },
+      "continent_code": "OC",
+      "capital": "Majuro",
+      "calling_code": "+692",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 181.0,
+      "timezone": "UTC+12:00",
+      "official_language": "Marshallese",
+      "independent": true,
+      "highest_point": {
+        "name": "Unnamed location on Likiep",
+        "height": 10.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MQ",
+        "alpha3": "MTQ"
+      },
+      "names": {
+        "common": "Martinique",
+        "official": "Martinique"
+      },
+      "continent_code": "NA",
+      "capital": "Fort-de-France",
+      "calling_code": "+596",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1128.0,
+      "timezone": "UTC-04:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Pelée",
+        "height": 1397.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MR",
+        "alpha3": "MRT"
+      },
+      "names": {
+        "common": "Mauritania",
+        "official": "Islamic Republic of Mauritania"
+      },
+      "continent_code": "AF",
+      "capital": "Nouakchott",
+      "calling_code": "+222",
+      "currency": "MRU",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1030700.0,
+      "timezone": "UTC+00:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Kediet ej Jill",
+        "height": 915.0
+      },
+      "lowest_point": {
+        "name": "Sebkha de Ndrhamcha",
+        "height": -5.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MU",
+        "alpha3": "MUS"
+      },
+      "names": {
+        "common": "Mauritius",
+        "official": "Republic of Mauritius"
+      },
+      "continent_code": "AF",
+      "capital": "Port Louis",
+      "calling_code": "+230",
+      "currency": "MUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2040.0,
+      "timezone": "UTC+04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Piton",
+        "height": 828.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "YT",
+        "alpha3": "MYT"
+      },
+      "names": {
+        "common": "Mayotte",
+        "official": "Department of Mayotte"
+      },
+      "continent_code": "AF",
+      "capital": "Mamoudzou",
+      "calling_code": "+262",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 374.0,
+      "timezone": "UTC+03:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Mont Bénara",
+        "height": 660.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MX",
+        "alpha3": "MEX"
+      },
+      "names": {
+        "common": "Mexico",
+        "official": "United Mexican States"
+      },
+      "continent_code": "NA",
+      "capital": "Mexico City",
+      "calling_code": "+52",
+      "currency": "MXN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1964375.0,
+      "timezone": "UTC-06:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Pico de Orizaba",
+        "height": 5636.0
+      },
+      "lowest_point": {
+        "name": "Laguna Salada",
+        "height": -10.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "FM",
+        "alpha3": "FSM"
+      },
+      "names": {
+        "common": "Micronesia",
+        "official": "Federated States of Micronesia"
+      },
+      "continent_code": "OC",
+      "capital": "Palikir",
+      "calling_code": "+691",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 702.0,
+      "timezone": "UTC+11:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Dolohmwar",
+        "height": 791.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MD",
+        "alpha3": "MDA"
+      },
+      "names": {
+        "common": "Moldova",
+        "official": "Republic of Moldova"
+      },
+      "continent_code": "EU",
+      "capital": "Chisinau",
+      "calling_code": "+373",
+      "currency": "MDL",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 33846.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Romanian",
+      "independent": true,
+      "highest_point": {
+        "name": "Dealul Bălănești",
+        "height": 430.0
+      },
+      "lowest_point": {
+        "name": "Dniester River",
+        "height": 2.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MC",
+        "alpha3": "MCO"
+      },
+      "names": {
+        "common": "Monaco",
+        "official": "Principality of Monaco"
+      },
+      "continent_code": "EU",
+      "capital": "Monaco",
+      "calling_code": "+377",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2.02,
+      "timezone": "UTC+01:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Chemin des Révoires",
+        "height": 161.0
+      },
+      "lowest_point": {
+        "name": "Mediterranean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MN",
+        "alpha3": "MNG"
+      },
+      "names": {
+        "common": "Mongolia",
+        "official": "Mongolia"
+      },
+      "continent_code": "AS",
+      "capital": "Ulaanbaatar",
+      "calling_code": "+976",
+      "currency": "MNT",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1564110.0,
+      "timezone": "UTC+08:00",
+      "official_language": "Mongolian",
+      "independent": true,
+      "highest_point": {
+        "name": "Khüiten Peak",
+        "height": 4374.0
+      },
+      "lowest_point": {
+        "name": "Hoh Nuur",
+        "height": 560.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ME",
+        "alpha3": "MNE"
+      },
+      "names": {
+        "common": "Montenegro",
+        "official": "Montenegro"
+      },
+      "continent_code": "EU",
+      "capital": "Podgorica",
+      "calling_code": "+382",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 13812.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Montenegrin",
+      "independent": true,
+      "highest_point": {
+        "name": "Zla Kolata",
+        "height": 2534.0
+      },
+      "lowest_point": {
+        "name": "Adriatic Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MS",
+        "alpha3": "MSR"
+      },
+      "names": {
+        "common": "Montserrat",
+        "official": "Montserrat"
+      },
+      "continent_code": "NA",
+      "capital": "Plymouth",
+      "calling_code": "+1664",
+      "currency": "XCD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 102.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Soufrière Hills",
+        "height": 915.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MA",
+        "alpha3": "MAR"
+      },
+      "names": {
+        "common": "Morocco",
+        "official": "Kingdom of Morocco"
+      },
+      "continent_code": "AF",
+      "capital": "Rabat",
+      "calling_code": "+212",
+      "currency": "MAD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 446550.0,
+      "timezone": "UTC+00:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Toubkal",
+        "height": 4165.0
+      },
+      "lowest_point": {
+        "name": "Sebkha Tah",
+        "height": -55.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MZ",
+        "alpha3": "MOZ"
+      },
+      "names": {
+        "common": "Mozambique",
+        "official": "Republic of Mozambique"
+      },
+      "continent_code": "AF",
+      "capital": "Maputo",
+      "calling_code": "+258",
+      "currency": "MZN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 801590.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Portuguese",
+      "independent": true,
+      "highest_point": {
+        "name": "Monte Binga",
+        "height": 2436.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MM",
+        "alpha3": "MMR"
+      },
+      "names": {
+        "common": "Myanmar",
+        "official": "Republic of the Union of Myanmar"
+      },
+      "continent_code": "AS",
+      "capital": "Naypyidaw",
+      "calling_code": "+95",
+      "currency": "MMK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 676578.0,
+      "timezone": "UTC+06:30",
+      "official_language": "Burmese",
+      "independent": true,
+      "highest_point": {
+        "name": "Hkakabo Razi",
+        "height": 5881.0
+      },
+      "lowest_point": {
+        "name": "Andaman Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NA",
+        "alpha3": "NAM"
+      },
+      "names": {
+        "common": "Namibia",
+        "official": "Republic of Namibia"
+      },
+      "continent_code": "AF",
+      "capital": "Windhoek",
+      "calling_code": "+264",
+      "currency": "NAD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 825615.0,
+      "timezone": "UTC+02:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Königstein",
+        "height": 2606.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NR",
+        "alpha3": "NRU"
+      },
+      "names": {
+        "common": "Nauru",
+        "official": "Republic of Nauru"
+      },
+      "continent_code": "OC",
+      "capital": "Yaren",
+      "calling_code": "+674",
+      "currency": "AUD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 21.0,
+      "timezone": "UTC+12:00",
+      "official_language": "Nauruan",
+      "independent": true,
+      "highest_point": {
+        "name": "Command Ridge",
+        "height": 71.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NP",
+        "alpha3": "NPL"
+      },
+      "names": {
+        "common": "Nepal",
+        "official": "Federal Democratic Republic of Nepal"
+      },
+      "continent_code": "AS",
+      "capital": "Kathmandu",
+      "calling_code": "+977",
+      "currency": "NPR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 147181.0,
+      "timezone": "UTC+05:45",
+      "official_language": "Nepali",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Everest",
+        "height": 8849.0
+      },
+      "lowest_point": {
+        "name": "Kanchan Kalan",
+        "height": 70.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NL",
+        "alpha3": "NLD"
+      },
+      "names": {
+        "common": "Netherlands",
+        "official": "Kingdom of the Netherlands"
+      },
+      "continent_code": "EU",
+      "capital": "Amsterdam",
+      "calling_code": "+31",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 41850.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Dutch",
+      "independent": true,
+      "highest_point": {
+        "name": "Vaalserberg",
+        "height": 322.0
+      },
+      "lowest_point": {
+        "name": "Zuidplaspolder",
+        "height": -7.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NC",
+        "alpha3": "NCL"
+      },
+      "names": {
+        "common": "New Caledonia",
+        "official": "New Caledonia"
+      },
+      "continent_code": "OC",
+      "capital": "Nouméa",
+      "calling_code": "+687",
+      "currency": "XPF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 18575.0,
+      "timezone": "UTC+11:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Mont Panié",
+        "height": 1628.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NZ",
+        "alpha3": "NZL"
+      },
+      "names": {
+        "common": "New Zealand",
+        "official": "New Zealand"
+      },
+      "continent_code": "OC",
+      "capital": "Wellington",
+      "calling_code": "+64",
+      "currency": "NZD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 270467.0,
+      "timezone": "UTC+12:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Aoraki / Mount Cook",
+        "height": 3724.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NI",
+        "alpha3": "NIC"
+      },
+      "names": {
+        "common": "Nicaragua",
+        "official": "Republic of Nicaragua"
+      },
+      "continent_code": "NA",
+      "capital": "Managua",
+      "calling_code": "+505",
+      "currency": "NIO",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 130373.0,
+      "timezone": "UTC-06:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Mogotón",
+        "height": 2085.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NE",
+        "alpha3": "NER"
+      },
+      "names": {
+        "common": "Niger",
+        "official": "Republic of Niger"
+      },
+      "continent_code": "AF",
+      "capital": "Niamey",
+      "calling_code": "+227",
+      "currency": "XOF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1267000.0,
+      "timezone": "UTC+01:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Idoukal-n-Taghès",
+        "height": 2022.0
+      },
+      "lowest_point": {
+        "name": "Niger River",
+        "height": 200.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NG",
+        "alpha3": "NGA"
+      },
+      "names": {
+        "common": "Nigeria",
+        "official": "Federal Republic of Nigeria"
+      },
+      "continent_code": "AF",
+      "capital": "Abuja",
+      "calling_code": "+234",
+      "currency": "NGN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 923768.0,
+      "timezone": "UTC+01:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Chappal Waddi",
+        "height": 2419.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NU",
+        "alpha3": "NIU"
+      },
+      "names": {
+        "common": "Niue",
+        "official": "Niue"
+      },
+      "continent_code": "OC",
+      "capital": "Alofi",
+      "calling_code": "+683",
+      "currency": "NZD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 260.0,
+      "timezone": "UTC-11:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Unnamed location near Mutalau",
+        "height": 68.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NF",
+        "alpha3": "NFK"
+      },
+      "names": {
+        "common": "Norfolk Island",
+        "official": "Territory of Norfolk Island"
+      },
+      "continent_code": "OC",
+      "capital": "Kingston",
+      "calling_code": "+672",
+      "currency": "AUD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 36.0,
+      "timezone": "UTC+11:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Bates",
+        "height": 319.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KP",
+        "alpha3": "PRK"
+      },
+      "names": {
+        "common": "North Korea",
+        "official": "Democratic People's Republic of Korea"
+      },
+      "continent_code": "AS",
+      "capital": "Pyongyang",
+      "calling_code": "+850",
+      "currency": "KPW",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 120538.0,
+      "timezone": "UTC+09:00",
+      "official_language": "Korean",
+      "independent": true,
+      "highest_point": {
+        "name": "Paektu-san",
+        "height": 2744.0
+      },
+      "lowest_point": {
+        "name": "Sea of Japan",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MK",
+        "alpha3": "MKD"
+      },
+      "names": {
+        "common": "North Macedonia",
+        "official": "Republic of North Macedonia"
+      },
+      "continent_code": "EU",
+      "capital": "Skopje",
+      "calling_code": "+389",
+      "currency": "MKD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 25713.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Macedonian",
+      "independent": true,
+      "highest_point": {
+        "name": "Golem Korab",
+        "height": 2753.0
+      },
+      "lowest_point": {
+        "name": "Vardar River",
+        "height": 50.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MP",
+        "alpha3": "MNP"
+      },
+      "names": {
+        "common": "Northern Mariana Islands",
+        "official": "Commonwealth of the Northern Mariana Islands"
+      },
+      "continent_code": "OC",
+      "capital": "Saipan",
+      "calling_code": "+1670",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 464.0,
+      "timezone": "UTC+10:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Tapochau",
+        "height": 474.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "NO",
+        "alpha3": "NOR"
+      },
+      "names": {
+        "common": "Norway",
+        "official": "Kingdom of Norway"
+      },
+      "continent_code": "EU",
+      "capital": "Oslo",
+      "calling_code": "+47",
+      "currency": "NOK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 323802.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Norwegian",
+      "independent": true,
+      "highest_point": {
+        "name": "Galdhøpiggen",
+        "height": 2469.0
+      },
+      "lowest_point": {
+        "name": "Norwegian Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "OM",
+        "alpha3": "OMN"
+      },
+      "names": {
+        "common": "Oman",
+        "official": "Sultanate of Oman"
+      },
+      "continent_code": "AS",
+      "capital": "Muscat",
+      "calling_code": "+968",
+      "currency": "OMR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 309500.0,
+      "timezone": "UTC+04:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Jabal Shams",
+        "height": 2980.0
+      },
+      "lowest_point": {
+        "name": "Arabian Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PK",
+        "alpha3": "PAK"
+      },
+      "names": {
+        "common": "Pakistan",
+        "official": "Islamic Republic of Pakistan"
+      },
+      "continent_code": "AS",
+      "capital": "Islamabad",
+      "calling_code": "+92",
+      "currency": "PKR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 881912.0,
+      "timezone": "UTC+05:00",
+      "official_language": "Urdu",
+      "independent": true,
+      "highest_point": {
+        "name": "K2",
+        "height": 8611.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PW",
+        "alpha3": "PLW"
+      },
+      "names": {
+        "common": "Palau",
+        "official": "Republic of Palau"
+      },
+      "continent_code": "OC",
+      "capital": "Ngerulmud",
+      "calling_code": "+680",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 459.0,
+      "timezone": "UTC+09:00",
+      "official_language": "Palauan",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Ngerchelchuus",
+        "height": 242.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PS",
+        "alpha3": "PSE"
+      },
+      "names": {
+        "common": "Palestine",
+        "official": "State of Palestine"
+      },
+      "continent_code": "AS",
+      "capital": "Ramallah",
+      "calling_code": "+970",
+      "currency": "ILS",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 6220.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Tall Asur",
+        "height": 1022.0
+      },
+      "lowest_point": {
+        "name": "Dead Sea",
+        "height": -431.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PA",
+        "alpha3": "PAN"
+      },
+      "names": {
+        "common": "Panama",
+        "official": "Republic of Panama"
+      },
+      "continent_code": "NA",
+      "capital": "Panama City",
+      "calling_code": "+507",
+      "currency": "PAB",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 75417.0,
+      "timezone": "UTC-05:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Volcán Barú",
+        "height": 3475.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PG",
+        "alpha3": "PNG"
+      },
+      "names": {
+        "common": "Papua New Guinea",
+        "official": "Independent State of Papua New Guinea"
+      },
+      "continent_code": "OC",
+      "capital": "Port Moresby",
+      "calling_code": "+675",
+      "currency": "PGK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 462840.0,
+      "timezone": "UTC+10:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Wilhelm",
+        "height": 4509.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PY",
+        "alpha3": "PRY"
+      },
+      "names": {
+        "common": "Paraguay",
+        "official": "Republic of Paraguay"
+      },
+      "continent_code": "SA",
+      "capital": "Asunción",
+      "calling_code": "+595",
+      "currency": "PYG",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 406752.0,
+      "timezone": "UTC-03:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Cerro Peró",
+        "height": 842.0
+      },
+      "lowest_point": {
+        "name": "Junction of Río Paraguay and Río Paraná",
+        "height": 46.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PE",
+        "alpha3": "PER"
+      },
+      "names": {
+        "common": "Peru",
+        "official": "Republic of Peru"
+      },
+      "continent_code": "SA",
+      "capital": "Lima",
+      "calling_code": "+51",
+      "currency": "PEN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1285216.0,
+      "timezone": "UTC-05:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Huascarán",
+        "height": 6768.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PH",
+        "alpha3": "PHL"
+      },
+      "names": {
+        "common": "Philippines",
+        "official": "Republic of the Philippines"
+      },
+      "continent_code": "AS",
+      "capital": "Manila",
+      "calling_code": "+63",
+      "currency": "PHP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 342353.0,
+      "timezone": "UTC+08:00",
+      "official_language": "Filipino",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Apo",
+        "height": 2954.0
+      },
+      "lowest_point": {
+        "name": "Philippine Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PN",
+        "alpha3": "PCN"
+      },
+      "names": {
+        "common": "Pitcairn Islands",
+        "official": "Pitcairn Group of Islands"
+      },
+      "continent_code": "OC",
+      "capital": "Adamstown",
+      "calling_code": "+64",
+      "currency": "NZD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 47.0,
+      "timezone": "UTC-08:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Pawala Valley Ridge",
+        "height": 347.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PL",
+        "alpha3": "POL"
+      },
+      "names": {
+        "common": "Poland",
+        "official": "Republic of Poland"
+      },
+      "continent_code": "EU",
+      "capital": "Warsaw",
+      "calling_code": "+48",
+      "currency": "PLN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 312679.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Polish",
+      "independent": true,
+      "highest_point": {
+        "name": "Rysy",
+        "height": 2499.0
+      },
+      "lowest_point": {
+        "name": "Raczki Elbląskie",
+        "height": -2.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PT",
+        "alpha3": "PRT"
+      },
+      "names": {
+        "common": "Portugal",
+        "official": "Portuguese Republic"
+      },
+      "continent_code": "EU",
+      "capital": "Lisbon",
+      "calling_code": "+351",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 92090.0,
+      "timezone": "UTC+00:00",
+      "official_language": "Portuguese",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Pico",
+        "height": 2351.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PR",
+        "alpha3": "PRI"
+      },
+      "names": {
+        "common": "Puerto Rico",
+        "official": "Commonwealth of Puerto Rico"
+      },
+      "continent_code": "NA",
+      "capital": "San Juan",
+      "calling_code": "+1",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 8870.0,
+      "timezone": "UTC-04:00",
+      "official_language": "Spanish",
+      "independent": false,
+      "highest_point": {
+        "name": "Cerro de Punta",
+        "height": 1338.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "QA",
+        "alpha3": "QAT"
+      },
+      "names": {
+        "common": "Qatar",
+        "official": "State of Qatar"
+      },
+      "continent_code": "AS",
+      "capital": "Doha",
+      "calling_code": "+974",
+      "currency": "QAR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 11586.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Qurayn Abu al Bawl",
+        "height": 103.0
+      },
+      "lowest_point": {
+        "name": "Persian Gulf",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "RO",
+        "alpha3": "ROU"
+      },
+      "names": {
+        "common": "Romania",
+        "official": "Romania"
+      },
+      "continent_code": "EU",
+      "capital": "Bucharest",
+      "calling_code": "+40",
+      "currency": "RON",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 238391.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Romanian",
+      "independent": true,
+      "highest_point": {
+        "name": "Moldoveanu Peak",
+        "height": 2544.0
+      },
+      "lowest_point": {
+        "name": "Black Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "RU",
+        "alpha3": "RUS"
+      },
+      "names": {
+        "common": "Russia",
+        "official": "Russian Federation"
+      },
+      "continent_code": "EU",
+      "capital": "Moscow",
+      "calling_code": "+7",
+      "currency": "RUB",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 17098242.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Russian",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Elbrus",
+        "height": 5642.0
+      },
+      "lowest_point": {
+        "name": "Caspian Sea",
+        "height": -28.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "RW",
+        "alpha3": "RWA"
+      },
+      "names": {
+        "common": "Rwanda",
+        "official": "Republic of Rwanda"
+      },
+      "continent_code": "AF",
+      "capital": "Kigali",
+      "calling_code": "+250",
+      "currency": "RWF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 26338.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Kinyarwanda",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Karisimbi",
+        "height": 4519.0
+      },
+      "lowest_point": {
+        "name": "Rusizi River",
+        "height": 950.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "RE",
+        "alpha3": "REU"
+      },
+      "names": {
+        "common": "Réunion",
+        "official": "Réunion Island"
+      },
+      "continent_code": "AF",
+      "capital": "Saint-Denis",
+      "calling_code": "+262",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2511.0,
+      "timezone": "UTC+04:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Piton des Neiges",
+        "height": 3069.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "BL",
+        "alpha3": "BLM"
+      },
+      "names": {
+        "common": "Saint Barthélemy",
+        "official": "Collectivity of Saint Barthélemy"
+      },
+      "continent_code": "NA",
+      "capital": "Gustavia",
+      "calling_code": "+590",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 21.0,
+      "timezone": "UTC-04:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Morne du Vitet",
+        "height": 286.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SH",
+        "alpha3": "SHN"
+      },
+      "names": {
+        "common": "Saint Helena, Ascension and Tristan da Cunha",
+        "official": "Saint Helena, Ascension and Tristan da Cunha"
+      },
+      "continent_code": "AF",
+      "capital": "Jamestown",
+      "calling_code": "+2",
+      "currency": "SHP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 394.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Queen Mary's Peak",
+        "height": 2062.0
+      },
+      "lowest_point": {
+        "name": "South Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KN",
+        "alpha3": "KNA"
+      },
+      "names": {
+        "common": "Saint Kitts and Nevis",
+        "official": "Federation of Saint Christopher and Nevis"
+      },
+      "continent_code": "NA",
+      "capital": "Basseterre",
+      "calling_code": "+1869",
+      "currency": "XCD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 261.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Liamuiga",
+        "height": 1156.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LC",
+        "alpha3": "LCA"
+      },
+      "names": {
+        "common": "Saint Lucia",
+        "official": "Saint Lucia"
+      },
+      "continent_code": "NA",
+      "capital": "Castries",
+      "calling_code": "+1758",
+      "currency": "XCD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 616.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Gimie",
+        "height": 950.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "MF",
+        "alpha3": "MAF"
+      },
+      "names": {
+        "common": "Saint Martin",
+        "official": "Saint Martin"
+      },
+      "continent_code": "NA",
+      "capital": "Marigot",
+      "calling_code": "+590",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 53.0,
+      "timezone": "UTC-04:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Pic Paradis",
+        "height": 424.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "PM",
+        "alpha3": "SPM"
+      },
+      "names": {
+        "common": "Saint Pierre and Miquelon",
+        "official": "Saint Pierre and Miquelon"
+      },
+      "continent_code": "NA",
+      "capital": "Saint-Pierre",
+      "calling_code": "+508",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 242.0,
+      "timezone": "UTC-03:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Morne de la Grande Montagne",
+        "height": 240.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "VC",
+        "alpha3": "VCT"
+      },
+      "names": {
+        "common": "Saint Vincent and the Grenadines",
+        "official": "Saint Vincent and the Grenadines"
+      },
+      "continent_code": "NA",
+      "capital": "Kingstown",
+      "calling_code": "+1784",
+      "currency": "XCD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 389.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "La Soufrière",
+        "height": 1234.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "WS",
+        "alpha3": "WSM"
+      },
+      "names": {
+        "common": "Samoa",
+        "official": "Independent State of Samoa"
+      },
+      "continent_code": "OC",
+      "capital": "Apia",
+      "calling_code": "+685",
+      "currency": "WST",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2842.0,
+      "timezone": "UTC+13:00",
+      "official_language": "Samoan",
+      "independent": true,
+      "highest_point": {
+        "name": "Mauga Silisili",
+        "height": 1858.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SM",
+        "alpha3": "SMR"
+      },
+      "names": {
+        "common": "San Marino",
+        "official": "Most Serene Republic of San Marino"
+      },
+      "continent_code": "EU",
+      "capital": "San Marino",
+      "calling_code": "+378",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 61.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Italian",
+      "independent": true,
+      "highest_point": {
+        "name": "Monte Titano",
+        "height": 749.0
+      },
+      "lowest_point": {
+        "name": "Ausa River",
+        "height": 55.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SA",
+        "alpha3": "SAU"
+      },
+      "names": {
+        "common": "Saudi Arabia",
+        "official": "Kingdom of Saudi Arabia"
+      },
+      "continent_code": "AS",
+      "capital": "Riyadh",
+      "calling_code": "+966",
+      "currency": "SAR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 2149690.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Jabal Sawda'",
+        "height": 3133.0
+      },
+      "lowest_point": {
+        "name": "Persian Gulf",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SN",
+        "alpha3": "SEN"
+      },
+      "names": {
+        "common": "Senegal",
+        "official": "Republic of Senegal"
+      },
+      "continent_code": "AF",
+      "capital": "Dakar",
+      "calling_code": "+221",
+      "currency": "XOF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 196722.0,
+      "timezone": "UTC+00:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Unnamed feature near Nepen Diakha",
+        "height": 648.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "RS",
+        "alpha3": "SRB"
+      },
+      "names": {
+        "common": "Serbia",
+        "official": "Republic of Serbia"
+      },
+      "continent_code": "EU",
+      "capital": "Belgrade",
+      "calling_code": "+381",
+      "currency": "RSD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 88361.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Serbian",
+      "independent": true,
+      "highest_point": {
+        "name": "Midžor",
+        "height": 2169.0
+      },
+      "lowest_point": {
+        "name": "Danube and Timok rivers",
+        "height": 35.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SC",
+        "alpha3": "SYC"
+      },
+      "names": {
+        "common": "Seychelles",
+        "official": "Republic of Seychelles"
+      },
+      "continent_code": "AF",
+      "capital": "Victoria",
+      "calling_code": "+248",
+      "currency": "SCR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 452.0,
+      "timezone": "UTC+04:00",
+      "official_language": "Seychellois Creole",
+      "independent": true,
+      "highest_point": {
+        "name": "Morne Seychellois",
+        "height": 905.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SL",
+        "alpha3": "SLE"
+      },
+      "names": {
+        "common": "Sierra Leone",
+        "official": "Republic of Sierra Leone"
+      },
+      "continent_code": "AF",
+      "capital": "Freetown",
+      "calling_code": "+232",
+      "currency": "SLE",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 71740.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Bintumani",
+        "height": 1948.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SG",
+        "alpha3": "SGP"
+      },
+      "names": {
+        "common": "Singapore",
+        "official": "Republic of Singapore"
+      },
+      "continent_code": "AS",
+      "capital": "Singapore",
+      "calling_code": "+65",
+      "currency": "SGD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 710.0,
+      "timezone": "UTC+08:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Bukit Timah",
+        "height": 164.0
+      },
+      "lowest_point": {
+        "name": "Singapore Strait",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SX",
+        "alpha3": "SXM"
+      },
+      "names": {
+        "common": "Sint Maarten",
+        "official": "Sint Maarten"
+      },
+      "continent_code": "NA",
+      "capital": "Philipsburg",
+      "calling_code": "+1721",
+      "currency": "XCG",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 34.0,
+      "timezone": "UTC-04:00",
+      "official_language": "Dutch",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Flagstaff",
+        "height": 386.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SK",
+        "alpha3": "SVK"
+      },
+      "names": {
+        "common": "Slovakia",
+        "official": "Slovak Republic"
+      },
+      "continent_code": "EU",
+      "capital": "Bratislava",
+      "calling_code": "+421",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 49037.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Slovak",
+      "independent": true,
+      "highest_point": {
+        "name": "Gerlachovský štít",
+        "height": 2655.0
+      },
+      "lowest_point": {
+        "name": "Bodrog River",
+        "height": 94.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SI",
+        "alpha3": "SVN"
+      },
+      "names": {
+        "common": "Slovenia",
+        "official": "Republic of Slovenia"
+      },
+      "continent_code": "EU",
+      "capital": "Ljubljana",
+      "calling_code": "+386",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 20273.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Slovene",
+      "independent": true,
+      "highest_point": {
+        "name": "Triglav",
+        "height": 2864.0
+      },
+      "lowest_point": {
+        "name": "Adriatic Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SB",
+        "alpha3": "SLB"
+      },
+      "names": {
+        "common": "Solomon Islands",
+        "official": "Solomon Islands"
+      },
+      "continent_code": "OC",
+      "capital": "Honiara",
+      "calling_code": "+677",
+      "currency": "SBD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 28896.0,
+      "timezone": "UTC+11:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Popomanaseu",
+        "height": 2335.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SO",
+        "alpha3": "SOM"
+      },
+      "names": {
+        "common": "Somalia",
+        "official": "Federal Republic of Somalia"
+      },
+      "continent_code": "AF",
+      "capital": "Mogadishu",
+      "calling_code": "+252",
+      "currency": "SOS",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 637657.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Somali",
+      "independent": true,
+      "highest_point": {
+        "name": "Shimbiris",
+        "height": 2416.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ZA",
+        "alpha3": "ZAF"
+      },
+      "names": {
+        "common": "South Africa",
+        "official": "Republic of South Africa"
+      },
+      "continent_code": "AF",
+      "capital": "Pretoria",
+      "calling_code": "+27",
+      "currency": "ZAR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1221037.0,
+      "timezone": "UTC+02:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mafadi",
+        "height": 3450.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GS",
+        "alpha3": "SGS"
+      },
+      "names": {
+        "common": "South Georgia",
+        "official": "South Georgia and the South Sandwich Islands"
+      },
+      "continent_code": "AN",
+      "capital": "King Edward Point",
+      "calling_code": "+500",
+      "currency": "GBP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 3903.0,
+      "timezone": "UTC-02:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Mount Paget",
+        "height": 2934.0
+      },
+      "lowest_point": {
+        "name": "South Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "KR",
+        "alpha3": "KOR"
+      },
+      "names": {
+        "common": "South Korea",
+        "official": "Republic of Korea"
+      },
+      "continent_code": "AS",
+      "capital": "Seoul",
+      "calling_code": "+82",
+      "currency": "KRW",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 100210.0,
+      "timezone": "UTC+09:00",
+      "official_language": "Korean",
+      "independent": true,
+      "highest_point": {
+        "name": "Halla-san",
+        "height": 1950.0
+      },
+      "lowest_point": {
+        "name": "Sea of Japan",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SS",
+        "alpha3": "SSD"
+      },
+      "names": {
+        "common": "South Sudan",
+        "official": "Republic of South Sudan"
+      },
+      "continent_code": "AF",
+      "capital": "Juba",
+      "calling_code": "+211",
+      "currency": "SSP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 619745.0,
+      "timezone": "UTC+02:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Kinyeti",
+        "height": 3187.0
+      },
+      "lowest_point": {
+        "name": "White Nile",
+        "height": 381.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ES",
+        "alpha3": "ESP"
+      },
+      "names": {
+        "common": "Spain",
+        "official": "Kingdom of Spain"
+      },
+      "continent_code": "EU",
+      "capital": "Madrid",
+      "calling_code": "+34",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 505992.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Teide",
+        "height": 3718.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "LK",
+        "alpha3": "LKA"
+      },
+      "names": {
+        "common": "Sri Lanka",
+        "official": "Democratic Socialist Republic of Sri Lanka"
+      },
+      "continent_code": "AS",
+      "capital": "Sri Jayawardenepura Kotte",
+      "calling_code": "+94",
+      "currency": "LKR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 65610.0,
+      "timezone": "UTC+05:30",
+      "official_language": "Sinhala",
+      "independent": true,
+      "highest_point": {
+        "name": "Pidurutalagala",
+        "height": 2524.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SD",
+        "alpha3": "SDN"
+      },
+      "names": {
+        "common": "Sudan",
+        "official": "Republic of the Sudan"
+      },
+      "continent_code": "AF",
+      "capital": "Khartoum",
+      "calling_code": "+249",
+      "currency": "SDG",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1886068.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Jabal Marra",
+        "height": 3042.0
+      },
+      "lowest_point": {
+        "name": "Red Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SR",
+        "alpha3": "SUR"
+      },
+      "names": {
+        "common": "Suriname",
+        "official": "Republic of Suriname"
+      },
+      "continent_code": "SA",
+      "capital": "Paramaribo",
+      "calling_code": "+597",
+      "currency": "SRD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 163820.0,
+      "timezone": "UTC-03:00",
+      "official_language": "Dutch",
+      "independent": true,
+      "highest_point": {
+        "name": "Juliana Top",
+        "height": 1230.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SJ",
+        "alpha3": "SJM"
+      },
+      "names": {
+        "common": "Svalbard and Jan Mayen",
+        "official": "Svalbard og Jan Mayen"
+      },
+      "continent_code": "EU",
+      "capital": "Longyearbyen",
+      "calling_code": "+4779",
+      "currency": "NOK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": -1.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Norwegian",
+      "independent": false,
+      "highest_point": {
+        "name": "Newtontoppen",
+        "height": 1713.0
+      },
+      "lowest_point": {
+        "name": "Arctic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SE",
+        "alpha3": "SWE"
+      },
+      "names": {
+        "common": "Sweden",
+        "official": "Kingdom of Sweden"
+      },
+      "continent_code": "EU",
+      "capital": "Stockholm",
+      "calling_code": "+46",
+      "currency": "SEK",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 450295.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Swedish",
+      "independent": true,
+      "highest_point": {
+        "name": "Kebnekaise",
+        "height": 2111.0
+      },
+      "lowest_point": {
+        "name": "Kristianstad",
+        "height": -2.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "CH",
+        "alpha3": "CHE"
+      },
+      "names": {
+        "common": "Switzerland",
+        "official": "Swiss Confederation"
+      },
+      "continent_code": "EU",
+      "capital": "Bern",
+      "calling_code": "+41",
+      "currency": "CHF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 41284.0,
+      "timezone": "UTC+01:00",
+      "official_language": "German",
+      "independent": true,
+      "highest_point": {
+        "name": "Dufourspitze",
+        "height": 4634.0
+      },
+      "lowest_point": {
+        "name": "Lake Maggiore",
+        "height": 195.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "SY",
+        "alpha3": "SYR"
+      },
+      "names": {
+        "common": "Syria",
+        "official": "Syrian Arab Republic"
+      },
+      "continent_code": "AS",
+      "capital": "Damascus",
+      "calling_code": "+963",
+      "currency": "SYP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 185180.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Hermon",
+        "height": 2814.0
+      },
+      "lowest_point": {
+        "name": "Lake Tiberias",
+        "height": -200.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ST",
+        "alpha3": "STP"
+      },
+      "names": {
+        "common": "São Tomé and Príncipe",
+        "official": "Democratic Republic of São Tomé and Príncipe"
+      },
+      "continent_code": "AF",
+      "capital": "São Tomé",
+      "calling_code": "+239",
+      "currency": "STN",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 964.0,
+      "timezone": "UTC+00:00",
+      "official_language": "Portuguese",
+      "independent": true,
+      "highest_point": {
+        "name": "Pico de São Tomé",
+        "height": 2024.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TW",
+        "alpha3": "TWN"
+      },
+      "names": {
+        "common": "Taiwan",
+        "official": "Republic of China (Taiwan)"
+      },
+      "continent_code": "AS",
+      "capital": "Taipei",
+      "calling_code": "+886",
+      "currency": "TWD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 36193.0,
+      "timezone": "UTC+08:00",
+      "official_language": "Chinese",
+      "independent": true,
+      "highest_point": {
+        "name": "Yu Shan",
+        "height": 3952.0
+      },
+      "lowest_point": {
+        "name": "South China Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TJ",
+        "alpha3": "TJK"
+      },
+      "names": {
+        "common": "Tajikistan",
+        "official": "Republic of Tajikistan"
+      },
+      "continent_code": "AS",
+      "capital": "Dushanbe",
+      "calling_code": "+992",
+      "currency": "TJS",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 143100.0,
+      "timezone": "UTC+05:00",
+      "official_language": "Tajik",
+      "independent": true,
+      "highest_point": {
+        "name": "Ismoil Somoni Peak",
+        "height": 7495.0
+      },
+      "lowest_point": {
+        "name": "Syr Darya",
+        "height": 300.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TZ",
+        "alpha3": "TZA"
+      },
+      "names": {
+        "common": "Tanzania",
+        "official": "United Republic of Tanzania"
+      },
+      "continent_code": "AF",
+      "capital": "Dodoma",
+      "calling_code": "+255",
+      "currency": "TZS",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 945087.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Swahili",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Kilimanjaro",
+        "height": 5895.0
+      },
+      "lowest_point": {
+        "name": "Indian Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TH",
+        "alpha3": "THA"
+      },
+      "names": {
+        "common": "Thailand",
+        "official": "Kingdom of Thailand"
+      },
+      "continent_code": "AS",
+      "capital": "Bangkok",
+      "calling_code": "+66",
+      "currency": "THB",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 513120.0,
+      "timezone": "UTC+07:00",
+      "official_language": "Thai",
+      "independent": true,
+      "highest_point": {
+        "name": "Doi Inthanon",
+        "height": 2565.0
+      },
+      "lowest_point": {
+        "name": "Gulf of Thailand",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TL",
+        "alpha3": "TLS"
+      },
+      "names": {
+        "common": "Timor-Leste",
+        "official": "Democratic Republic of Timor-Leste"
+      },
+      "continent_code": "AS",
+      "capital": "Dili",
+      "calling_code": "+670",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 14874.0,
+      "timezone": "UTC+09:00",
+      "official_language": "Tetum",
+      "independent": true,
+      "highest_point": {
+        "name": "Foho Tatamailau",
+        "height": 2963.0
+      },
+      "lowest_point": {
+        "name": "Timor Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TG",
+        "alpha3": "TGO"
+      },
+      "names": {
+        "common": "Togo",
+        "official": "Togolese Republic"
+      },
+      "continent_code": "AF",
+      "capital": "Lomé",
+      "calling_code": "+228",
+      "currency": "XOF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 56785.0,
+      "timezone": "UTC+00:00",
+      "official_language": "French",
+      "independent": true,
+      "highest_point": {
+        "name": "Mont Agou",
+        "height": 986.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TK",
+        "alpha3": "TKL"
+      },
+      "names": {
+        "common": "Tokelau",
+        "official": "Tokelau"
+      },
+      "continent_code": "OC",
+      "capital": null,
+      "calling_code": "+690",
+      "currency": "NZD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 12.0,
+      "timezone": "UTC+13:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Unnamed location",
+        "height": 5.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TO",
+        "alpha3": "TON"
+      },
+      "names": {
+        "common": "Tonga",
+        "official": "Kingdom of Tonga"
+      },
+      "continent_code": "OC",
+      "capital": "Nuku'alofa",
+      "calling_code": "+676",
+      "currency": "TOP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 747.0,
+      "timezone": "UTC+13:00",
+      "official_language": "Tongan",
+      "independent": true,
+      "highest_point": {
+        "name": "Kao",
+        "height": 1033.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TT",
+        "alpha3": "TTO"
+      },
+      "names": {
+        "common": "Trinidad and Tobago",
+        "official": "Republic of Trinidad and Tobago"
+      },
+      "continent_code": "NA",
+      "capital": "Port of Spain",
+      "calling_code": "+1868",
+      "currency": "TTD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 5130.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "El Cerro del Aripo",
+        "height": 940.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TN",
+        "alpha3": "TUN"
+      },
+      "names": {
+        "common": "Tunisia",
+        "official": "Tunisian Republic"
+      },
+      "continent_code": "AF",
+      "capital": "Tunis",
+      "calling_code": "+216",
+      "currency": "TND",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 163610.0,
+      "timezone": "UTC+01:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Jebel ech Chambi",
+        "height": 1544.0
+      },
+      "lowest_point": {
+        "name": "Shatt al Gharsah",
+        "height": -17.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TM",
+        "alpha3": "TKM"
+      },
+      "names": {
+        "common": "Turkmenistan",
+        "official": "Turkmenistan"
+      },
+      "continent_code": "AS",
+      "capital": "Ashgabat",
+      "calling_code": "+993",
+      "currency": "TMT",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 488100.0,
+      "timezone": "UTC+05:00",
+      "official_language": "Turkmen",
+      "independent": true,
+      "highest_point": {
+        "name": "Gora Ayribaba",
+        "height": 3139.0
+      },
+      "lowest_point": {
+        "name": "Vpadina Akchanaya",
+        "height": -81.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TC",
+        "alpha3": "TCA"
+      },
+      "names": {
+        "common": "Turks and Caicos Islands",
+        "official": "Turks and Caicos Islands"
+      },
+      "continent_code": "NA",
+      "capital": "Cockburn Town",
+      "calling_code": "+1649",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 948.0,
+      "timezone": "UTC-05:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Blue Hills",
+        "height": 49.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TV",
+        "alpha3": "TUV"
+      },
+      "names": {
+        "common": "Tuvalu",
+        "official": "Tuvalu"
+      },
+      "continent_code": "OC",
+      "capital": "Funafuti",
+      "calling_code": "+688",
+      "currency": "AUD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 26.0,
+      "timezone": "UTC+12:00",
+      "official_language": "Tuvaluan",
+      "independent": true,
+      "highest_point": {
+        "name": "Unnamed location on Niulakita",
+        "height": 5.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "TR",
+        "alpha3": "TUR"
+      },
+      "names": {
+        "common": "Türkiye",
+        "official": "Republic of Türkiye"
+      },
+      "continent_code": "AS",
+      "capital": "Ankara",
+      "calling_code": "+90",
+      "currency": "TRY",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 783562.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Turkish",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Ararat",
+        "height": 5137.0
+      },
+      "lowest_point": {
+        "name": "Mediterranean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "UG",
+        "alpha3": "UGA"
+      },
+      "names": {
+        "common": "Uganda",
+        "official": "Republic of Uganda"
+      },
+      "continent_code": "AF",
+      "capital": "Kampala",
+      "calling_code": "+256",
+      "currency": "UGX",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 241550.0,
+      "timezone": "UTC+03:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Margherita Peak",
+        "height": 5110.0
+      },
+      "lowest_point": {
+        "name": "Lake Albert",
+        "height": 621.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "UA",
+        "alpha3": "UKR"
+      },
+      "names": {
+        "common": "Ukraine",
+        "official": "Ukraine"
+      },
+      "continent_code": "EU",
+      "capital": "Kyiv",
+      "calling_code": "+380",
+      "currency": "UAH",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 603500.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Ukrainian",
+      "independent": true,
+      "highest_point": {
+        "name": "Hoverla",
+        "height": 2061.0
+      },
+      "lowest_point": {
+        "name": "Black Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AE",
+        "alpha3": "ARE"
+      },
+      "names": {
+        "common": "United Arab Emirates",
+        "official": "United Arab Emirates"
+      },
+      "continent_code": "AS",
+      "capital": "Abu Dhabi",
+      "calling_code": "+971",
+      "currency": "AED",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 83600.0,
+      "timezone": "UTC+04:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Jabal Yibir",
+        "height": 1910.0
+      },
+      "lowest_point": {
+        "name": "Persian Gulf",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "GB",
+        "alpha3": "GBR"
+      },
+      "names": {
+        "common": "United Kingdom",
+        "official": "United Kingdom of Great Britain and Northern Ireland"
+      },
+      "continent_code": "EU",
+      "capital": "London",
+      "calling_code": "+44",
+      "currency": "GBP",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 242900.0,
+      "timezone": "UTC+00:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Ben Nevis",
+        "height": 1345.0
+      },
+      "lowest_point": {
+        "name": "The Fens",
+        "height": -4.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "US",
+        "alpha3": "USA"
+      },
+      "names": {
+        "common": "United States",
+        "official": "United States of America"
+      },
+      "continent_code": "NA",
+      "capital": "Washington, D.C.",
+      "calling_code": "+1",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 9372610.0,
+      "timezone": "UTC-05:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Denali",
+        "height": 6190.0
+      },
+      "lowest_point": {
+        "name": "Death Valley",
+        "height": -86.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "UM",
+        "alpha3": "UMI"
+      },
+      "names": {
+        "common": "United States Minor Outlying Islands",
+        "official": "United States Minor Outlying Islands"
+      },
+      "continent_code": "NA",
+      "capital": null,
+      "calling_code": "+268",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 34.2,
+      "timezone": "UTC-11:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": null,
+      "lowest_point": null
+    },
+    {
+      "country_codes": {
+        "alpha2": "VI",
+        "alpha3": "VIR"
+      },
+      "names": {
+        "common": "United States Virgin Islands",
+        "official": "Virgin Islands of the United States"
+      },
+      "continent_code": "NA",
+      "capital": "Charlotte Amalie",
+      "calling_code": "+1340",
+      "currency": "USD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 347.0,
+      "timezone": "UTC-04:00",
+      "official_language": "English",
+      "independent": false,
+      "highest_point": {
+        "name": "Crown Mountain",
+        "height": 474.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "UY",
+        "alpha3": "URY"
+      },
+      "names": {
+        "common": "Uruguay",
+        "official": "Oriental Republic of Uruguay"
+      },
+      "continent_code": "SA",
+      "capital": "Montevideo",
+      "calling_code": "+598",
+      "currency": "UYU",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 181034.0,
+      "timezone": "UTC-03:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Cerro Catedral",
+        "height": 514.0
+      },
+      "lowest_point": {
+        "name": "Atlantic Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "UZ",
+        "alpha3": "UZB"
+      },
+      "names": {
+        "common": "Uzbekistan",
+        "official": "Republic of Uzbekistan"
+      },
+      "continent_code": "AS",
+      "capital": "Tashkent",
+      "calling_code": "+998",
+      "currency": "UZS",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 447400.0,
+      "timezone": "UTC+05:00",
+      "official_language": "Uzbek",
+      "independent": true,
+      "highest_point": {
+        "name": "Adelunga Toghi",
+        "height": 4301.0
+      },
+      "lowest_point": {
+        "name": "Sariqarnish Kuli",
+        "height": -12.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "VU",
+        "alpha3": "VUT"
+      },
+      "names": {
+        "common": "Vanuatu",
+        "official": "Republic of Vanuatu"
+      },
+      "continent_code": "OC",
+      "capital": "Port Vila",
+      "calling_code": "+678",
+      "currency": "VUV",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 12189.0,
+      "timezone": "UTC+11:00",
+      "official_language": "Bislama",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Tabwemasana",
+        "height": 1879.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "VA",
+        "alpha3": "VAT"
+      },
+      "names": {
+        "common": "Vatican City",
+        "official": "Vatican City State"
+      },
+      "continent_code": "EU",
+      "capital": "Vatican City",
+      "calling_code": "+379",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 0.44,
+      "timezone": "UTC+01:00",
+      "official_language": "Italian",
+      "independent": true,
+      "highest_point": {
+        "name": "Vatican Gardens",
+        "height": 75.0
+      },
+      "lowest_point": {
+        "name": "St. Peter's Square",
+        "height": 19.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "VE",
+        "alpha3": "VEN"
+      },
+      "names": {
+        "common": "Venezuela",
+        "official": "Bolivarian Republic of Venezuela"
+      },
+      "continent_code": "SA",
+      "capital": "Caracas",
+      "calling_code": "+58",
+      "currency": "VES",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 916445.0,
+      "timezone": "UTC-04:00",
+      "official_language": "Spanish",
+      "independent": true,
+      "highest_point": {
+        "name": "Pico Bolívar",
+        "height": 4978.0
+      },
+      "lowest_point": {
+        "name": "Caribbean Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "VN",
+        "alpha3": "VNM"
+      },
+      "names": {
+        "common": "Vietnam",
+        "official": "Socialist Republic of Vietnam"
+      },
+      "continent_code": "AS",
+      "capital": "Hanoi",
+      "calling_code": "+84",
+      "currency": "VND",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 331212.0,
+      "timezone": "UTC+07:00",
+      "official_language": "Vietnamese",
+      "independent": true,
+      "highest_point": {
+        "name": "Fansipan",
+        "height": 3143.0
+      },
+      "lowest_point": {
+        "name": "South China Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "WF",
+        "alpha3": "WLF"
+      },
+      "names": {
+        "common": "Wallis and Futuna",
+        "official": "Territory of the Wallis and Futuna Islands"
+      },
+      "continent_code": "OC",
+      "capital": "Mata-Utu",
+      "calling_code": "+681",
+      "currency": "XPF",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 142.0,
+      "timezone": "UTC+12:00",
+      "official_language": "French",
+      "independent": false,
+      "highest_point": {
+        "name": "Mont Lulu Fakahega",
+        "height": 765.0
+      },
+      "lowest_point": {
+        "name": "Pacific Ocean",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "EH",
+        "alpha3": "ESH"
+      },
+      "names": {
+        "common": "Western Sahara",
+        "official": "Sahrawi Arab Democratic Republic"
+      },
+      "continent_code": "AF",
+      "capital": "Laayoune",
+      "calling_code": "+2",
+      "currency": "MAD",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 266000.0,
+      "timezone": "UTC+00:00",
+      "official_language": "Arabic",
+      "independent": false,
+      "highest_point": {
+        "name": "Unnamed location",
+        "height": 805.0
+      },
+      "lowest_point": {
+        "name": "Sebkha Tah",
+        "height": -55.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "YE",
+        "alpha3": "YEM"
+      },
+      "names": {
+        "common": "Yemen",
+        "official": "Republic of Yemen"
+      },
+      "continent_code": "AS",
+      "capital": "Sana'a",
+      "calling_code": "+967",
+      "currency": "YER",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 527968.0,
+      "timezone": "UTC+03:00",
+      "official_language": "Arabic",
+      "independent": true,
+      "highest_point": {
+        "name": "Jabal an Nabi Shu'ayb",
+        "height": 3666.0
+      },
+      "lowest_point": {
+        "name": "Arabian Sea",
+        "height": 0.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ZM",
+        "alpha3": "ZMB"
+      },
+      "names": {
+        "common": "Zambia",
+        "official": "Republic of Zambia"
+      },
+      "continent_code": "AF",
+      "capital": "Lusaka",
+      "calling_code": "+260",
+      "currency": "ZMW",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 752612.0,
+      "timezone": "UTC+02:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mafinga Hills",
+        "height": 2339.0
+      },
+      "lowest_point": {
+        "name": "Zambezi River",
+        "height": 329.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "ZW",
+        "alpha3": "ZWE"
+      },
+      "names": {
+        "common": "Zimbabwe",
+        "official": "Republic of Zimbabwe"
+      },
+      "continent_code": "AF",
+      "capital": "Harare",
+      "calling_code": "+263",
+      "currency": "ZWG",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 390757.0,
+      "timezone": "UTC+02:00",
+      "official_language": "English",
+      "independent": true,
+      "highest_point": {
+        "name": "Mount Nyangani",
+        "height": 2592.0
+      },
+      "lowest_point": {
+        "name": "Junction of Runde and Save rivers",
+        "height": 162.0
+      }
+    },
+    {
+      "country_codes": {
+        "alpha2": "AX",
+        "alpha3": "ALA"
+      },
+      "names": {
+        "common": "Åland Islands",
+        "official": "Åland Islands"
+      },
+      "continent_code": "EU",
+      "capital": "Mariehamn",
+      "calling_code": "+35818",
+      "currency": "EUR",
+      "flags": {
+        "png": "",
+        "svg": "",
+        "icon": 0
+      },
+      "total_area": 1580.0,
+      "timezone": "UTC+02:00",
+      "official_language": "Swedish",
+      "independent": false,
+      "highest_point": {
+        "name": "Orrdalsklint",
+        "height": 129.0
+      },
+      "lowest_point": {
+        "name": "Baltic Sea",
+        "height": 0.0
+      }
+    }
+  ]
+}

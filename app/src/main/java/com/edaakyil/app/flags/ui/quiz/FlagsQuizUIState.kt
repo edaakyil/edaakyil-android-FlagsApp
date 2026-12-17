@@ -4,7 +4,7 @@ import com.edaakyil.app.flags.model.Country
 
 data class FlagsQuizUIState(
     val currentCountry: Country,
-    val currentOptions: Set<String> = emptySet(),
+    val currentOptions: List<String> = emptyList(),
     val currentFlagCount: Int = 1,
     val score: Int = 0,
     val isGuessWrong: Boolean = false,

@@ -1,12 +1,12 @@
 package com.edaakyil.app.flags.ui.quiz
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.edaakyil.app.flags.data.ContinentsData
-import com.edaakyil.app.flags.model.Continent
+import com.edaakyil.app.flags.data.CountryRepository
 import com.edaakyil.app.flags.model.Country
 import com.edaakyil.app.flags.ui.navigation.QuizDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,22 +17,37 @@ import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
 @HiltViewModel
-class FlagsQuizViewModel @Inject constructor(handle: SavedStateHandle) : ViewModel() {
-    private val continentId: Int = checkNotNull(handle[QuizDestination.continentTypeArg])
-    private val continent: Continent = ContinentsData.continentsList[continentId]
-    private val countries = continent.countries
+class FlagsQuizViewModel @Inject constructor(
+    handle: SavedStateHandle,
+    countryRepository: CountryRepository
+) : ViewModel() {
+    private val continentCode: String = checkNotNull(handle[QuizDestination.continentCodeArg])
+    private val countries = countryRepository.getCountriesByContinentCode(continentCode)
     private var usedCountries: MutableSet<Country> = mutableSetOf()
     private lateinit var selectedCountry: Country
-    //private lateinit var selectedOptions: Set<String>
+    private var currentCorrectOptionIndex by mutableIntStateOf(0)
+    var userGuess by mutableStateOf<Int?>(null)
+        private set
 
     /** Flags Quiz UI state */
     private val _uiState = MutableStateFlow(FlagsQuizUIState(currentCountry = pickRandomCountry()))
     val uiState: StateFlow<FlagsQuizUIState> = _uiState.asStateFlow()
-    var userGuess by mutableStateOf("")
-        private set
+
 
     init {
         resetQuiz()
+    }
+
+    /** Re-initializes the quiz data to restart the quiz. */
+    fun resetQuiz() {
+        usedCountries.clear()
+        val country = pickRandomCountry()
+        val options = getOptions(country)
+
+        _uiState.value = FlagsQuizUIState(
+            currentCountry = country,
+            currentOptions = options
+        )
     }
 
     private fun pickRandomCountry(): Country {
@@ -46,13 +61,17 @@ class FlagsQuizViewModel @Inject constructor(handle: SavedStateHandle) : ViewMod
         }
     }
 
-    private fun specifyOptions(country: Country): Set<String> {
+    private fun getOptions(country: Country): List<String> {
         val randomThree = countries
-            .filter { it.alpha2 != country.alpha2 }
+            .filter { it.codes.alpha3 != country.codes.alpha3 }
             .shuffled()
             .take(3)
 
-        return (randomThree + country).shuffled().map { it.nameCommon }.toSet()
+        val options = (randomThree + country).shuffled()
+            .also { currentCorrectOptionIndex = it.indexOf(country) }
+            .map { it.names.common }
+
+        return options
     }
 
     private fun updateQuizState(updatedScore: Int) {
@@ -65,7 +84,7 @@ class FlagsQuizViewModel @Inject constructor(handle: SavedStateHandle) : ViewMod
                 )
             } else {
                 val country = pickRandomCountry()
-                val options = specifyOptions(country)
+                val options = getOptions(country)
 
                 currentState.copy(
                     score = updatedScore,
@@ -77,20 +96,8 @@ class FlagsQuizViewModel @Inject constructor(handle: SavedStateHandle) : ViewMod
         }
     }
 
-    /** Re-initializes the quiz data to restart the quiz. */
-    fun resetQuiz() {
-        usedCountries.clear()
-        val country = pickRandomCountry()
-        val options = specifyOptions(country)
-
-        _uiState.value = FlagsQuizUIState(
-            currentCountry = country,
-            currentOptions = options
-        )
-    }
-
     /** Update the user's guess */
-    fun updateUserGuess(guessedCountry: String) {
+    fun updateUserGuess(guessedCountry: Int?) {
         userGuess = guessedCountry
     }
 
@@ -99,7 +106,7 @@ class FlagsQuizViewModel @Inject constructor(handle: SavedStateHandle) : ViewMod
      * Increases the score accordingly.
      */
     fun checkUserGuess() {
-        if (userGuess.equals(selectedCountry.nameCommon, ignoreCase = true)) {
+        if (userGuess == currentCorrectOptionIndex) {
             val updatedScore = _uiState.value.score.plus(10)
             updateQuizState(updatedScore)
         } else {
@@ -108,12 +115,12 @@ class FlagsQuizViewModel @Inject constructor(handle: SavedStateHandle) : ViewMod
             }
         }
 
-        updateUserGuess("")
+        updateUserGuess(null)
     }
 
     /** Skip to next flag */
     fun skipFlag() {
         updateQuizState(_uiState.value.score)
-        updateUserGuess("")
+        updateUserGuess(null)
     }
 }

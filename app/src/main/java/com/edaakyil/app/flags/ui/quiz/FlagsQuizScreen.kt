@@ -1,7 +1,5 @@
 package com.edaakyil.app.flags.ui.quiz
 
-import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,13 +7,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -39,7 +40,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
+import com.edaakyil.app.flags.data.flagUri
 import com.edaakyil.app.flags.ui.components.QuizButtonGroup
 import com.edaakyil.app.flags.ui.components.StarButton
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
@@ -57,6 +60,7 @@ fun FlagsQuizScreen(
         modifier = modifier
             .statusBarsPadding()
             .safeDrawingPadding()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp)
     ) {
         Spacer(Modifier.height(48.dp))
@@ -88,7 +92,7 @@ fun FlagsQuizScreen(
             QuestionCard(
                 flagCount = uiState.currentFlagCount,
                 isStarted = false,
-                flagResId = uiState.currentCountry.flagIconResId ?: R.drawable.broken_image,
+                flagUri = uiState.currentCountry.flagUri,
                 onStarIconClicked = {},
             )
 
@@ -96,7 +100,7 @@ fun FlagsQuizScreen(
 
             OptionsGroup(
                 options = uiState.currentOptions,
-                selectedOption = viewModel.userGuess,
+                selectedOptionIndex = viewModel.userGuess,
                 onOptionSelected = { viewModel.updateUserGuess(it) },
                 modifier = Modifier.align(Alignment.Start)
             )
@@ -113,8 +117,8 @@ fun FlagsQuizScreen(
 @Composable
 private fun QuestionCard(
     flagCount: Int,
+    flagUri: String,
     isStarted: Boolean,
-    @DrawableRes flagResId: Int,
     onStarIconClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -148,13 +152,14 @@ private fun QuestionCard(
                 )
             }
 
-            Image(
-                painter = painterResource(flagResId),
+            AsyncImage(
+                model = flagUri,
                 contentDescription = null,
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 16.dp, horizontal = 24.dp)
+                    //.shadow(elevation = 2.dp)
             )
 
             Text(
@@ -167,9 +172,9 @@ private fun QuestionCard(
 
 @Composable
 private fun OptionsGroup(
-    options: Set<String>,
-    selectedOption: String,
-    onOptionSelected: (String) -> Unit,
+    options: List<String>,
+    selectedOptionIndex: Int?,
+    onOptionSelected: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val labels = listOf('A', 'B', 'C', 'D')
@@ -180,8 +185,8 @@ private fun OptionsGroup(
             OptionButton(
                 text = option,
                 label = "${labels[index]}.",
-                isSelected = option == selectedOption,
-                onOptionSelected= { onOptionSelected(option) }
+                isSelected = index == selectedOptionIndex,
+                onOptionSelected= { onOptionSelected(index) }
             )
         }
     }
@@ -196,10 +201,10 @@ private fun OptionButton(
     modifier: Modifier = Modifier
 ) {
     Row(
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
         modifier = modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .heightIn(48.dp)
             .padding(horizontal = 16.dp)
             .selectable(
                 selected = isSelected,

@@ -11,7 +11,7 @@ import com.edaakyil.app.flags.ui.aboutme.InfoScreen
 import com.edaakyil.app.flags.ui.components.MainScreenSlot
 import com.edaakyil.app.flags.ui.details.DetailsScreen
 import com.edaakyil.app.flags.ui.home.HomeScreen
-import com.edaakyil.app.flags.ui.interests.InterestsScreen
+import com.edaakyil.app.flags.ui.details.DetailsMenuScreen
 import com.edaakyil.app.flags.ui.quiz.CapitalsQuizScreen
 import com.edaakyil.app.flags.ui.quiz.FlagsQuizScreen
 import com.edaakyil.app.flags.ui.quiz.QuizMenuScreen
@@ -50,13 +50,13 @@ fun FlagsNavHost(
             }
         }
 
-        composable(route = InterestsDestination.route) {
+        composable(route = DetailsMenuDestination.route) {
             MainScreenSlot(
-                currentDestination = InterestsDestination,
+                currentDestination = DetailsMenuDestination,
                 onNavigationItemSelected = { navController.navigateSingleTopTo(route = it.route) }
             ) {
-                InterestsScreen(
-                    onContinentClicked = { index -> navController.navigateToDetails(index) },
+                DetailsMenuScreen(
+                    onContinentClicked = { code -> navController.navigateToDetails(code) },
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -66,11 +66,8 @@ fun FlagsNavHost(
             route = DetailsDestination.routeWithArgs,
             arguments = DetailsDestination.arguments,
             deepLinks = DetailsDestination.deepLinks
-        ) { navBackStackEntry ->
-            val continentIndex = navBackStackEntry.arguments?.getInt(DetailsDestination.continentIndexArg) ?: 0
-
+        ) { _ ->
             DetailsScreen(
-                continentIndex = continentIndex,
                 modifier = Modifier.fillMaxSize()
             )
         }
@@ -81,7 +78,7 @@ fun FlagsNavHost(
                 onNavigationItemSelected = { navController.navigateSingleTopTo(route = it.route) }
             ) {
                 QuizMenuScreen(
-                    onStartButtonClicked = { quiz, continent-> navController.navigateToQuiz(quiz, continent) },
+                    onStartQuiz = { quiz, continent-> navController.navigateToQuiz(quiz, continent) },
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -126,8 +123,8 @@ private fun NavHostController.navigateSingleTopTo(route: String) = this.navigate
     }
 }
 
-private fun NavHostController.navigateToQuiz(quizTypeIndex: Int, continentIndex: Int) {
-    this.navigate("${QuizDestination.route}/$quizTypeIndex/$continentIndex") {
+private fun NavHostController.navigateToQuiz(quizTypeIndex: Int, continentCode: String) {
+    this.navigate("${QuizDestination.route}/$quizTypeIndex/$continentCode") {
         launchSingleTop = true
         popUpTo(QuizMenuDestination.route) {
             inclusive = false
@@ -135,9 +132,9 @@ private fun NavHostController.navigateToQuiz(quizTypeIndex: Int, continentIndex:
     }
 }
 
-private fun NavHostController.navigateToDetails(continentIndex: Int) {
-    this.navigate("${DetailsDestination.route}/$continentIndex") {
+private fun NavHostController.navigateToDetails(continentCode: String) {
+    this.navigate("${DetailsDestination.route}/$continentCode") {
         launchSingleTop = true
-        popUpTo(InterestsDestination.route) { inclusive = false }
+        popUpTo(DetailsMenuDestination.route) { inclusive = false }
     }
 }

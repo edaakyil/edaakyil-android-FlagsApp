@@ -1,7 +1,6 @@
 package com.edaakyil.app.flags.ui.details
 
 import android.speech.tts.TextToSpeech
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,14 +23,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -41,22 +38,24 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Devices.PIXEL_XL
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
-import com.edaakyil.app.flags.data.ContinentsData
+import com.edaakyil.app.flags.data.flagUri
 import com.edaakyil.app.flags.model.Country
+import com.edaakyil.app.flags.model.CountryCodes
+import com.edaakyil.app.flags.model.Names
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 import com.edaakyil.app.flags.ui.theme.bottomShadow
 import com.edaakyil.app.flags.ui.util.rememberTextToSpeech
 
 @Composable
 fun DetailsScreen(
-    continentIndex: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: DetailsViewModel = hiltViewModel()
 ) {
-    val continent = ContinentsData.continentsList[continentIndex]
-    val countries = continent.countries.toList()
-    var openDetailsDialog by rememberSaveable { mutableStateOf(false) }
-    var selectedCountryIndex by rememberSaveable { mutableIntStateOf(0) }
+    val uiState: DetailsUiState by viewModel.uiState.collectAsState()
     val tts = rememberTextToSpeech(languageTag = "en")
 
     Column(
@@ -73,7 +72,7 @@ fun DetailsScreen(
                 )
         ) {
             Text(
-                text = continent.name,
+                text = uiState.continentName,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.SemiBold,
                 fontStyle = FontStyle.Italic,
@@ -84,21 +83,10 @@ fun DetailsScreen(
 
         Spacer(Modifier.height(8.dp))
 
-        DetailsList(
-            countriesList = countries,
-            onImageClicked = { index ->
-                selectedCountryIndex = index
-                openDetailsDialog = !openDetailsDialog
-            },
-            onCountryNameRead = { text ->
-                tts?.speak(
-                    text,
-                    TextToSpeech.QUEUE_FLUSH,
-                    null,
-                    text
-                )
-            },
-            onCapitalNameRead = { text ->
+        CountryColumnList(
+            countriesList = uiState.countries,
+            onImageClicked = { code -> viewModel.openDetailsDialog(code) },
+            onRead = { text ->
                 tts?.speak(
                     text,
                     TextToSpeech.QUEUE_FLUSH,
@@ -109,21 +97,20 @@ fun DetailsScreen(
             modifier = Modifier.weight(1f)
         )
 
-        if (openDetailsDialog) {
+        if (uiState.isDialogOpen) {
             DetailsDialogElement(
-                country = countries[selectedCountryIndex],
-                onDismissRequest = { openDetailsDialog = false }
+                country = uiState.selectedCountry!!,
+                onDismissRequest = { viewModel.closeDetailsDialog() }
             )
         }
     }
 }
 
 @Composable
-fun DetailsList(
+fun CountryColumnList(
     countriesList: List<Country>,
-    onImageClicked: (Int) -> Unit,
-    onCountryNameRead: (String) -> Unit,
-    onCapitalNameRead: (String) -> Unit,
+    onImageClicked: (String) -> Unit,
+    onRead: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -134,9 +121,9 @@ fun DetailsList(
         itemsIndexed(countriesList) { index, country ->
             CountryDetailsCard(
                 country = country,
-                onCountryNameRead = { onCountryNameRead(country.nameCommon) },
-                onCapitalNameRead = { onCapitalNameRead(country.capital ?: "_") },
-                onImageClicked = { onImageClicked(index) },
+                onCountryNameRead = { onRead(country.names.common) },
+                onCapitalNameRead = { onRead(country.capital ?: "_") },
+                onImageClicked = { onImageClicked(country.codes.alpha3) },
                 modifier = Modifier.wrapContentHeight()
             )
 
@@ -162,18 +149,19 @@ private fun CountryDetailsCard(
         modifier = modifier.fillMaxHeight(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Image(
-            painter = painterResource(country.flagIconResId ?: R.drawable.broken_image),
-            contentDescription = country.nameCommon,
+        AsyncImage(
+            model = country.flagUri,
+            contentDescription = country.names.common,
+            contentScale = ContentScale.Fit,
             modifier = Modifier
-                .size(80.dp)
+                .size(72.dp)
                 .clickable(
                     role = Role.Image,
                     onClick = onImageClicked
                 )
         )
 
-        Spacer(Modifier.width(24.dp))
+        Spacer(Modifier.width(16.dp))
 
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -190,8 +178,9 @@ private fun CountryDetailsCard(
                     )
             ) {
                 Text(
-                    text = country.nameCommon,
+                    text = country.names.common,
                     style = MaterialTheme.typography.headlineSmall,
+                    fontSize = 20.sp,
                     //fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF242127)
                 )
@@ -232,10 +221,35 @@ private fun CountryDetailsCard(
     }
 }
 
+@Preview
+@Composable
+private fun CountryDetailsCardPreview() {
+    val country = Country(
+        codes = CountryCodes(alpha2 = "AR", alpha3 = "ARG"),
+        names = Names(common = "Argentina", official = "Argentine Republic"),
+        capital = "Buenos Aires",
+        officialLanguage = "Spanish",
+        independent = true,
+        currency = "ARS",
+        totalArea = 2780400.0,
+        callingCode = "+54",
+        timezone = "UTC-03:00",
+        continentCode = "SA",
+    )
+
+    FlagsTheme {
+        CountryColumnList(
+            countriesList = List(5) { country },
+            onImageClicked = {},
+            onRead = {}
+        )
+    }
+}
+
 @Preview(device = PIXEL_XL)
 @Composable
 private fun DetailsScreenPreview() {
     FlagsTheme {
-        DetailsScreen(continentIndex = 2)
+        DetailsScreen()
     }
 }

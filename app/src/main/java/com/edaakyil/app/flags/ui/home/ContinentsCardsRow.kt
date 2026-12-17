@@ -14,19 +14,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.edaakyil.app.flags.data.ContinentsData
+import com.edaakyil.app.flags.data.ContinentRepository
+import com.edaakyil.app.flags.model.Continent
 import com.edaakyil.app.flags.ui.components.ContinentCardElement
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
-fun ContinentsCardsRow(modifier: Modifier = Modifier) {
+fun ContinentsCardsRow(
+    modifier: Modifier = Modifier,
+    continents: List<Continent> = ContinentRepository().continents
+) {
     Row(
         modifier = modifier.horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Spacer(modifier = Modifier.width(0.dp))
 
-        ContinentsData.continentsList.forEach {
+        continents.forEach {
             var startedState by rememberSaveable { mutableStateOf(false) }
 
             ContinentCardElement(

@@ -29,6 +29,7 @@
 
     <!-- Quiz Menu Screen -->
     <string name="quiz_menu_title">Quiz Time</string>
+    <string name="start_quiz">Let\'s start</string>
 
     <!-- Quiz Screen -->
     <string name="quiz_title">Quiz</string>

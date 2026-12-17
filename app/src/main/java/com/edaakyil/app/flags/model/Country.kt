@@ -1,8 +1,54 @@
 package com.edaakyil.app.flags.model
 
-import androidx.compose.runtime.Immutable
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
-@Immutable
+@Serializable
+data class Country(
+    @SerialName("country_codes")
+    val codes: CountryCodes,
+    val names: Names,
+    val capital: String? = null,
+    @SerialName("official_language")
+    val officialLanguage: String? = null,
+    val independent: Boolean,
+    val currency: String? = null,
+    @SerialName("total_area")
+    val totalArea: Double,
+    @SerialName("calling_code")
+    val callingCode: String? = null,
+    val timezone: String? = null,
+    @SerialName("continent_code")
+    val continentCode: String,
+    @SerialName("highest_point")
+    val highestPoint: ElevationPoint? = null,
+    @SerialName("lowest_point")
+    val lowestPoint: ElevationPoint? = null
+)
+
+@Serializable
+data class Names(
+    val common: String,
+    val official: String
+)
+
+@Serializable
+data class CountryCodes(
+    val alpha2: String,
+    val alpha3: String
+)
+
+@Serializable
+data class ElevationPoint(val name: String, val height: Double)
+
+//@Serializable
+//data class Flags(
+//    val png: String? = null,
+//    val svg: String? = null,
+//    val icon: String? = null
+//)
+
+/*
 data class Country(
     val alpha2: String,
     val alpha3: String,
@@ -25,32 +71,5 @@ data class Country(
     //val flags: Flag?,
     //val highestPoint: HighestPoint?,
     //val lowestPoint: LowestPoint?,
-)
-
-/*
-data class Names(
-    val common: String,
-    val official: String
-)
-
-data class Flags(
-    val urlPng: String? = null,
-    val urlSvg: String? = null,
-    val iconResId: Int? = null,
-)
-
-data class HighestPoint(
-    val name: String,
-    val height: Double,
-)
-
-data class LowestPoint(
-    val name: String,
-    val height: Double,
-)
-
-data class CountryCodes(
-    val alpha2: String,
-    val alpha3: String
 )
 */

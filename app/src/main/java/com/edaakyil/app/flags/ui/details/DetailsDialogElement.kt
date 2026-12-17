@@ -1,6 +1,5 @@
 package com.edaakyil.app.flags.ui.details
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,14 +15,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.tooling.preview.Devices.PIXEL_XL
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import com.edaakyil.app.flags.R
+import coil3.compose.AsyncImage
+import com.edaakyil.app.flags.data.flagUri
 import com.edaakyil.app.flags.model.Country
+import com.edaakyil.app.flags.model.CountryCodes
+import com.edaakyil.app.flags.model.Names
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
@@ -41,9 +42,9 @@ fun DetailsDialogElement(
             )
         ) {
             Column {
-                Image(
-                    painter = painterResource(country.flagIconResId ?: R.drawable.broken_image),
-                    contentDescription = country.nameCommon,
+                AsyncImage(
+                    model = country.flagUri,
+                    contentDescription = country.names.common,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -54,7 +55,7 @@ fun DetailsDialogElement(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    text = country.nameCommon,
+                    text = country.names.common,
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 24.dp)
@@ -80,22 +81,16 @@ fun DetailsDialogElement(
 @Composable
 private fun DetailsDialogElementPreview() {
     val country = Country(
-        alpha2 = "AR",
-        alpha3 = "ARG",
-        nameCommon = "Argentina",
-        nameOfficial = "Argentine Republic",
+        codes = CountryCodes(alpha2 = "AR", alpha3 = "ARG"),
+        names = Names(common = "Argentina", official = "Argentine Republic"),
         capital = "Buenos Aires",
         officialLanguage = "Spanish",
-        isSovereignState = true,
+        independent = true,
         currency = "ARS",
         totalArea = 2780400.0,
         callingCode = "+54",
         timezone = "UTC-03:00",
-        flagPngUrl = "",
-        flagSvgUrl = "",
-        flagIconResId = 0,
         continentCode = "SA",
-        memberOfOrganizationCodes = listOf("UN", "G20", "OAS")
     )
 
     FlagsTheme {

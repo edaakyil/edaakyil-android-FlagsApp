@@ -1,19 +1,18 @@
 package com.edaakyil.app.flags.ui.quiz
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.paddingFromBaseline
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -25,40 +24,46 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
-import com.edaakyil.app.flags.data.ContinentsData
+import com.edaakyil.app.flags.data.imageUri
 import com.edaakyil.app.flags.model.Continent
+import com.edaakyil.app.flags.ui.components.ShadowedArrowIcon
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
 fun QuizMenuScreen(
-    onStartButtonClicked: (Int, Int) -> Unit,
+    onStartQuiz: (Int, String) -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: QuizMenuViewModel = hiltViewModel()
 ) {
-    var continentIndex by rememberSaveable { mutableIntStateOf(0) }
     val quizTypes = listOf("Flags", "Capitals")
     var quizTypeIndex by rememberSaveable { mutableIntStateOf(0) }
 
     Column(
-        modifier = modifier.padding(all = 24.dp),
+        modifier = modifier.padding(vertical = 24.dp, horizontal = 32.dp),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Card(modifier = Modifier) {
+        Card(modifier = Modifier.fillMaxWidth()) {
             Column(
-                modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 24.dp)
             ) {
                 ContinentOptionElement(
-                    continent = ContinentsData.continentsList[continentIndex],
-                    onNextButtonClicked = { if (continentIndex < ContinentsData.continentsList.lastIndex) continentIndex++ else continentIndex = 0 },
-                    onPreviousButtonClicked = { if (continentIndex > 0) continentIndex-- else continentIndex = ContinentsData.continentsList.lastIndex },
+                    continent = viewModel.currentContinent,
+                    onNextButtonClicked = { viewModel.onNextButtonClicked() },
+                    onPreviousButtonClicked = { viewModel.onPreviousButtonClicked() },
+                    modifier = Modifier.padding(bottom = 8.dp)
                 )
 
                 SingleChoiceSegmentedButton(
@@ -70,13 +75,17 @@ fun QuizMenuScreen(
             }
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(24.dp))
         
         Button(
-            onClick = { onStartButtonClicked(quizTypeIndex, continentIndex) },
+            onClick = { onStartQuiz(quizTypeIndex, viewModel.currentContinent.code) },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Let's start")
+            Text(
+                text = stringResource(R.string.start_quiz),
+                style = MaterialTheme.typography.titleMedium,
+                fontSize = 20.sp
+            )
         }
     }
 }
@@ -88,45 +97,48 @@ fun ContinentOptionElement(
     onPreviousButtonClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(
+    Column(
         modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        IconButton(
-            onClick = onPreviousButtonClicked,
-            modifier = Modifier.offset(y = 8.dp)
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.arrow_back_ios),
-                contentDescription = stringResource(R.string.back)
-            )
-        }
+        Text(
+            text = continent.name,
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.paddingFromBaseline(bottom = 24.dp)
+        )
 
-        Column(
-            modifier = Modifier.weight(1f),
-            horizontalAlignment = Alignment.CenterHorizontally
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
         ) {
-            Text(
-                text = continent.name,
-                modifier = Modifier.paddingFromBaseline(bottom = 16.dp)
-            )
 
-            Image(
-                painter = painterResource(continent.imageResId),
+            IconButton(
+                onClick = onPreviousButtonClicked,
+                modifier = Modifier.size(36.dp)
+            ) {
+                ShadowedArrowIcon(
+                    painter = painterResource(R.drawable.arrow_back_ios),
+                    contentDescription = stringResource(R.string.back)
+                )
+            }
+
+            AsyncImage(
+                model = continent.imageUri,
                 contentDescription = continent.name,
-                contentScale = ContentScale.Fit,
+                modifier = Modifier.weight(1f).height(120.dp)
             )
-        }
 
-        IconButton(
-            onClick = onNextButtonClicked,
-            modifier = Modifier.offset(y = 8.dp)
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.arrow_forward_ios),
-                contentDescription = stringResource(R.string.forward)
-            )
+            IconButton(
+                onClick = onNextButtonClicked,
+                modifier = Modifier
+                    .size(36.dp)
+                    //.offset(y = 8.dp)
+            ) {
+                ShadowedArrowIcon(
+                    painter = painterResource(R.drawable.arrow_forward_ios),
+                    contentDescription = stringResource(R.string.back)
+                )
+            }
         }
     }
 }
@@ -143,7 +155,7 @@ fun SingleChoiceSegmentedButton(
             SegmentedButton(
                 selected = index == selectedIndex,
                 onClick = { onQuizTypeChanged(index) },
-                label = { Text(text = label) },
+                label = { Text(text = label, style = MaterialTheme.typography.titleMedium) },
                 shape = SegmentedButtonDefaults.itemShape(
                     index = index,
                     count = options.size
@@ -153,17 +165,12 @@ fun SingleChoiceSegmentedButton(
     }
 }
 
-//@Composable
-//private fun QuizDropdownMenu(modifier: Modifier = Modifier) {
-//
-//}
-
 @Preview
 @Composable
 private fun QuizMenuScreenPreview() {
     FlagsTheme {
         QuizMenuScreen(
-            onStartButtonClicked = { _, _ -> }
+            onStartQuiz = { _, _ -> }
         )
     }
 }

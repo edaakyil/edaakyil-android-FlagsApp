@@ -10,18 +10,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.edaakyil.app.flags.R
-import com.edaakyil.app.flags.data.ContinentsData
+import com.edaakyil.app.flags.data.ContinentRepository
 import com.edaakyil.app.flags.model.Continent
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
 fun ContinentCardElement(
-    //title: String,
-    //countries: Int,
     continent: Continent,
     isStarted: Boolean,
     onStarIconClicked: () -> Unit,
@@ -50,9 +46,9 @@ fun ContinentCardElement(
                 )
             }
 
-            Text(
-                text = stringResource(R.string.number_of_countries, continent.countries.size)
-            )
+            //Text(
+            //    text = stringResource(R.string.number_of_countries, continent.countriesCodes.size)
+            //)
         }
     }
 }
@@ -62,9 +58,7 @@ fun ContinentCardElement(
 private fun ContinentCardElementPreview() {
     FlagsTheme {
         ContinentCardElement(
-            //title = "Africa",
-            //countries = 54,
-            continent = ContinentsData.getContinent("North America"),
+            continent = ContinentRepository().continents[0],
             isStarted = false,
             onCardClicked = {},
             onStarIconClicked = {}

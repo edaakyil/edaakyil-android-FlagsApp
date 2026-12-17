@@ -19,13 +19,13 @@ import com.edaakyil.app.flags.R
 
 val bottomBarNavigationDestinations = listOf(
     HomeDestination,
-    InterestsDestination,
+    DetailsMenuDestination,
     QuizMenuDestination
 )
 
 val destinations = listOf(
     HomeDestination,
-    InterestsDestination,
+    DetailsMenuDestination,
     SearchDestination,
     QuizMenuDestination,
     SettingsDestination
@@ -42,12 +42,6 @@ data object HomeDestination : NavigationDestination {
     override val route = "home"
     override val titleResId = R.string.home_title
     override val iconResId = R.drawable.home
-}
-
-data object InterestsDestination : NavigationDestination {
-    override val route = "interests"
-    override val titleResId = R.string.interests_title
-    override val iconResId = R.drawable.list_alt
 }
 
 data object SearchDestination : NavigationDestination {
@@ -78,26 +72,32 @@ data object QuizDestination : NavigationDestination {
     override val route = "quiz"
     override val titleResId = R.string.quiz_title
     const val quizTypeArg = "quiz_type"
-    const val continentTypeArg = "continent_type"
-    val routeWithArgs = "$route/{$quizTypeArg}/{$continentTypeArg}"
+    const val continentCodeArg = "continent_code"
+    val routeWithArgs = "$route/{$quizTypeArg}/{$continentCodeArg}"
     val arguments = listOf(
         navArgument(quizTypeArg) { type = NavType.IntType },
-        navArgument(continentTypeArg) { type = NavType.IntType },
+        navArgument(continentCodeArg) { type = NavType.StringType },
     )
     val deepLinks = listOf(
-        navDeepLink { uriPattern = "flags://$route/{$quizTypeArg}/{$continentTypeArg}" }
+        navDeepLink { uriPattern = "flags://$route/{$quizTypeArg}/{$continentCodeArg}" }
     )
+}
+
+data object DetailsMenuDestination : NavigationDestination {
+    override val route = "detailsMenu"
+    override val titleResId = R.string.interests_title
+    override val iconResId = R.drawable.list_alt
 }
 
 data object DetailsDestination : NavigationDestination {
     override val route = "details"
     override val titleResId = R.string.details_title
-    const val continentIndexArg = "continent_index"
-    val routeWithArgs = "$route/{$continentIndexArg}"
+    const val continentCodeArg = "continent_code"
+    val routeWithArgs = "$route/{$continentCodeArg}"
     val arguments = listOf(
-        navArgument(continentIndexArg) { type = NavType.IntType }
+        navArgument(continentCodeArg) { type = NavType.StringType }
     )
     val deepLinks = listOf(
-        navDeepLink { uriPattern = "flags://$route/{$continentIndexArg}" }
+        navDeepLink { uriPattern = "flags://$route/{$continentCodeArg}" }
     )
 }
