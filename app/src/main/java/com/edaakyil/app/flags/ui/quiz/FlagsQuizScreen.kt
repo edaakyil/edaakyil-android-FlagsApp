@@ -45,12 +45,13 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.data.flagUri
-import com.edaakyil.app.flags.ui.components.QuizButtonGroup
+import com.edaakyil.app.flags.ui.components.QuizNavigationButtons
 import com.edaakyil.app.flags.ui.components.StarButton
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
 fun FlagsQuizScreen(
+    onExitQuiz: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: FlagsQuizViewModel = hiltViewModel()
 ) {
@@ -79,7 +80,7 @@ fun FlagsQuizScreen(
                     style = MaterialTheme.typography.titleLarge
                 )
 
-                IconButton(onClick = {}) {
+                IconButton(onClick = onExitQuiz) {
                     Icon(
                         painter = painterResource(R.drawable.exit),
                         contentDescription = stringResource(R.string.exit),
@@ -88,12 +89,13 @@ fun FlagsQuizScreen(
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
 
             QuestionCard(
-                flagCount = uiState.currentFlagCount,
-                isStarted = false,
                 flagUri = uiState.currentCountry.flagUri,
+                totalQuestionCount = uiState.totalQuestionCount,
+                currentQuestionNumber = uiState.currentQuestionNumber,
+                isStarted = false,
                 onStarIconClicked = {}
             )
 
@@ -101,24 +103,33 @@ fun FlagsQuizScreen(
 
             OptionsGroup(
                 options = uiState.currentOptions,
-                selectedOptionIndex = viewModel.userGuess,
-                onOptionSelected = { viewModel.updateUserGuess(it) },
+                selectedOptionIndex = viewModel.userSelectedOptionIndex,
+                onOptionSelected = { viewModel.updateUserAnswer(it) },
                 modifier = Modifier.align(Alignment.Start)
             )
         }
 
-        QuizButtonGroup(
+        QuizNavigationButtons(
             onSkipButtonClicked = { viewModel.skipFlag() },
             onSubmitButtonClicked = { viewModel.checkUserGuess() },
             modifier = Modifier.padding(bottom = 32.dp)
         )
+
+        if (uiState.isGameOver) {
+            QuizFinalScoreDialog(
+                score = uiState.score,
+                onExitQuiz = onExitQuiz,
+                onRestartQuiz = { viewModel.resetQuiz() }
+            )
+        }
     }
 }
 
 @Composable
 private fun QuestionCard(
-    flagCount: Int,
     flagUri: String,
+    totalQuestionCount: Int,
+    currentQuestionNumber: Int,
     isStarted: Boolean,
     onStarIconClicked: () -> Unit,
     modifier: Modifier = Modifier
@@ -128,9 +139,11 @@ private fun QuestionCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 5.dp)
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(all = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 24.dp, end = 24.dp, bottom = 24.dp, top = 16.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -144,7 +157,7 @@ private fun QuestionCard(
                 )
 
                 Text(
-                    text = stringResource(R.string.game_count, flagCount),
+                    text = "$currentQuestionNumber / $totalQuestionCount",
                     style = MaterialTheme.typography.titleMedium,
                     fontSize = 18.sp,
                     color = MaterialTheme.colorScheme.onPrimary,
@@ -194,8 +207,8 @@ private fun OptionsGroup(
             OptionButton(
                 text = option,
                 label = "${labels[index]}.",
-                isSelected = index == selectedOptionIndex,
-                onOptionSelected= { onOptionSelected(index) }
+                selected = index == selectedOptionIndex,
+                onOptionSelected = { onOptionSelected(index) }
             )
         }
     }
@@ -205,7 +218,7 @@ private fun OptionsGroup(
 private fun OptionButton(
     text: String,
     label: String,
-    isSelected: Boolean,
+    selected: Boolean,
     onOptionSelected: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -213,17 +226,17 @@ private fun OptionButton(
         verticalAlignment = Alignment.Top,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(48.dp)
-            .padding(horizontal = 16.dp)
+            .heightIn(40.dp)
+            .padding(horizontal = 16.dp, vertical = 4.dp)
             .selectable(
-                selected = isSelected,
+                selected = selected,
                 onClick = onOptionSelected,
                 role = Role.RadioButton
             )
     ) {
-        if (isSelected) {
+        if (selected) {
             RadioButton(
-                selected = isSelected,
+                selected = true,
                 onClick = null,
                 modifier = Modifier.width(24.dp)
             )
@@ -250,6 +263,6 @@ private fun OptionButton(
 @Composable
 private fun FlagsQuizScreenPreview() {
     FlagsTheme {
-        FlagsQuizScreen()
+        FlagsQuizScreen(onExitQuiz = {})
     }
 }

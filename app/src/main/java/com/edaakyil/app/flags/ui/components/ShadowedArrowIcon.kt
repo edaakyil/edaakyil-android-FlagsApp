@@ -47,7 +47,7 @@ fun ShadowedArrowIcon(
             painter = painter,
             contentDescription = contentDescription,
             modifier = Modifier.graphicsLayer {
-                this.scaleX = -1f
+                this.scaleX = scaleX
             }
         )
     }

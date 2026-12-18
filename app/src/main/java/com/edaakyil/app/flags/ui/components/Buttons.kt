@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.sp
 import com.edaakyil.app.flags.R
 
 @Composable
-fun QuizButtonGroup(
+fun QuizNavigationButtons(
     onSkipButtonClicked: () -> Unit,
     onSubmitButtonClicked: () -> Unit,
     modifier: Modifier = Modifier

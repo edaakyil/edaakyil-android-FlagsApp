@@ -93,7 +93,7 @@ fun FlagsNavHost(
             //val continentTypeIndex = navBackStackEntry.arguments?.getInt(QuizDestination.continentTypeArg) ?: 0
 
             when (quizTypeIndex) {
-                0 -> FlagsQuizScreen(modifier = Modifier.fillMaxSize())
+                0 -> FlagsQuizScreen(onExitQuiz = { navController.popBackStack() }, modifier = Modifier.fillMaxSize())
                 else -> CapitalsQuizScreen(modifier = Modifier.fillMaxSize())
             }
         }
