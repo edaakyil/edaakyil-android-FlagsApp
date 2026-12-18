@@ -130,13 +130,12 @@ fun ContinentOptionElement(
 
             IconButton(
                 onClick = onNextButtonClicked,
-                modifier = Modifier
-                    .size(36.dp)
-                    //.offset(y = 8.dp)
+                modifier = Modifier.size(36.dp)
             ) {
                 ShadowedArrowIcon(
-                    painter = painterResource(R.drawable.arrow_forward_ios),
-                    contentDescription = stringResource(R.string.back)
+                    scaleX = -1f,
+                    painter = painterResource(R.drawable.arrow_back_ios),
+                    contentDescription = stringResource(R.string.forward),
                 )
             }
         }

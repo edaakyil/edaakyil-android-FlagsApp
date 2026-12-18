@@ -19,7 +19,8 @@ import androidx.compose.ui.unit.dp
 fun ShadowedArrowIcon(
     painter: Painter,
     contentDescription: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    scaleX: Float = 1f,
 ) {
     Box(
         contentAlignment = Alignment.Center,
@@ -32,6 +33,8 @@ fun ShadowedArrowIcon(
             modifier = Modifier
                 .offset(x = 0.dp, y = 2.dp)
                 .graphicsLayer {
+                    this.scaleX = scaleX
+
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         renderEffect = RenderEffect
                             .createBlurEffect(4f, 4f, Shader.TileMode.DECAL)
@@ -42,7 +45,10 @@ fun ShadowedArrowIcon(
 
         Icon(
             painter = painter,
-            contentDescription = contentDescription
+            contentDescription = contentDescription,
+            modifier = Modifier.graphicsLayer {
+                this.scaleX = -1f
+            }
         )
     }
 }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -30,7 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -53,8 +55,6 @@ fun FlagsQuizScreen(
     viewModel: FlagsQuizViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    //val options = CountriesData.southAmericaCountries.take(4).map { it.name }
-    //val (selectedOption, onOptionSelected) = rememberSaveable { mutableStateOf(options[0]) }
 
     Column(
         modifier = modifier
@@ -82,18 +82,19 @@ fun FlagsQuizScreen(
                 IconButton(onClick = {}) {
                     Icon(
                         painter = painterResource(R.drawable.exit),
-                        contentDescription = stringResource(R.string.exit)
+                        contentDescription = stringResource(R.string.exit),
+                        modifier = Modifier.size(32.dp)
                     )
                 }
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(16.dp))
 
             QuestionCard(
                 flagCount = uiState.currentFlagCount,
                 isStarted = false,
                 flagUri = uiState.currentCountry.flagUri,
-                onStarIconClicked = {},
+                onStarIconClicked = {}
             )
 
             Spacer(Modifier.height(32.dp))
@@ -123,26 +124,29 @@ private fun QuestionCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = 5.dp)
     ) {
         Column(
-            modifier = Modifier.padding(all = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            modifier = Modifier.fillMaxWidth().padding(all = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 StarButton(
+                    iconSize = 30.dp,
                     isStarted = isStarted,
                     onStarIconClicked = onStarIconClicked,
-                    modifier = Modifier.size(32.dp)
                 )
 
                 Text(
                     text = stringResource(R.string.game_count, flagCount),
                     style = MaterialTheme.typography.titleMedium,
+                    fontSize = 18.sp,
                     color = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier
                         .clip(MaterialTheme.shapes.medium)
@@ -155,16 +159,19 @@ private fun QuestionCard(
             AsyncImage(
                 model = flagUri,
                 contentDescription = null,
-                contentScale = ContentScale.Fit,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp, horizontal = 24.dp)
-                    //.shadow(elevation = 2.dp)
+                    .height(172.dp)
+                    .fillMaxSize()
+                    .wrapContentSize()
+                    .shadow(elevation = 2.dp)
             )
 
             Text(
                 text = "Which country does this flag belong to?",
-                fontSize = 17.sp
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+                fontSize = 17.sp,
+                maxLines = 1
             )
         }
     }
@@ -180,7 +187,9 @@ private fun OptionsGroup(
     val labels = listOf('A', 'B', 'C', 'D')
     //val op = listOf('A', 'B', 'C', 'D').zip(options).toMap()
 
-    Column(modifier = modifier.selectableGroup()) {
+    Column(
+        modifier = modifier.selectableGroup()
+    ) {
         options.forEachIndexed { index, option ->
             OptionButton(
                 text = option,
@@ -231,6 +240,7 @@ private fun OptionButton(
         Text(
             text = text,
             style = MaterialTheme.typography.titleLarge,
+            fontSize = 20.sp,
             modifier = Modifier.padding(start = 16.dp)
         )
     }
