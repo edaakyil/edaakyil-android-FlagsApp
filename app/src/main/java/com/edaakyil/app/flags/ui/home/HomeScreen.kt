@@ -34,7 +34,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         Text("Your Score & Progress")
         HorizontalDivider()
         Text("List of Continents")
-        ContinentsCardsRow()
+        //ContinentsCardsRow()
         HorizontalDivider()
         Text("List of Countries")
     }

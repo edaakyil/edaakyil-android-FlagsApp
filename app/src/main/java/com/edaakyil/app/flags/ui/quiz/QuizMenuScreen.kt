@@ -35,7 +35,7 @@ import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.data.imageUri
 import com.edaakyil.app.flags.model.Continent
-import com.edaakyil.app.flags.ui.components.ShadowedArrowIcon
+import com.edaakyil.app.flags.ui.components.ShadowedIcon
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
@@ -118,7 +118,7 @@ fun ContinentOptionElement(
                 onClick = onPreviousButtonClicked,
                 modifier = Modifier.size(36.dp)
             ) {
-                ShadowedArrowIcon(
+                ShadowedIcon(
                     painter = painterResource(R.drawable.arrow_back_ios),
                     contentDescription = stringResource(R.string.back)
                 )
@@ -134,7 +134,7 @@ fun ContinentOptionElement(
                 onClick = onNextButtonClicked,
                 modifier = Modifier.size(36.dp)
             ) {
-                ShadowedArrowIcon(
+                ShadowedIcon(
                     scaleX = -1f,
                     painter = painterResource(R.drawable.arrow_back_ios),
                     contentDescription = stringResource(R.string.forward),

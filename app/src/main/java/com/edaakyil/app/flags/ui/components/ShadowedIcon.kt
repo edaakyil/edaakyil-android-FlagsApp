@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ShadowedArrowIcon(
+fun ShadowedIcon(
     painter: Painter,
     contentDescription: String?,
     modifier: Modifier = Modifier,

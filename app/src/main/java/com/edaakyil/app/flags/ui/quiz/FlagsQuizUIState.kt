@@ -11,6 +11,6 @@ data class FlagsQuizUIState(
     val totalQuestionCount: Int,
     val currentQuestionNumber: Int = 1,
     val score: Int = 0,
-    val isGuessWrong: Boolean = false,
+    val isAnswerWrong: Boolean = true,
     val isGameOver: Boolean = false
 )

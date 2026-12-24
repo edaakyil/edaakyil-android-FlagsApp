@@ -78,7 +78,9 @@ fun FlagsNavHost(
                 onNavigationItemSelected = { navController.navigateSingleTopTo(route = it.route) }
             ) {
                 QuizMenuScreen(
-                    onStartQuiz = { quiz, continent-> navController.navigateToQuiz(quiz, continent) },
+                    onStartQuiz = { quiz, continent ->
+                        navController.navigateToQuiz(quiz, continent)
+                    },
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -93,7 +95,14 @@ fun FlagsNavHost(
             //val continentTypeIndex = navBackStackEntry.arguments?.getInt(QuizDestination.continentTypeArg) ?: 0
 
             when (quizTypeIndex) {
-                0 -> FlagsQuizScreen(onExitQuiz = { navController.popBackStack() }, modifier = Modifier.fillMaxSize())
+                0 -> {
+                    FlagsQuizScreen(
+                        onExitQuiz = {
+                            navController.popBackStack(QuizMenuDestination.route, inclusive = false)
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
                 else -> CapitalsQuizScreen(modifier = Modifier.fillMaxSize())
             }
         }

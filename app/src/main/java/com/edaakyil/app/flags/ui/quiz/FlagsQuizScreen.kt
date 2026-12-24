@@ -45,7 +45,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.data.flagUri
-import com.edaakyil.app.flags.ui.components.QuizNavigationButtons
 import com.edaakyil.app.flags.ui.components.StarButton
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
@@ -109,9 +108,11 @@ fun FlagsQuizScreen(
             )
         }
 
-        QuizNavigationButtons(
+        QuizControlButtons(
+            isAnswerWrong = uiState.isAnswerWrong,
             onSkipButtonClicked = { viewModel.skipFlag() },
             onSubmitButtonClicked = { viewModel.checkUserGuess() },
+            onNextButtonClicked = { viewModel.continueToNextQuestion() },
             modifier = Modifier.padding(bottom = 32.dp)
         )
 
@@ -140,7 +141,7 @@ private fun QuestionCard(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 24.dp, end = 24.dp, bottom = 24.dp, top = 16.dp),
@@ -177,6 +178,7 @@ private fun QuestionCard(
                     .fillMaxSize()
                     .wrapContentSize()
                     .shadow(elevation = 2.dp)
+                    .padding(bottom = 4.dp)
             )
 
             Text(
@@ -207,7 +209,7 @@ private fun OptionsGroup(
             OptionButton(
                 text = option,
                 label = "${labels[index]}.",
-                selected = index == selectedOptionIndex,
+                isSelected = index == selectedOptionIndex,
                 onOptionSelected = { onOptionSelected(index) }
             )
         }
@@ -218,7 +220,7 @@ private fun OptionsGroup(
 private fun OptionButton(
     text: String,
     label: String,
-    selected: Boolean,
+    isSelected: Boolean,
     onOptionSelected: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -229,12 +231,12 @@ private fun OptionButton(
             .heightIn(40.dp)
             .padding(horizontal = 16.dp, vertical = 4.dp)
             .selectable(
-                selected = selected,
+                selected = isSelected,
                 onClick = onOptionSelected,
                 role = Role.RadioButton
             )
     ) {
-        if (selected) {
+        if (isSelected) {
             RadioButton(
                 selected = true,
                 onClick = null,

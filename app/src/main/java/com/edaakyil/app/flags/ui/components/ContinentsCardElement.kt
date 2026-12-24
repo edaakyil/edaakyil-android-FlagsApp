@@ -1,67 +1,72 @@
 package com.edaakyil.app.flags.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.edaakyil.app.flags.data.ContinentRepository
+import com.edaakyil.app.flags.data.imageContinentUri
 import com.edaakyil.app.flags.model.Continent
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
-fun ContinentCardElement(
+fun ContinentCard(
     continent: Continent,
-    isStarted: Boolean,
-    onStarIconClicked: () -> Unit,
     modifier: Modifier = Modifier,
     onCardClicked: () -> Unit = {}
 ) {
     ElevatedCard(
         onClick = onCardClicked,
-        modifier = modifier.size(width = 180.dp, height = 100.dp)
+        modifier = modifier
     ) {
         Column(
-            modifier = Modifier.padding(8.dp)
+            horizontalAlignment = Alignment.Start,
+            verticalArrangement = Arrangement.Top,
+            modifier = Modifier.padding(all = 12.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.Top
-            ) {
-                Text(
-                    text = continent.name,
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.weight(1f)
-                )
+            Text(
+                maxLines = 1,
+                text = continent.name,
+                style = MaterialTheme.typography.headlineSmall,
+                fontSize = 22.sp,
+                //modifier = Modifier.padding(bottom = 4.dp)
+            )
 
-                StarButton(
-                    isStarted = isStarted,
-                    onStarIconClicked = onStarIconClicked
-                )
-            }
+            Text(
+                maxLines = 1,
+                text = "${continent.countOfCountry} countries",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color(0xFF514A55),
+                //fontWeight = FontWeight.Light,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
 
-            //Text(
-            //    text = stringResource(R.string.number_of_countries, continent.countriesCodes.size)
-            //)
+            ShadowedAsyncImage(
+                model = continent.imageContinentUri,
+                contentDescription = continent.name,
+                modifier = Modifier.heightIn(min = 80.dp).weight(1f)
+            )
         }
     }
 }
 
 @Preview
 @Composable
-private fun ContinentCardElementPreview() {
+private fun ContinentCardPreview() {
     FlagsTheme {
-        ContinentCardElement(
+        ContinentCard(
             continent = ContinentRepository().continents[0],
-            isStarted = false,
             onCardClicked = {},
-            onStarIconClicked = {}
         )
     }
 }

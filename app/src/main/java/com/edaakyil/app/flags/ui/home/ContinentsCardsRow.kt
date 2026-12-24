@@ -7,16 +7,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.edaakyil.app.flags.data.ContinentRepository
 import com.edaakyil.app.flags.model.Continent
-import com.edaakyil.app.flags.ui.components.ContinentCardElement
+import com.edaakyil.app.flags.ui.components.ContinentCard
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
@@ -31,12 +27,8 @@ fun ContinentsCardsRow(
         Spacer(modifier = Modifier.width(0.dp))
 
         continents.forEach {
-            var startedState by rememberSaveable { mutableStateOf(false) }
-
-            ContinentCardElement(
+            ContinentCard(
                 continent = it,
-                isStarted = startedState,
-                onStarIconClicked = { startedState = !startedState }
             )
         }
 

@@ -24,4 +24,7 @@ class ContinentRepository @Inject constructor() {
 }
 
 val Continent.imageUri: String
-    get() = image.let { "$ASSET_IMAGES_ROOT/continents/$it"}
+    get() = image.let { "$ASSET_IMAGES_ROOT/continents/$it" }
+
+val Continent.imageContinentUri: String
+    get() = "$ASSET_IMAGES_ROOT/continents/continent_${code.lowercase()}.svg"

@@ -74,20 +74,19 @@ class FlagsQuizViewModel @Inject constructor(
      * Picks a new currentCountry and currentOptions and updates UiState according to
      * current quiz state.
      */
-    private fun updateQuizState(updatedScore: Int) {
+    private fun updateQuizState() {
         _uiState.update { currentState ->
             if (usedCountries.size == countries.size) {
                 currentState.copy(
                     isGameOver = true,
-                    isGuessWrong = false,
-                    score = updatedScore,
+                    isAnswerWrong = true
                 )
             } else {
                 val newCountry = pickRandomCountry()
                 val newOptions = getOptions(newCountry)
 
                 currentState.copy(
-                    score = updatedScore,
+                    isAnswerWrong = true,
                     currentCountry = newCountry,
                     currentOptions = newOptions,
                     currentQuestionNumber = currentState.currentQuestionNumber.inc()
@@ -119,21 +118,25 @@ class FlagsQuizViewModel @Inject constructor(
      * Increases the score accordingly.
      */
     fun checkUserGuess() {
-        if (userSelectedOptionIndex == correctOptionIndex) {
-            val updatedScore = _uiState.value.score.plus(SCORE_INCREASE)
-            updateQuizState(updatedScore)
-        } else {
-            _uiState.update { currentState ->
-                currentState.copy(isGuessWrong = true)
+        _uiState.update { currentState ->
+            if (userSelectedOptionIndex == correctOptionIndex) {
+                val updatedScore = _uiState.value.score.plus(SCORE_INCREASE)
+                currentState.copy(score = updatedScore, isAnswerWrong = false)
+            } else {
+                currentState.copy(isAnswerWrong = true)
             }
         }
+    }
+
+    fun continueToNextQuestion() {
+        updateQuizState() //!!!
 
         updateUserAnswer(null)
     }
 
     /** Skip to next flag */
     fun skipFlag() {
-        updateQuizState(_uiState.value.score)
+        updateQuizState()
 
         // Reset user guess
         updateUserAnswer(null)
