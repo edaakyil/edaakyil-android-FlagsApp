@@ -29,3 +29,6 @@ val Continent.imageUri: String
 
 val Continent.imageContinentUri: String
     get() = "$ASSET_IMAGES_ROOT/continents/continent_${code.lowercase()}.svg"
+
+val Continent.imageContinentOnGlobeUri: String
+    get() = "$ASSET_IMAGES_ROOT/continents/globe_${code.lowercase()}.svg.png"

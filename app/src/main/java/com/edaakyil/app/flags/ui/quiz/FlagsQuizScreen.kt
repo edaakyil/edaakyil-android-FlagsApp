@@ -1,7 +1,16 @@
 package com.edaakyil.app.flags.ui.quiz
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,10 +24,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -32,20 +40,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.data.flagUri
-import com.edaakyil.app.flags.ui.components.StarButton
+import com.edaakyil.app.flags.ui.components.BookmarkButton
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
@@ -57,16 +69,21 @@ fun FlagsQuizScreen(
     val uiState by viewModel.uiState.collectAsState()
 
     Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier
+            .fillMaxSize()
             .statusBarsPadding()
             .safeDrawingPadding()
-            .verticalScroll(rememberScrollState())
+            //.verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp)
     ) {
-        Spacer(Modifier.height(48.dp))
+        Spacer(Modifier.height(12.dp))
 
         Column(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
@@ -79,41 +96,116 @@ fun FlagsQuizScreen(
                     style = MaterialTheme.typography.titleLarge
                 )
 
-                IconButton(onClick = onExitQuiz) {
+                IconButton(onClick = { viewModel.dismissExitQuizDialog(true) }) {
                     Icon(
-                        painter = painterResource(R.drawable.exit),
+                        painter = painterResource(R.drawable.exit_line_regular),
                         contentDescription = stringResource(R.string.exit),
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(30.dp)
                     )
                 }
             }
-
-            Spacer(Modifier.height(12.dp))
 
             QuestionCard(
                 flagUri = uiState.currentCountry.flagUri,
                 totalQuestionCount = uiState.totalQuestionCount,
                 currentQuestionNumber = uiState.currentQuestionNumber,
-                isStarted = false,
-                onStarIconClicked = {}
+                isBookmarked = false,
+                onBookmarkIconClicked = {},
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f, fill = false) // Kısa ekranlarda taşma yerine esneme
             )
-
-            Spacer(Modifier.height(32.dp))
 
             OptionsGroup(
                 options = uiState.currentOptions,
-                selectedOptionIndex = viewModel.userSelectedOptionIndex,
+                enabled = uiState.isAnswerWrong != false,
+                selectedOptionIndex = uiState.userSelectedOptionIndex,
                 onOptionSelected = { viewModel.updateUserAnswer(it) },
-                modifier = Modifier.align(Alignment.Start)
+                modifier = Modifier
+                    .align(Alignment.Start)
+                    .padding(top = 4.dp)
             )
         }
 
+        //when (uiState.isAnswerWrong) {
+        //    true -> Text(text = "Wrong answer")
+        //    false -> Text(text = "You got it. Go to new question.")
+        //    else -> Spacer(Modifier.height(32.dp))
+        //}
+
+        Box(
+            contentAlignment = Alignment.CenterStart,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 32.dp)
+        ) {
+            AnimatedContent(
+                label = "AnswerFeedbackAnimation",
+                targetState = uiState.isAnswerWrong,
+                transitionSpec = {
+                    (fadeIn(animationSpec = tween(220)) +
+                            slideInVertically(animationSpec = tween(220)) { height -> height / 3 })
+                        .togetherWith(
+                            fadeOut(animationSpec = tween(160)) +
+                                    slideOutVertically(animationSpec = tween(160)) { height -> -height / 4 }
+                        )
+                }
+            ) { isAnswerWrong ->
+                when (isAnswerWrong) {
+                    true -> Text(
+                        text = "Wrong answer",
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        style = MaterialTheme.typography.bodyLarge, //titleMedium
+                        fontSize = 18.sp,
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .fillMaxWidth()
+                            .wrapContentSize()
+                            .clip(MaterialTheme.shapes.medium)
+                            .border(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.error.copy(alpha = 0.35f),
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            .background(
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f)
+                            )
+                            .padding(horizontal = 16.dp, vertical = 10.dp)
+                    )
+                    false -> Text(
+                        text = "You got it. Go to next question.",
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontSize = 18.sp,
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .fillMaxWidth()
+                            .wrapContentSize()
+                            .clip(MaterialTheme.shapes.medium)
+                            .border(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            .background(
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                            )
+                            .padding(horizontal = 16.dp, vertical = 10.dp)
+                    )
+                    null -> Spacer(Modifier.height(32.dp))
+                }
+            }
+        }
+
         QuizControlButtons(
+            enabled = uiState.isSubmitMessageEnabled,
             isAnswerWrong = uiState.isAnswerWrong,
             onSkipButtonClicked = { viewModel.skipFlag() },
             onSubmitButtonClicked = { viewModel.checkUserGuess() },
-            onNextButtonClicked = { viewModel.continueToNextQuestion() },
-            modifier = Modifier.padding(bottom = 32.dp)
+            //onNextButtonClicked = { viewModel.continueToNextQuestion() },
+            modifier = Modifier.padding(bottom = 24.dp)
         )
 
         if (uiState.isGameOver) {
@@ -121,6 +213,13 @@ fun FlagsQuizScreen(
                 score = uiState.score,
                 onExitQuiz = onExitQuiz,
                 onRestartQuiz = { viewModel.resetQuiz() }
+            )
+        }
+
+        if (uiState.isQuizEnded) {
+            ExitQuizDialog(
+                onCancel = { viewModel.dismissExitQuizDialog(false) },
+                onExitQuiz = onExitQuiz
             )
         }
     }
@@ -131,8 +230,8 @@ private fun QuestionCard(
     flagUri: String,
     totalQuestionCount: Int,
     currentQuestionNumber: Int,
-    isStarted: Boolean,
-    onStarIconClicked: () -> Unit,
+    isBookmarked: Boolean,
+    onBookmarkIconClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -144,41 +243,57 @@ private fun QuestionCard(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 24.dp, end = 24.dp, bottom = 24.dp, top = 16.dp),
+//                .padding(horizontal = 24.dp, vertical = 16.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+            Card(
+                modifier = modifier.fillMaxWidth(),
+                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
             ) {
-                StarButton(
-                    iconSize = 30.dp,
-                    isStarted = isStarted,
-                    onStarIconClicked = onStarIconClicked,
-                )
-
-                Text(
-                    text = "$currentQuestionNumber / $totalQuestionCount",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontSize = 18.sp,
-                    color = MaterialTheme.colorScheme.onPrimary,
+                Row(
                     modifier = Modifier
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(MaterialTheme.colorScheme.surfaceTint)
-                        .padding(horizontal = 12.dp, vertical = 4.dp)
-                        //.align(Alignment.End)
-                )
+                        .fillMaxWidth()
+                        .padding(end = 12.dp, start = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    BookmarkButton(
+                        iconSize = 30.dp,
+                        isMarked = isBookmarked,
+                        onIconClicked = onBookmarkIconClicked
+                    )
+
+                    Text(
+                        text = "$currentQuestionNumber / $totalQuestionCount",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontSize = 18.sp,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier
+                            .clip(MaterialTheme.shapes.medium)
+                            .background(MaterialTheme.colorScheme.surfaceTint)
+                            .padding(horizontal = 12.dp, vertical = 4.dp)
+                            //.align(Alignment.End)
+                    )
+                }
             }
 
             AsyncImage(
                 model = flagUri,
                 contentDescription = null,
+                contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .height(172.dp)
                     .fillMaxSize()
                     .wrapContentSize()
-                    .shadow(elevation = 2.dp)
-                    .padding(bottom = 4.dp)
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .dropShadow(
+                        shape = RectangleShape,
+                        shadow = Shadow(
+                            radius = 0.dp,
+                            spread = 1.dp,
+                            alpha = 0.15f,
+                            offset = DpOffset(x = 0.1.dp, y = 0.5.dp)
+                        )
+                    )
             )
 
             Text(
@@ -186,7 +301,8 @@ private fun QuestionCard(
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
                 fontSize = 17.sp,
-                maxLines = 1
+                maxLines = 1,
+                modifier = Modifier.padding(bottom = 8.dp)
             )
         }
     }
@@ -194,6 +310,7 @@ private fun QuestionCard(
 
 @Composable
 private fun OptionsGroup(
+    enabled: Boolean,
     options: List<String>,
     selectedOptionIndex: Int?,
     onOptionSelected: (Int) -> Unit,
@@ -209,6 +326,7 @@ private fun OptionsGroup(
             OptionButton(
                 text = option,
                 label = "${labels[index]}.",
+                enabled = enabled,
                 isSelected = index == selectedOptionIndex,
                 onOptionSelected = { onOptionSelected(index) }
             )
@@ -222,7 +340,8 @@ private fun OptionButton(
     label: String,
     isSelected: Boolean,
     onOptionSelected: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     Row(
         verticalAlignment = Alignment.Top,
@@ -231,6 +350,7 @@ private fun OptionButton(
             .heightIn(40.dp)
             .padding(horizontal = 16.dp, vertical = 4.dp)
             .selectable(
+                enabled = enabled,
                 selected = isSelected,
                 onClick = onOptionSelected,
                 role = Role.RadioButton

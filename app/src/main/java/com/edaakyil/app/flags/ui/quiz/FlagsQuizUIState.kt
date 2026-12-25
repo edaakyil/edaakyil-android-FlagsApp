@@ -6,11 +6,14 @@ import com.edaakyil.app.flags.model.Country
  * Data class that represents the quiz UI state
  */
 data class FlagsQuizUIState(
+    val score: Int = 0,
     val currentCountry: Country,
     val currentOptions: List<String> = emptyList(),
     val totalQuestionCount: Int,
     val currentQuestionNumber: Int = 1,
-    val score: Int = 0,
-    val isAnswerWrong: Boolean = true,
-    val isGameOver: Boolean = false
+    val userSelectedOptionIndex: Int? = null,
+    val isAnswerWrong: Boolean? = null,
+    val isGameOver: Boolean = false,
+    val isSubmitMessageEnabled: Boolean = false,
+    val isQuizEnded: Boolean = false
 )

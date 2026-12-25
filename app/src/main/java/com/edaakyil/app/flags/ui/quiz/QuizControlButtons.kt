@@ -16,37 +16,27 @@ import com.edaakyil.app.flags.R
 
 @Composable
 fun QuizControlButtons(
+    enabled: Boolean,
     onSkipButtonClicked: () -> Unit,
     onSubmitButtonClicked: () -> Unit,
-    onNextButtonClicked: () -> Unit,
+    //onNextButtonClicked: () -> Unit,
     modifier: Modifier = Modifier,
-    isAnswerWrong: Boolean = true
+    isAnswerWrong: Boolean? = true
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        if (isAnswerWrong) {
-            Button(
-                onClick = onSubmitButtonClicked,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = stringResource(R.string.submit),
-                    fontSize = 16.sp
-                )
-            }
-        } else {
-            Button(
-                onClick = onNextButtonClicked,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = stringResource(R.string.next),
-                    fontSize = 16.sp
-                )
-            }
+        Button(
+            onClick = onSubmitButtonClicked,
+            enabled = enabled,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = stringResource(R.string.submit),
+                fontSize = 16.sp
+            )
         }
 
         OutlinedButton(
@@ -54,7 +44,7 @@ fun QuizControlButtons(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = stringResource(R.string.skip),
+                text = stringResource(if (isAnswerWrong != false) R.string.skip else R.string.next),
                 fontSize = 16.sp
             )
         }

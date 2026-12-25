@@ -1,8 +1,5 @@
 package com.edaakyil.app.flags.ui.quiz
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.edaakyil.app.flags.data.CountryRepository
@@ -30,8 +27,8 @@ class FlagsQuizViewModel @Inject constructor(
     private lateinit var selectedCountry: Country
     private var correctOptionIndex: Int? = null
     private var usedCountries: MutableSet<Country> = mutableSetOf()
-    var userSelectedOptionIndex by mutableStateOf<Int?>(null)
-        private set
+    //var userSelectedOptionIndex by mutableStateOf<Int?>(null)
+    //    private set
 
     /** Flags Quiz UI state */
     private val _uiState = MutableStateFlow(
@@ -70,31 +67,6 @@ class FlagsQuizViewModel @Inject constructor(
         return options
     }
 
-    /**
-     * Picks a new currentCountry and currentOptions and updates UiState according to
-     * current quiz state.
-     */
-    private fun updateQuizState() {
-        _uiState.update { currentState ->
-            if (usedCountries.size == countries.size) {
-                currentState.copy(
-                    isGameOver = true,
-                    isAnswerWrong = true
-                )
-            } else {
-                val newCountry = pickRandomCountry()
-                val newOptions = getOptions(newCountry)
-
-                currentState.copy(
-                    isAnswerWrong = true,
-                    currentCountry = newCountry,
-                    currentOptions = newOptions,
-                    currentQuestionNumber = currentState.currentQuestionNumber.inc()
-                )
-            }
-        }
-    }
-
     /** Re-initializes the quiz data to restart the quiz. */
     fun resetQuiz() {
         usedCountries.clear()
@@ -110,7 +82,13 @@ class FlagsQuizViewModel @Inject constructor(
 
     /** Update the user's guess */
     fun updateUserAnswer(selectedOptionIndex: Int?) {
-        userSelectedOptionIndex = selectedOptionIndex
+        _uiState.update { currentState ->
+            currentState.copy(
+                userSelectedOptionIndex = selectedOptionIndex,
+                isAnswerWrong = null,
+                isSubmitMessageEnabled = true
+            )
+        }
     }
 
     /**
@@ -119,26 +97,45 @@ class FlagsQuizViewModel @Inject constructor(
      */
     fun checkUserGuess() {
         _uiState.update { currentState ->
-            if (userSelectedOptionIndex == correctOptionIndex) {
+            if (_uiState.value.userSelectedOptionIndex == correctOptionIndex) {
                 val updatedScore = _uiState.value.score.plus(SCORE_INCREASE)
-                currentState.copy(score = updatedScore, isAnswerWrong = false)
+                currentState.copy(
+                    score = updatedScore,
+                    isAnswerWrong = false,
+                    isSubmitMessageEnabled = false
+                )
             } else {
                 currentState.copy(isAnswerWrong = true)
             }
         }
     }
 
-    fun continueToNextQuestion() {
-        updateQuizState() //!!!
+    /** Skip to next flag or
+     * Picks a new currentCountry and currentOptions and updates UiState according to
+     * current quiz state.
+     */
+    fun skipFlag() {
+        _uiState.update { currentState ->
+            val newCountry = pickRandomCountry()
+            val newOptions = getOptions(newCountry)
 
-        updateUserAnswer(null)
+            currentState.copy(
+                isAnswerWrong = null,
+                isSubmitMessageEnabled = false,
+                isGameOver = usedCountries.size == countries.size,
+                currentCountry = newCountry,
+                currentOptions = newOptions,
+                currentQuestionNumber = currentState.currentQuestionNumber.inc(),
+                userSelectedOptionIndex = null
+            )
+        }
     }
 
-    /** Skip to next flag */
-    fun skipFlag() {
-        updateQuizState()
-
-        // Reset user guess
-        updateUserAnswer(null)
+    fun dismissExitQuizDialog(isQuizEnded: Boolean) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                isQuizEnded = isQuizEnded
+            )
+        }
     }
 }

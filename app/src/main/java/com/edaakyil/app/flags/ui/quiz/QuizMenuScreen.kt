@@ -31,10 +31,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
-import com.edaakyil.app.flags.data.imageUri
+import com.edaakyil.app.flags.data.imageContinentOnGlobeUri
 import com.edaakyil.app.flags.model.Continent
+import com.edaakyil.app.flags.ui.components.ShadowedAsyncImage
 import com.edaakyil.app.flags.ui.components.ShadowedIcon
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
@@ -124,11 +124,17 @@ fun ContinentOptionElement(
                 )
             }
 
-            AsyncImage(
-                model = continent.imageUri,
+            ShadowedAsyncImage(
+                model = continent.imageContinentOnGlobeUri,
                 contentDescription = continent.name,
                 modifier = Modifier.weight(1f).height(120.dp)
             )
+
+//            AsyncImage(
+//                model = continent.imageContinentOnGlobeUri,
+//                contentDescription = continent.name,
+//                modifier = Modifier.weight(1f).height(120.dp)
+//            )
 
             IconButton(
                 onClick = onNextButtonClicked,
