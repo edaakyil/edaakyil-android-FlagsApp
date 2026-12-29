@@ -1,17 +1,20 @@
 package com.edaakyil.app.flags.ui.navigation
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import com.edaakyil.app.flags.ui.aboutme.InfoScreen
-import com.edaakyil.app.flags.ui.components.MainScreenSlot
+import com.edaakyil.app.flags.ui.components.MainChromeScaffold
+import com.edaakyil.app.flags.ui.details.DetailsMenuScreen
 import com.edaakyil.app.flags.ui.details.DetailsScreen
 import com.edaakyil.app.flags.ui.home.HomeScreen
-import com.edaakyil.app.flags.ui.details.DetailsMenuScreen
+import com.edaakyil.app.flags.ui.interests.InterestsScreen
 import com.edaakyil.app.flags.ui.quiz.CapitalsQuizScreen
 import com.edaakyil.app.flags.ui.quiz.FlagsQuizScreen
 import com.edaakyil.app.flags.ui.quiz.QuizMenuScreen
@@ -21,6 +24,9 @@ import com.edaakyil.app.flags.ui.settings.SettingsScreen
 @Composable
 fun FlagsNavHost(
     navController: NavHostController,
+    currentDestination: NavDestination?,
+    onOpenDrawer: () -> Unit,
+    onNavigateTopLevel: (Any) -> Unit,
     modifier: Modifier = Modifier
 ) {
     //val backStackEntry by navController.currentBackStackEntryAsState()
@@ -29,10 +35,110 @@ fun FlagsNavHost(
 
     NavHost(
         navController = navController,
-        startDestination = HomeDestination.route,
-        modifier = modifier,
+        startDestination = HomeRoute,
+        modifier = modifier
     ) {
-        composable(route = HomeDestination.route) {
+        composable<HomeRoute> {
+            MainChromeScaffold(
+                destination = AppDestinations.Home,
+                currentDestination = currentDestination,
+                onOpenDrawer = onOpenDrawer,
+                onNavigate = onNavigateTopLevel
+            ) { innerPadding ->
+                HomeScreen(modifier = Modifier.padding(innerPadding))
+            }
+        }
+
+        composable<InfoRoute> {
+            MainChromeScaffold(
+                destination = AppDestinations.Info,
+                currentDestination = currentDestination,
+                onOpenDrawer = onOpenDrawer,
+                onNavigate = onNavigateTopLevel
+            ) { innerPadding ->
+                InfoScreen(modifier = Modifier.padding(innerPadding))
+            }
+        }
+
+        composable<InfoRoute> {
+            MainChromeScaffold(
+                destination = AppDestinations.Interests,
+                currentDestination = currentDestination,
+                onOpenDrawer = onOpenDrawer,
+                onNavigate = onNavigateTopLevel
+            ) { innerPadding ->
+                InterestsScreen(modifier = Modifier.padding(innerPadding))
+            }
+        }
+
+        composable<SearchRoute> {
+            SearchScreen()
+        }
+
+        composable<SettingsRoute> {
+            MainChromeScaffold(
+                destination = AppDestinations.Settings,
+                currentDestination = currentDestination,
+                onOpenDrawer = onOpenDrawer,
+                onNavigate = onNavigateTopLevel
+            ) { innerPadding ->
+                SettingsScreen(modifier = Modifier.padding(innerPadding))
+            }
+        }
+
+        composable<DetailsMenuRoute> {
+            MainChromeScaffold(
+                destination = AppDestinations.DetailsMenu,
+                currentDestination = currentDestination,
+                onOpenDrawer = onOpenDrawer,
+                onNavigate = onNavigateTopLevel
+            ) { innerPadding ->
+                DetailsMenuScreen(
+                    onContinentClicked = { code -> navController.navigateToDetails(code) },
+                    modifier = Modifier.padding(innerPadding)
+                )
+            }
+        }
+
+        composable<DetailsRoute> {
+            DetailsScreen(navigateUp = { navController.popBackStack() })
+        }
+
+        composable<QuizMenuRoute> {
+            MainChromeScaffold(
+                destination = AppDestinations.QuizMenu,
+                currentDestination = currentDestination,
+                onOpenDrawer = onOpenDrawer,
+                onNavigate = onNavigateTopLevel
+            ) { innerPadding ->
+                QuizMenuScreen(
+                    onStartQuiz = { quizType, continentCode ->
+                        navController.navigateToQuiz(quizType, continentCode)
+                    },
+                    modifier = Modifier.padding(innerPadding)
+                )
+            }
+        }
+
+        composable<QuizRoute> { navBackStackEntry ->
+            val args = navBackStackEntry.toRoute<QuizRoute>()
+            val quizTypeIndex = args.quizType
+
+            when (quizTypeIndex) {
+                0 ->
+                    FlagsQuizScreen(
+                        onExitQuiz = {
+                            //navController.popBackStack(QuizMenuDestination.route, inclusive = false)
+                            navController.popBackStack()
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                else ->
+                    CapitalsQuizScreen(modifier = Modifier.fillMaxSize())
+            }
+        }
+
+        /*composable(route = HomeDestination.route) {
             MainScreenSlot(
                 currentDestination = HomeDestination,
                 onNavigationItemSelected = { navController.navigateSingleTopTo(route = it.route) }
@@ -41,12 +147,25 @@ fun FlagsNavHost(
             }
         }
 
+        composable(route = InfoDestination.route) {
+            InfoScreen(Modifier.fillMaxSize())
+        }
+
         composable(route = SearchDestination.route) {
             MainScreenSlot(
                 currentDestination = SearchDestination,
                 onNavigationItemSelected = { navController.navigateSingleTopTo(route = it.route) }
             ) {
                 SearchScreen(Modifier.fillMaxSize())
+            }
+        }
+
+        composable(route = SettingsDestination.route) {
+            MainScreenSlot(
+                currentDestination = SettingsDestination,
+                onNavigationItemSelected = { navController.navigateSingleTopTo(route = it.route) }
+            ) {
+                SettingsScreen(Modifier.fillMaxSize())
             }
         }
 
@@ -105,24 +224,19 @@ fun FlagsNavHost(
                 }
                 else -> CapitalsQuizScreen(modifier = Modifier.fillMaxSize())
             }
-        }
-
-        composable(route = SettingsDestination.route) {
-            MainScreenSlot(
-                currentDestination = SettingsDestination,
-                onNavigationItemSelected = { navController.navigateSingleTopTo(route = it.route) }
-            ) {
-                SettingsScreen(Modifier.fillMaxSize())
-            }
-        }
-
-        composable(route = InfoDestination.route) {
-            InfoScreen(Modifier.fillMaxSize())
-        }
+        }*/
     }
 }
 
-private fun NavHostController.navigateSingleTopTo(route: String) = this.navigate(route) {
+fun NavHostController.navigateToTopLevel(route: Any) {
+    navigate(route) {
+        restoreState = true
+        launchSingleTop = true
+        popUpTo(graph.startDestinationId) { saveState = true }
+    }
+}
+
+/*fun NavHostController.navigateSingleTopTo(route: Any) = this.navigate(route) {
     restoreState = true
     launchSingleTop = true
     popUpTo(
@@ -130,20 +244,20 @@ private fun NavHostController.navigateSingleTopTo(route: String) = this.navigate
     ) {
         saveState = true
     }
-}
+}*/
 
-private fun NavHostController.navigateToQuiz(quizTypeIndex: Int, continentCode: String) {
-    this.navigate("${QuizDestination.route}/$quizTypeIndex/$continentCode") {
+fun NavHostController.navigateToQuiz(type: Int, code: String) {
+    this.navigate(QuizRoute(type, code)) {
         launchSingleTop = true
-        popUpTo(QuizMenuDestination.route) {
+        popUpTo(QuizMenuRoute) {
             inclusive = false
         }
     }
 }
 
-private fun NavHostController.navigateToDetails(continentCode: String) {
-    this.navigate("${DetailsDestination.route}/$continentCode") {
+fun NavHostController.navigateToDetails(code: String) {
+    this.navigate(DetailsRoute(continentCode = code)) {
         launchSingleTop = true
-        popUpTo(DetailsMenuDestination.route) { inclusive = false }
+        //popUpTo(DetailsMenuRoute) { inclusive = false }
     }
 }

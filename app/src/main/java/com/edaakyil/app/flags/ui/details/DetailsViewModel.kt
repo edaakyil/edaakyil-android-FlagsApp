@@ -1,54 +1,88 @@
 package com.edaakyil.app.flags.ui.details
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.edaakyil.app.flags.data.ContinentRepository
 import com.edaakyil.app.flags.data.CountryRepository
-import com.edaakyil.app.flags.model.Country
-import com.edaakyil.app.flags.ui.navigation.QuizDestination
+import com.edaakyil.app.flags.ui.navigation.DetailsRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class DetailsViewModel @Inject constructor(
-    handle: SavedStateHandle,
-    continentRepository: ContinentRepository,
+    savedStateHandle: SavedStateHandle,
+    private val continentRepository: ContinentRepository,
     private val countryRepository: CountryRepository,
 ) : ViewModel() {
-    private val continentCode: String = checkNotNull(handle[QuizDestination.continentCodeArg])
-    private val continentName = continentRepository.getNameByCode(continentCode)!!
-    private val countries: List<Country> = countryRepository.getCountriesByContinentCode(continentCode)
+    private val route = savedStateHandle.toRoute<DetailsRoute>()
+    private val continentCode: String = route.continentCode
 
-    private val _uiState = MutableStateFlow(DetailsUiState(continentName, countries))
+    private val _uiState = MutableStateFlow(DetailsUiState(isLoading = true))
     val uiState: StateFlow<DetailsUiState> = _uiState.asStateFlow()
 
-    private var selectedCountryCode by mutableStateOf<String?>(null)
+    init {
+        loadDetails()
+    }
+
+    private fun loadDetails() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
+
+            runCatching {
+                coroutineScope {
+                    val continentNameDeferred = async {
+                        continentRepository.getNameByCode(continentCode)
+                    }
+
+                    val countriesDeferred = async {
+                        countryRepository.getCountriesByContinentCode(continentCode)
+                    }
+
+                    continentNameDeferred.await() to countriesDeferred.await()
+                }
+            }.onSuccess { (continentName, countries) ->
+                _uiState.value = DetailsUiState(
+                    continentName = continentName ?: "",
+                    countries = countries,
+                    isLoading = false,
+                    errorMessage = null
+                )
+            }.onFailure { throwable ->
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    errorMessage = throwable.message ?: "Details could not be loaded."
+                )
+            }
+        }
+    }
 
     fun openDetailsDialog(code: String) {
-        selectedCountryCode = code
+        viewModelScope.launch {
+            val country = countryRepository.getCountryByCode(code)
 
-        _uiState.update { currentState ->
-            currentState.copy(
-                selectedCountry = countryRepository.getCountryByCode(code),
-                isDialogOpen = true
-            )
+            _uiState.update { currentState ->
+                currentState.copy(
+                    selectedCountry = country,
+                    openDialog = true
+                )
+            }
         }
     }
 
     fun closeDetailsDialog() {
-        selectedCountryCode = null
-
         _uiState.update { currentSate ->
             currentSate.copy(
                 selectedCountry = null,
-                isDialogOpen = false
+                openDialog = false
             )
         }
     }

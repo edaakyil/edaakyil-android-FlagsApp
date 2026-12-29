@@ -22,18 +22,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
-import com.edaakyil.app.flags.ui.home.HomeScreen
-import com.edaakyil.app.flags.ui.navigation.HomeDestination
-import com.edaakyil.app.flags.ui.navigation.NavigationDestination
-import com.edaakyil.app.flags.ui.navigation.destinations
-import com.edaakyil.app.flags.ui.navigation.bottomBarNavigationDestinations
-import com.edaakyil.app.flags.ui.theme.FlagsTheme
+import androidx.navigation.NavDestination
+import com.edaakyil.app.flags.ui.navigation.AppDestination
 
 @Composable
 fun MainScreenSlot(
-    currentDestination: NavigationDestination,
-    onNavigationItemSelected: (NavigationDestination) -> Unit, // Parameter may be String
+    items: List<AppDestination>,
+    destination: AppDestination,
+    currentDestination: NavDestination?,
+    onOpenDrawer: () -> Unit,
+    onNavigate: (Any) -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
@@ -45,13 +43,24 @@ fun MainScreenSlot(
 
     Scaffold(
         modifier = modifier,
-        topBar = { FlagsTopBar({ isNavigationRailVisible = !isNavigationRailVisible }) },
+        topBar = {
+            if (destination.showTopBar) {
+                AppTopBar(
+                    //destination = destination,
+                    showDrawer = destination.showDrawer,
+                    titleResId = destination.titleResId,
+                    onOpenDrawer = onOpenDrawer
+                )
+            }
+        },
         bottomBar = {
-            FlagsBottomNavigation(
-                allBarDestinations = bottomBarNavigationDestinations,
-                currentDestination = currentDestination,
-                onTabSelected = onNavigationItemSelected
-            )
+            if (destination.showBottomBar) {
+                AppBottomBar(
+                    items = items,
+                    onNavigate = onNavigate,
+                    currentDestination = currentDestination
+                )
+            }
         }
     ) { innerPadding ->
         Box(
@@ -68,11 +77,11 @@ fun MainScreenSlot(
             ) {
                 Row(modifier = Modifier.fillMaxSize()) {
                     AppNavRail(
-                        allDestinations = destinations,
+                        items = items,
                         currentDestination = currentDestination,
-                        onTabSelected = {
+                        onNavigate = {
                             isNavigationRailVisible = false
-                            onNavigationItemSelected(it)
+                            onNavigate(it)
                         }
                     )
 
@@ -91,18 +100,5 @@ fun MainScreenSlot(
                 }
             }
         }
-    }
-}
-
-@Preview
-@Composable
-private fun MainScreenSlotPreview() {
-    FlagsTheme {
-        MainScreenSlot(
-            currentDestination = HomeDestination,
-            onNavigationItemSelected = {},
-            modifier = Modifier.fillMaxSize(),
-            content = { HomeScreen(Modifier.fillMaxSize()) }
-        )
     }
 }

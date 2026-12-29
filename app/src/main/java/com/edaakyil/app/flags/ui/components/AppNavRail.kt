@@ -10,20 +10,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
 import com.edaakyil.app.flags.R
-import com.edaakyil.app.flags.ui.navigation.HomeDestination
-import com.edaakyil.app.flags.ui.navigation.InfoDestination
-import com.edaakyil.app.flags.ui.navigation.NavigationDestination
-import com.edaakyil.app.flags.ui.navigation.destinations
-import com.edaakyil.app.flags.ui.theme.FlagsTheme
+import com.edaakyil.app.flags.ui.navigation.AppDestination
+import com.edaakyil.app.flags.ui.navigation.AppDestinations.Info
+import com.edaakyil.app.flags.ui.navigation.InfoRoute
 
 @Composable
 fun AppNavRail(
-    allDestinations: List<NavigationDestination>,
-    currentDestination: NavigationDestination,
-    onTabSelected: (NavigationDestination) -> Unit, // Parameter may be String
+    items: List<AppDestination>,
+    currentDestination: NavDestination?,
+    onNavigate: (Any) -> Unit,
     modifier: Modifier = Modifier
 ) {
     NavigationRail(
@@ -37,23 +36,20 @@ fun AppNavRail(
     ) {
         HorizontalDivider()
 
-        allDestinations.forEach {
-            //if (it == InfoDestination) {
-            //    HorizontalDivider()
-            //}
-
-            val selected = it.route == currentDestination.route
+        items.forEach { item ->
+            val route = item.route ?: return@forEach
+            val selected = currentDestination?.hasRoute(item.routeClass) == true
+            val title = stringResource(item.titleResId)
 
             NavigationRailItem(
                 selected = selected,
                 alwaysShowLabel = false,
-                onClick = { onTabSelected(it) },
-                label = { Text(stringResource(it.titleResId)) },
+                onClick = { onNavigate(route) },
+                label = { Text(title) },
                 icon = {
-                    Icon(
-                        painter = painterResource(it.iconResId!!),
-                        contentDescription = stringResource(it.titleResId)
-                    )
+                    item.iconResId?.let { resId ->
+                        Icon(painter = painterResource(resId), contentDescription = title)
+                    }
                 }
             )
         }
@@ -61,28 +57,18 @@ fun AppNavRail(
         HorizontalDivider()
 
         NavigationRailItem(
-            selected = InfoDestination.route == currentDestination.route,
+            selected = currentDestination?.hasRoute(InfoRoute::class) == true,
             alwaysShowLabel = false,
-            onClick = { onTabSelected(InfoDestination) },
-            label = { Text(stringResource(InfoDestination.titleResId)) },
+            onClick = { onNavigate(Info.route!!) },
+            label = { Text(stringResource(Info.titleResId)) },
             icon = {
-                Icon(
-                    painter = painterResource(InfoDestination.iconResId),
-                    contentDescription = stringResource(InfoDestination.titleResId)
-                )
+                Info.iconResId?.let { resId ->
+                    Icon(
+                        painter = painterResource(resId),
+                        contentDescription = stringResource(Info.titleResId)
+                    )
+                }
             }
-        )
-    }
-}
-
-@Preview
-@Composable
-fun AppNavRailPreview() {
-    FlagsTheme {
-        AppNavRail(
-            allDestinations = destinations,
-            currentDestination = HomeDestination,
-            onTabSelected = {}
         )
     }
 }

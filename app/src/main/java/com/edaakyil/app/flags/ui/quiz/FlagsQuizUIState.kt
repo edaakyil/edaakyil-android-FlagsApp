@@ -15,5 +15,6 @@ data class FlagsQuizUIState(
     val isAnswerWrong: Boolean? = null,
     val isGameOver: Boolean = false,
     val isSubmitMessageEnabled: Boolean = false,
+    val isBookmarked: Boolean = false,
     val isQuizEnded: Boolean = false
 )

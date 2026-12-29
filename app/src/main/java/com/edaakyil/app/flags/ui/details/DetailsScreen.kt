@@ -4,13 +4,11 @@ import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -22,15 +20,19 @@ import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarState
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -38,14 +40,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.data.flagUri
@@ -53,39 +53,30 @@ import com.edaakyil.app.flags.model.Country
 import com.edaakyil.app.flags.model.CountryCodes
 import com.edaakyil.app.flags.model.Names
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
-import com.edaakyil.app.flags.ui.theme.bottomShadow
+import com.edaakyil.app.flags.ui.util.AppIcons
 import com.edaakyil.app.flags.ui.util.rememberTextToSpeech
 
 @Composable
 fun DetailsScreen(
+    navigateUp: () -> Unit,  //onNavigateBack
     modifier: Modifier = Modifier,
     viewModel: DetailsViewModel = hiltViewModel()
 ) {
-    val uiState: DetailsUiState by viewModel.uiState.collectAsState()
+    val uiState: DetailsUiState by viewModel.uiState.collectAsStateWithLifecycle()
     val tts = rememberTextToSpeech(languageTag = "en")
+    val scrollBehaviorState = rememberTopAppBarState()
+
 
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Surface(
-            color = Color.Transparent,
-            modifier = Modifier
-                .fillMaxWidth()
-                .bottomShadow(
-                    height = 3.dp,
-                    color = Color.Black.copy(alpha = 0.1f)
-                )
-        ) {
-            Text(
-                text = uiState.continentName,
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.SemiBold,
-                fontStyle = FontStyle.Italic,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 36.dp, bottom = 24.dp)
-            )
-        }
+        // Add DetailsTopAppBar to Scaffold
+        DetailsTopAppBar(
+            state = scrollBehaviorState,
+            continentName = uiState.continentName,
+            onNavigateBack = navigateUp
+        )
 
         Spacer(Modifier.height(8.dp))
 
@@ -103,7 +94,7 @@ fun DetailsScreen(
             modifier = Modifier.weight(1f)
         )
 
-        if (uiState.isDialogOpen) {
+        if (uiState.openDialog) {
             DetailsDialogElement(
                 country = uiState.selectedCountry!!,
                 onDismissRequest = { viewModel.closeDetailsDialog() }
@@ -113,7 +104,39 @@ fun DetailsScreen(
 }
 
 @Composable
-fun CountryColumnList(
+private fun DetailsTopAppBar(
+    state: TopAppBarState,
+    continentName: String,
+    onNavigateBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    TopAppBar(
+        title = {
+            Text(
+                text = continentName,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        },
+        navigationIcon = {
+            IconButton(onClick = onNavigateBack) {
+                Icon(
+                    painter = rememberVectorPainter(AppIcons.ArrowBack),
+                    contentDescription = AppIcons.ArrowBack.name
+                )
+            }
+        },
+        scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(state),
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            titleContentColor = MaterialTheme.colorScheme.primary,
+        ),
+        modifier = modifier
+    )
+}
+
+@Composable
+private fun CountryColumnList(
     countriesList: List<Country>,
     onImageClicked: (String) -> Unit,
     onRead: (String) -> Unit,
@@ -298,3 +321,24 @@ private fun DetailsScreenPreview() {
         DetailsScreen()
     }
 }*/
+
+
+
+//Surface(
+//    color = Color.Transparent,
+//    modifier = Modifier
+//        .fillMaxWidth()
+//        .bottomShadow(
+//            height = 3.dp,
+//            color = Color.Black.copy(alpha = 0.1f)
+//        )
+//) {
+//    Text(
+//        text = uiState.continentName,
+//        style = MaterialTheme.typography.headlineMedium,
+//        fontWeight = FontWeight.SemiBold,
+//        fontStyle = FontStyle.Italic,
+//        textAlign = TextAlign.Center,
+//        modifier = Modifier.padding(top = 36.dp, bottom = 24.dp)
+//    )
+//}

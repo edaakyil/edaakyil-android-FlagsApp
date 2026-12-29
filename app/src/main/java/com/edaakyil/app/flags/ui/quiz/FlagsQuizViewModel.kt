@@ -2,10 +2,11 @@ package com.edaakyil.app.flags.ui.quiz
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.navigation.toRoute
 import com.edaakyil.app.flags.data.CountryRepository
 import com.edaakyil.app.flags.data.SCORE_INCREASE
 import com.edaakyil.app.flags.model.Country
-import com.edaakyil.app.flags.ui.navigation.QuizDestination
+import com.edaakyil.app.flags.ui.navigation.DetailsRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,10 +19,11 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class FlagsQuizViewModel @Inject constructor(
-    handle: SavedStateHandle,
+    savedStateHandle: SavedStateHandle,
     countryRepository: CountryRepository
 ) : ViewModel() {
-    private val continentCode: String = checkNotNull(handle[QuizDestination.continentCodeArg])
+    private val route = savedStateHandle.toRoute<DetailsRoute>()
+    private val continentCode: String = route.continentCode
     private val countries = countryRepository.getCountriesByContinentCode(continentCode)
 
     private lateinit var selectedCountry: Country
@@ -137,5 +139,9 @@ class FlagsQuizViewModel @Inject constructor(
                 isQuizEnded = isQuizEnded
             )
         }
+    }
+
+    fun onBookmarked() {
+        TODO()
     }
 }

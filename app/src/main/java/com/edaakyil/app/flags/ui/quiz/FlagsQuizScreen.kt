@@ -35,7 +35,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,6 +53,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.data.flagUri
@@ -66,7 +66,7 @@ fun FlagsQuizScreen(
     modifier: Modifier = Modifier,
     viewModel: FlagsQuizViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -80,9 +80,7 @@ fun FlagsQuizScreen(
         Spacer(Modifier.height(12.dp))
 
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
+            modifier = Modifier.fillMaxWidth().weight(1f),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -109,11 +107,11 @@ fun FlagsQuizScreen(
                 flagUri = uiState.currentCountry.flagUri,
                 totalQuestionCount = uiState.totalQuestionCount,
                 currentQuestionNumber = uiState.currentQuestionNumber,
-                isBookmarked = false,
-                onBookmarkIconClicked = {},
+                isBookmarked = uiState.isBookmarked,
+                onBookmarked = { viewModel.onBookmarked() },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f, fill = false) // Kısa ekranlarda taşma yerine esneme
+                    .weight(1f, fill = false) // Stretching instead of overflowing on small screens
             )
 
             OptionsGroup(
@@ -231,7 +229,7 @@ private fun QuestionCard(
     totalQuestionCount: Int,
     currentQuestionNumber: Int,
     isBookmarked: Boolean,
-    onBookmarkIconClicked: () -> Unit,
+    onBookmarked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -259,7 +257,7 @@ private fun QuestionCard(
                     BookmarkButton(
                         iconSize = 30.dp,
                         isMarked = isBookmarked,
-                        onIconClicked = onBookmarkIconClicked
+                        onIconClicked = onBookmarked
                     )
 
                     Text(

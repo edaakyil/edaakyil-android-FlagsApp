@@ -10,8 +10,11 @@
     <string name="next">Next</string>
     <string name="cancel">Cancel</string>
     <string name="submit">Submit</string>
+    <string name="remove">Remove</string>
+    <string name="search">Search</string>
     <string name="forward">Forward</string>
     <string name="star_icon">Star Icon</string>
+    <string name="bookmark_icon">Bookmark Icon</string>
     <string name="speech_icon">Speech Icon</string>
     <string name="hamburger_menu">Hamburger Menu</string>
     <string name="number_of_countries">%d Countries</string>
@@ -20,14 +23,17 @@
     <string name="home_title">Home</string>
     <string name="greeting_message">Welcome To Our App</string>
 
+    <!-- Interests Screen -->
+    <string name="interests_title">Interests</string>
+
+    <!-- Details Menu Screen -->
+    <string name="details_menu_title">Details Menu</string>
+
     <!-- Details Screen -->
     <string name="details_title">Details</string>
     <string name="capital">Capital: %s</string>
     <string name="country_code">Country Code: %s</string>
     <string name="languages">Languages: %s</string>
-
-    <!-- Interests Screen -->
-    <string name="interests_title">Interests</string>
 
     <!-- Quiz Menu Screen -->
     <string name="quiz_menu_title">Quiz Time</string>
