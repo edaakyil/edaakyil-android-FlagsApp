@@ -18,21 +18,21 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.TopAppBarState
-import androidx.compose.material3.rememberTopAppBarState
+import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -58,22 +58,21 @@ import com.edaakyil.app.flags.ui.util.rememberTextToSpeech
 
 @Composable
 fun DetailsScreen(
-    navigateUp: () -> Unit,  //onNavigateBack
+    navigateUp: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DetailsViewModel = hiltViewModel()
 ) {
     val uiState: DetailsUiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val scrollBehaviorState = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val tts = rememberTextToSpeech(languageTag = "en")
-    val scrollBehaviorState = rememberTopAppBarState()
-
 
     Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier.nestedScroll(scrollBehaviorState.nestedScrollConnection),
     ) {
         // Add DetailsTopAppBar to Scaffold
         DetailsTopAppBar(
-            state = scrollBehaviorState,
+            scrollBehavior = scrollBehaviorState,
             continentName = uiState.continentName,
             onNavigateBack = navigateUp
         )
@@ -105,19 +104,13 @@ fun DetailsScreen(
 
 @Composable
 private fun DetailsTopAppBar(
-    state: TopAppBarState,
+    scrollBehavior: TopAppBarScrollBehavior,
     continentName: String,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    TopAppBar(
-        title = {
-            Text(
-                text = continentName,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        },
+    CenterAlignedTopAppBar(
+        title = { Text(text = continentName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         navigationIcon = {
             IconButton(onClick = onNavigateBack) {
                 Icon(
@@ -126,7 +119,7 @@ private fun DetailsTopAppBar(
                 )
             }
         },
-        scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(state),
+        scrollBehavior = scrollBehavior,
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             titleContentColor = MaterialTheme.colorScheme.primary,
