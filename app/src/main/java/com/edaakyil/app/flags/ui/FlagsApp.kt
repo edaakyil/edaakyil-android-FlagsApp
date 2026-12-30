@@ -67,7 +67,7 @@ fun FlagsApp() {
                 navController = navController,
                 onOpenDrawer = { scope.launch { drawerState.open() } },
                 currentDestination = navBackStackEntry?.destination,
-                onNavigateTopLevel = onNavigateTopLevel,
+                onNavigateTopLevel = onNavigateTopLevel
             )
         }
     }
@@ -80,4 +80,3 @@ private fun FlagsAppPreview() {
         FlagsApp()
     }
 }
-

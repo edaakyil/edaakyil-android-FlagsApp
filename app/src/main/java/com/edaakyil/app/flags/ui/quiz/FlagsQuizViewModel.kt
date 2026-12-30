@@ -2,8 +2,9 @@ package com.edaakyil.app.flags.ui.quiz
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import com.edaakyil.app.flags.data.CountryRepository
+import com.edaakyil.app.flags.data.ICountryRepository
 import com.edaakyil.app.flags.data.SCORE_INCREASE
 import com.edaakyil.app.flags.model.Country
 import com.edaakyil.app.flags.ui.navigation.DetailsRoute
@@ -12,6 +13,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
@@ -20,66 +22,79 @@ import javax.inject.Inject
 @HiltViewModel
 class FlagsQuizViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    countryRepository: CountryRepository
+    private val countryRepository: ICountryRepository
 ) : ViewModel() {
     private val route = savedStateHandle.toRoute<DetailsRoute>()
     private val continentCode: String = route.continentCode
-    private val countries = countryRepository.getCountriesByContinentCode(continentCode)
 
-    private lateinit var selectedCountry: Country
+    private var countries: List<Country> = emptyList()
+    private var remainingCountries: ArrayDeque<Country> = ArrayDeque()
     private var correctOptionIndex: Int? = null
-    private var usedCountries: MutableSet<Country> = mutableSetOf()
-    //var userSelectedOptionIndex by mutableStateOf<Int?>(null)
-    //    private set
 
     /** Flags Quiz UI state */
-    private val _uiState = MutableStateFlow(
-        FlagsQuizUIState(
-            currentCountry = pickRandomCountry(),
-            totalQuestionCount = countries.size
-        )
-    )
+    private val _uiState = MutableStateFlow(FlagsQuizUIState())
     val uiState: StateFlow<FlagsQuizUIState> = _uiState.asStateFlow()
 
     init {
-        resetQuiz()
+        loadQuiz()
     }
 
-    private fun pickRandomCountry(): Country {
-        selectedCountry = countries.random()
+    private fun loadQuiz() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, isGameOver = false) }
 
-        return if (usedCountries.contains(selectedCountry)) {
-            pickRandomCountry()
-        } else {
-            usedCountries.add(selectedCountry)
-            selectedCountry
+            runCatching {
+                countryRepository.getCountriesByContinentCode(continentCode)
+            }.onSuccess { loadedCountries ->
+                countries = loadedCountries
+                if (countries.isEmpty()) {
+                    _uiState.value = FlagsQuizUIState(
+                        isLoading = false,
+                        errorMessage = "Bu kıta için ülke bulunamadı."
+                    )
+
+                    return@onSuccess
+                }
+
+                remainingCountries = ArrayDeque(countries.shuffled())
+                val firstCountry = remainingCountries.removeFirst()
+                val options = buildOptions(firstCountry)
+
+                _uiState.value = FlagsQuizUIState(
+                    isLoading = false,
+                    score = 0,
+                    currentCountry = firstCountry,
+                    currentOptions = options,
+                    totalQuestionCount = countries.size,
+                    currentQuestionNumber = 1
+                )
+            }.onFailure { throwable ->
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = throwable.message ?: "Countries could not be loaded."
+                    )
+                }
+            }
         }
     }
 
-    private fun getOptions(country: Country): List<String> {
-        val randomThree = countries
+    private fun buildOptions(country: Country): List<String> {
+        val distractors = countries
+            .asSequence()
             .filter { it.codes.alpha3 != country.codes.alpha3 }
             .shuffled()
             .take(3)
+            .toList()
 
-        val options = (randomThree + country).shuffled()
-            .also { correctOptionIndex = it.indexOf(country) }
-            .map { it.names.common }
-
-        return options
+        val optionsWithCountry = (distractors + country).shuffled()
+        correctOptionIndex = optionsWithCountry.indexOfFirst { it.codes.alpha3 == country.codes.alpha3 }
+        return optionsWithCountry.map { it.names.common }
     }
 
     /** Re-initializes the quiz data to restart the quiz. */
     fun resetQuiz() {
-        usedCountries.clear()
-        val country = pickRandomCountry()
-        val options = getOptions(country)
-
-        _uiState.value = FlagsQuizUIState(
-            currentCountry = country,
-            currentOptions = options,
-            totalQuestionCount = countries.size
-        )
+        loadQuiz()
     }
 
     /** Update the user's guess */
@@ -88,7 +103,7 @@ class FlagsQuizViewModel @Inject constructor(
             currentState.copy(
                 userSelectedOptionIndex = selectedOptionIndex,
                 isAnswerWrong = null,
-                isSubmitMessageEnabled = true
+                isSubmitMessageEnabled = selectedOptionIndex != null
             )
         }
     }
@@ -99,15 +114,20 @@ class FlagsQuizViewModel @Inject constructor(
      */
     fun checkUserGuess() {
         _uiState.update { currentState ->
-            if (_uiState.value.userSelectedOptionIndex == correctOptionIndex) {
-                val updatedScore = _uiState.value.score.plus(SCORE_INCREASE)
+            val selected = currentState.userSelectedOptionIndex ?: return@update currentState
+            val correct = correctOptionIndex ?: return@update currentState
+
+            if (selected == correct) {
                 currentState.copy(
-                    score = updatedScore,
+                    score = currentState.score + SCORE_INCREASE,
                     isAnswerWrong = false,
                     isSubmitMessageEnabled = false
                 )
             } else {
-                currentState.copy(isAnswerWrong = true)
+                currentState.copy(
+                    isAnswerWrong = true,
+                    isSubmitMessageEnabled = false
+                )
             }
         }
     }
@@ -118,30 +138,33 @@ class FlagsQuizViewModel @Inject constructor(
      */
     fun skipFlag() {
         _uiState.update { currentState ->
-            val newCountry = pickRandomCountry()
-            val newOptions = getOptions(newCountry)
+            if (remainingCountries.isEmpty()) {
+                return@update currentState.copy(
+                    isGameOver = true,
+                    isSubmitMessageEnabled = false
+                )
+            }
+
+            val nextCountry = remainingCountries.removeFirst()
+            val options = buildOptions(nextCountry)
 
             currentState.copy(
+                currentCountry = nextCountry,
+                currentOptions = options,
+                currentQuestionNumber = currentState.currentQuestionNumber + 1,
+                userSelectedOptionIndex = null,
                 isAnswerWrong = null,
                 isSubmitMessageEnabled = false,
-                isGameOver = usedCountries.size == countries.size,
-                currentCountry = newCountry,
-                currentOptions = newOptions,
-                currentQuestionNumber = currentState.currentQuestionNumber.inc(),
-                userSelectedOptionIndex = null
+                isGameOver = false
             )
         }
     }
 
     fun dismissExitQuizDialog(isQuizEnded: Boolean) {
-        _uiState.update { currentState ->
-            currentState.copy(
-                isQuizEnded = isQuizEnded
-            )
-        }
+        _uiState.update { it.copy(isQuizEnded = isQuizEnded) }
     }
 
     fun onBookmarked() {
-        TODO()
+        _uiState.update { it.copy(isBookmarked = !it.isBookmarked) }
     }
 }

@@ -3,7 +3,10 @@ package com.edaakyil.app.flags.ui.navigation
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -19,6 +22,7 @@ import com.edaakyil.app.flags.ui.quiz.CapitalsQuizScreen
 import com.edaakyil.app.flags.ui.quiz.FlagsQuizScreen
 import com.edaakyil.app.flags.ui.quiz.QuizMenuScreen
 import com.edaakyil.app.flags.ui.search.SearchScreen
+import com.edaakyil.app.flags.ui.search.SearchViewModel
 import com.edaakyil.app.flags.ui.settings.SettingsScreen
 
 @Composable
@@ -40,8 +44,9 @@ fun FlagsNavHost(
     ) {
         composable<HomeRoute> {
             MainChromeScaffold(
-                destination = AppDestinations.Home,
                 currentDestination = currentDestination,
+                topBarMode = TopBarMode.Title(AppDestinations.Home.titleResId),
+                showBottomBar = AppDestinations.Home.showBottomBar,
                 onOpenDrawer = onOpenDrawer,
                 onNavigate = onNavigateTopLevel
             ) { innerPadding ->
@@ -51,8 +56,9 @@ fun FlagsNavHost(
 
         composable<InfoRoute> {
             MainChromeScaffold(
-                destination = AppDestinations.Info,
                 currentDestination = currentDestination,
+                topBarMode = TopBarMode.Title(AppDestinations.Info.titleResId),
+                showBottomBar = AppDestinations.Info.showBottomBar,
                 onOpenDrawer = onOpenDrawer,
                 onNavigate = onNavigateTopLevel
             ) { innerPadding ->
@@ -60,10 +66,11 @@ fun FlagsNavHost(
             }
         }
 
-        composable<InfoRoute> {
+        composable<InterestsRoute> {
             MainChromeScaffold(
-                destination = AppDestinations.Interests,
                 currentDestination = currentDestination,
+                topBarMode = TopBarMode.Title(AppDestinations.Interests.titleResId),
+                showBottomBar = AppDestinations.Interests.showBottomBar,
                 onOpenDrawer = onOpenDrawer,
                 onNavigate = onNavigateTopLevel
             ) { innerPadding ->
@@ -72,13 +79,33 @@ fun FlagsNavHost(
         }
 
         composable<SearchRoute> {
-            SearchScreen()
+            val searchViewModel: SearchViewModel = hiltViewModel()
+            val query by searchViewModel.query.collectAsStateWithLifecycle()
+
+            MainChromeScaffold(
+                currentDestination = currentDestination,
+                topBarMode = TopBarMode.Search(
+                    query = query,
+                    onQueryRemove = searchViewModel::clearInput,
+                    onQueryChange = searchViewModel::onQueryChange,
+                    onSearchSubmit = searchViewModel::search
+                ),
+                showBottomBar = AppDestinations.Search.showBottomBar,
+                onOpenDrawer = onOpenDrawer,
+                onNavigate = onNavigateTopLevel
+            ) { innerPadding ->
+                SearchScreen(
+                    viewModel = searchViewModel,
+                    modifier = Modifier.padding(innerPadding)
+                )
+            }
         }
 
         composable<SettingsRoute> {
             MainChromeScaffold(
-                destination = AppDestinations.Settings,
                 currentDestination = currentDestination,
+                topBarMode = TopBarMode.Title(AppDestinations.Settings.titleResId),
+                showBottomBar = AppDestinations.Settings.showBottomBar,
                 onOpenDrawer = onOpenDrawer,
                 onNavigate = onNavigateTopLevel
             ) { innerPadding ->
@@ -88,8 +115,9 @@ fun FlagsNavHost(
 
         composable<DetailsMenuRoute> {
             MainChromeScaffold(
-                destination = AppDestinations.DetailsMenu,
                 currentDestination = currentDestination,
+                topBarMode = TopBarMode.Title(AppDestinations.DetailsMenu.titleResId),
+                showBottomBar = AppDestinations.DetailsMenu.showBottomBar,
                 onOpenDrawer = onOpenDrawer,
                 onNavigate = onNavigateTopLevel
             ) { innerPadding ->
@@ -106,8 +134,9 @@ fun FlagsNavHost(
 
         composable<QuizMenuRoute> {
             MainChromeScaffold(
-                destination = AppDestinations.QuizMenu,
                 currentDestination = currentDestination,
+                topBarMode = TopBarMode.Title(AppDestinations.QuizMenu.titleResId),
+                showBottomBar = AppDestinations.QuizMenu.showBottomBar,
                 onOpenDrawer = onOpenDrawer,
                 onNavigate = onNavigateTopLevel
             ) { innerPadding ->

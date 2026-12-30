@@ -32,6 +32,9 @@ fun MainScreenSlot(
     currentDestination: NavDestination?,
     onOpenDrawer: () -> Unit,
     onNavigate: (Any) -> Unit,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    onSearchSubmit: (String) -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
@@ -44,23 +47,24 @@ fun MainScreenSlot(
     Scaffold(
         modifier = modifier,
         topBar = {
-            if (destination.showTopBar) {
+            /*if (destination.showTopBar) {
                 AppTopBar(
-                    //destination = destination,
-                    showDrawer = destination.showDrawer,
-                    titleResId = destination.titleResId,
-                    onOpenDrawer = onOpenDrawer
+                    destination = destination,
+                    onOpenDrawer = onOpenDrawer,
+                    searchQuery = searchQuery,
+                    onSearchQueryChange = onSearchQueryChange,
+                    onSearchSubmit = onSearchSubmit
                 )
-            }
+            }*/
         },
         bottomBar = {
-            if (destination.showBottomBar) {
+            /*if (destination.showBottomBar) {
                 AppBottomBar(
                     items = items,
                     onNavigate = onNavigate,
                     currentDestination = currentDestination
                 )
-            }
+            }*/
         }
     ) { innerPadding ->
         Box(

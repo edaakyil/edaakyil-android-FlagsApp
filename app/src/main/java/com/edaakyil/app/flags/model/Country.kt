@@ -1,5 +1,6 @@
 package com.edaakyil.app.flags.model
 
+import com.edaakyil.app.flags.data.ASSET_IMAGES_ROOT
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -40,6 +41,9 @@ data class CountryCodes(
 
 @Serializable
 data class ElevationPoint(val name: String, val height: Double)
+
+val Country.flagUri: String
+    get() = "$ASSET_IMAGES_ROOT/countries/${codes.alpha3.lowercase()}.svg"
 
 //@Serializable
 //data class Flags(

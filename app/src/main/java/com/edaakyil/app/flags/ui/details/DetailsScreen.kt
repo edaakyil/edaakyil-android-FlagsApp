@@ -1,23 +1,18 @@
 package com.edaakyil.app.flags.ui.details
 
 import android.speech.tts.TextToSpeech
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.text.InlineTextContent
-import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -30,28 +25,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.Placeholder
-import androidx.compose.ui.text.PlaceholderVerticalAlign
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.compose.AsyncImage
-import com.edaakyil.app.flags.R
-import com.edaakyil.app.flags.data.flagUri
 import com.edaakyil.app.flags.model.Country
 import com.edaakyil.app.flags.model.CountryCodes
 import com.edaakyil.app.flags.model.Names
+import com.edaakyil.app.flags.ui.components.CountryRow
+import com.edaakyil.app.flags.ui.components.DetailsDialogElement
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 import com.edaakyil.app.flags.ui.util.AppIcons
 import com.edaakyil.app.flags.ui.util.rememberTextToSpeech
@@ -109,6 +97,8 @@ private fun DetailsTopAppBar(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val shape = RoundedCornerShape(12.dp)
+
     CenterAlignedTopAppBar(
         title = { Text(text = continentName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         navigationIcon = {
@@ -120,11 +110,32 @@ private fun DetailsTopAppBar(
             }
         },
         scrollBehavior = scrollBehavior,
+        //expandedHeight = 96.dp,
+        windowInsets = TopAppBarDefaults.windowInsets.add(
+            WindowInsets(top = 16.dp)
+        ),
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
             titleContentColor = MaterialTheme.colorScheme.primary,
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            //scrolledContainerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f)
         ),
         modifier = modifier
+            //.bottomShadow(height = 5.dp, color = Color.Black.copy(alpha = 0.2f))
+            //.dropShadow(
+            //    shape = RectangleShape,
+            //    shadow = Shadow(
+            //    radius = 0.dp,
+            //    spread = 1.dp,
+            //    alpha = 0.2f,
+            //    offset = DpOffset(x = 0.1.dp, y = 0.8.dp)
+            //    )
+            //)
+            .shadow(
+                elevation = 4.dp,
+                shape = shape,
+                clip = false
+            )
+            .clip(shape)
     )
 }
 
@@ -139,7 +150,10 @@ private fun CountryColumnList(
         contentPadding = PaddingValues(top = 16.dp, bottom = 40.dp, start = 16.dp, end = 16.dp),
         modifier = modifier.fillMaxSize()
     ) {
-        itemsIndexed(countriesList) { index, country ->
+        itemsIndexed(
+            items = countriesList,
+            key = { _, country -> country.codes.alpha3 }
+        ) { index, country ->
             CountryRow(
                 country = country,
                 onCountryNameRead = { onRead(country.names.common) },
@@ -152,130 +166,8 @@ private fun CountryColumnList(
                 HorizontalDivider(
                     color = Color(0xFFD0C6D2),
                     thickness = 1.dp,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    modifier = Modifier.padding(vertical = 12.dp)
                 )
-            }
-        }
-    }
-}
-
-@Composable
-private fun CountryRow(
-    country: Country,
-    onImageClicked: () -> Unit,
-    onCountryNameRead: () -> Unit,
-    onCapitalNameRead: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val volumeId = "volumeIcon"
-    val countryTitle = buildAnnotatedString {
-        append(country.names.common)
-        append(" ")
-        appendInlineContent(volumeId, "[volume]")
-    }
-
-    val inlineContent = mapOf(
-        volumeId to InlineTextContent(
-            placeholder = Placeholder(
-                width = 24.sp,
-                height = 24.sp,
-                placeholderVerticalAlign = PlaceholderVerticalAlign.Center
-            )
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.volume_up),
-                contentDescription = stringResource(R.string.speech_icon),
-                tint = Color(0xFF242127),
-                modifier = Modifier.fillMaxSize()
-            )
-
-            //Icon(
-            //    painter = painterResource(R.drawable.volume_up),
-            //    contentDescription = stringResource(R.string.speech_icon),
-            //    modifier = Modifier.size(28.dp)
-            //)
-        }
-    )
-
-    Row(
-        modifier = modifier.fillMaxHeight(),
-        verticalAlignment = Alignment.Top
-    ) {
-        AsyncImage(
-            model = country.flagUri,
-            contentDescription = country.names.common,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .width(104.dp)
-                //.fillMaxWidth()
-                .clickable(role = Role.Image, onClick = onImageClicked)
-                //.shadow(elevation = 2.dp)
-        )
-
-        Spacer(Modifier.width(16.dp))
-
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.Start,
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            /*FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier
-                    .clickable(role = Role.Tab, onClick = onCountryNameRead)
-                    .padding(bottom = 8.dp)
-            ) {
-                Text(
-                    text = country.names.common,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontSize = 20.sp,
-                    lineHeight = 28.sp,
-                    maxLines = 2,
-                    //fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF242127),
-                )
-
-                Icon(
-                    painter = painterResource(R.drawable.volume_up),
-                    contentDescription = stringResource(R.string.speech_icon),
-                    modifier = Modifier.size(28.dp)
-                )
-            }*/
-
-            Text(
-                text = countryTitle,
-                inlineContent = inlineContent,
-                style = MaterialTheme.typography.headlineSmall,
-                fontSize = 20.sp,
-                lineHeight = 28.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                color = Color(0xFF242127),
-                modifier = Modifier
-                    .clickable(role = Role.Tab, onClick = onCountryNameRead)
-                    .padding(bottom = 8.dp)
-            )
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.clickable(role = Role.Tab, onClick = onCapitalNameRead)
-            ) {
-                Text(
-                    text = stringResource(R.string.capital, country.capital ?: "_"),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = Color(0xFF514A55)
-                )
-
-                if (!country.capital.isNullOrEmpty()) {
-                    Icon(
-                        painter = painterResource(R.drawable.volume_up),
-                        contentDescription = stringResource(R.string.speech_icon),
-                        tint = Color(0xFF514A55),
-                        modifier = Modifier.size(16.dp)
-                        //.animateIcon()
-                    )
-                }
             }
         }
     }

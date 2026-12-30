@@ -3,31 +3,30 @@ package com.edaakyil.app.flags.ui.components
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination
-import com.edaakyil.app.flags.ui.navigation.AppDestination
 import com.edaakyil.app.flags.ui.navigation.AppDestinations
+import com.edaakyil.app.flags.ui.navigation.TopBarMode
 
 @Composable
 fun MainChromeScaffold(
-    destination: AppDestination,
+    topBarMode: TopBarMode,
+    showBottomBar: Boolean,
     currentDestination: NavDestination?,
     onOpenDrawer: () -> Unit,
     onNavigate: (Any) -> Unit,
-    content: @Composable (PaddingValues) -> Unit
+    modifier: Modifier = Modifier,
+    content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
         topBar = {
-            if (destination.showTopBar) {
-                AppTopBar(
-                    //destination = destination,
-                    showDrawer = destination.showDrawer,
-                    titleResId = destination.titleResId,
-                    onOpenDrawer = onOpenDrawer
-                )
-            }
+            AppTopBar(
+                mode = topBarMode,
+                onOpenDrawer = onOpenDrawer
+            )
         },
         bottomBar = {
-            if (destination.showBottomBar) {
+            if (showBottomBar) {
                 AppBottomBar(
                     items = AppDestinations.bottomBarItems,
                     onNavigate = onNavigate,
@@ -35,6 +34,7 @@ fun MainChromeScaffold(
                 )
             }
         },
+        modifier = modifier,
         content = content
     )
 }

@@ -27,8 +27,10 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -56,7 +58,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.edaakyil.app.flags.R
-import com.edaakyil.app.flags.data.flagUri
+import com.edaakyil.app.flags.model.flagUri
 import com.edaakyil.app.flags.ui.components.BookmarkButton
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
@@ -74,137 +76,173 @@ fun FlagsQuizScreen(
             .fillMaxSize()
             .statusBarsPadding()
             .safeDrawingPadding()
-            //.verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp)
     ) {
         Spacer(Modifier.height(12.dp))
 
-        Column(
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = stringResource(R.string.game_score, uiState.score),
-                    style = MaterialTheme.typography.titleLarge
+            Text(
+                text = stringResource(R.string.game_score, uiState.score),
+                style = MaterialTheme.typography.titleLarge
+            )
+
+            IconButton(onClick = { viewModel.dismissExitQuizDialog(true) }) {
+                Icon(
+                    painter = painterResource(R.drawable.exit_line_regular),
+                    contentDescription = stringResource(R.string.exit),
+                    modifier = Modifier.size(30.dp)
                 )
+            }
+        }
 
-                IconButton(onClick = { viewModel.dismissExitQuizDialog(true) }) {
-                    Icon(
-                        painter = painterResource(R.drawable.exit_line_regular),
-                        contentDescription = stringResource(R.string.exit),
-                        modifier = Modifier.size(30.dp)
-                    )
+        when {
+            uiState.isLoading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
                 }
             }
 
-            QuestionCard(
-                flagUri = uiState.currentCountry.flagUri,
-                totalQuestionCount = uiState.totalQuestionCount,
-                currentQuestionNumber = uiState.currentQuestionNumber,
-                isBookmarked = uiState.isBookmarked,
-                onBookmarked = { viewModel.onBookmarked() },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f, fill = false) // Stretching instead of overflowing on small screens
-            )
-
-            OptionsGroup(
-                options = uiState.currentOptions,
-                enabled = uiState.isAnswerWrong != false,
-                selectedOptionIndex = uiState.userSelectedOptionIndex,
-                onOptionSelected = { viewModel.updateUserAnswer(it) },
-                modifier = Modifier
-                    .align(Alignment.Start)
-                    .padding(top = 4.dp)
-            )
-        }
-
-        //when (uiState.isAnswerWrong) {
-        //    true -> Text(text = "Wrong answer")
-        //    false -> Text(text = "You got it. Go to new question.")
-        //    else -> Spacer(Modifier.height(32.dp))
-        //}
-
-        Box(
-            contentAlignment = Alignment.CenterStart,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 32.dp)
-        ) {
-            AnimatedContent(
-                label = "AnswerFeedbackAnimation",
-                targetState = uiState.isAnswerWrong,
-                transitionSpec = {
-                    (fadeIn(animationSpec = tween(220)) +
-                            slideInVertically(animationSpec = tween(220)) { height -> height / 3 })
-                        .togetherWith(
-                            fadeOut(animationSpec = tween(160)) +
-                                    slideOutVertically(animationSpec = tween(160)) { height -> -height / 4 }
+            uiState.errorMessage != null -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Text(
+                            text = uiState.errorMessage.orEmpty(),
+                            style = MaterialTheme.typography.bodyLarge,
+                            textAlign = TextAlign.Center
                         )
-                }
-            ) { isAnswerWrong ->
-                when (isAnswerWrong) {
-                    true -> Text(
-                        text = "Wrong answer",
-                        color = MaterialTheme.colorScheme.onErrorContainer,
-                        style = MaterialTheme.typography.bodyLarge, //titleMedium
-                        fontSize = 18.sp,
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .fillMaxWidth()
-                            .wrapContentSize()
-                            .clip(MaterialTheme.shapes.medium)
-                            .border(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.error.copy(alpha = 0.35f),
-                                shape = RoundedCornerShape(12.dp)
-                            )
-                            .background(
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f)
-                            )
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                    )
-                    false -> Text(
-                        text = "You got it. Go to next question.",
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontSize = 18.sp,
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .fillMaxWidth()
-                            .wrapContentSize()
-                            .clip(MaterialTheme.shapes.medium)
-                            .border(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
-                                shape = RoundedCornerShape(12.dp)
-                            )
-                            .background(
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                            )
-                            .padding(horizontal = 16.dp, vertical = 10.dp)
-                    )
-                    null -> Spacer(Modifier.height(32.dp))
+                        Button(onClick = { viewModel.resetQuiz() }) {
+                            Text("Tekrar Dene")
+                        }
+                    }
                 }
             }
-        }
 
-        QuizControlButtons(
-            enabled = uiState.isSubmitMessageEnabled,
-            isAnswerWrong = uiState.isAnswerWrong,
-            onSkipButtonClicked = { viewModel.skipFlag() },
-            onSubmitButtonClicked = { viewModel.checkUserGuess() },
-            //onNextButtonClicked = { viewModel.continueToNextQuestion() },
-            modifier = Modifier.padding(bottom = 24.dp)
-        )
+            uiState.currentCountry != null -> {
+                val currentCountry = requireNotNull(uiState.currentCountry)
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    QuestionCard(
+                        flagUri = currentCountry.flagUri,
+                        totalQuestionCount = uiState.totalQuestionCount,
+                        currentQuestionNumber = uiState.currentQuestionNumber,
+                        isBookmarked = uiState.isBookmarked,
+                        onBookmarked = { viewModel.onBookmarked() },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false)
+                    )
+
+                    OptionsGroup(
+                        options = uiState.currentOptions,
+                        enabled = uiState.isAnswerWrong != false,
+                        selectedOptionIndex = uiState.userSelectedOptionIndex,
+                        onOptionSelected = { viewModel.updateUserAnswer(it) },
+                        modifier = Modifier
+                            .align(Alignment.Start)
+                            .padding(top = 4.dp)
+                    )
+                }
+
+                Box(
+                    contentAlignment = Alignment.CenterStart,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 32.dp)
+                ) {
+                    AnimatedContent(
+                        label = "AnswerFeedbackAnimation",
+                        targetState = uiState.isAnswerWrong,
+                        transitionSpec = {
+                            (fadeIn(animationSpec = tween(220)) +
+                                    slideInVertically(animationSpec = tween(220)) { height -> height / 3 })
+                                .togetherWith(
+                                    fadeOut(animationSpec = tween(160)) +
+                                            slideOutVertically(animationSpec = tween(160)) { height -> -height / 4 }
+                                )
+                        }
+                    ) { isAnswerWrong ->
+                        when (isAnswerWrong) {
+                            true -> Text(
+                                text = "Wrong answer",
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontSize = 18.sp,
+                                modifier = Modifier
+                                    .align(Alignment.Center)
+                                    .fillMaxWidth()
+                                    .wrapContentSize()
+                                    .clip(MaterialTheme.shapes.medium)
+                                    .border(
+                                        width = 1.dp,
+                                        color = MaterialTheme.colorScheme.error.copy(alpha = 0.35f),
+                                        shape = RoundedCornerShape(12.dp)
+                                    )
+                                    .background(
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f)
+                                    )
+                                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                            )
+
+                            false -> Text(
+                                text = "You got it. Go to next question.",
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontSize = 18.sp,
+                                modifier = Modifier
+                                    .align(Alignment.Center)
+                                    .fillMaxWidth()
+                                    .wrapContentSize()
+                                    .clip(MaterialTheme.shapes.medium)
+                                    .border(
+                                        width = 1.dp,
+                                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                                        shape = RoundedCornerShape(12.dp)
+                                    )
+                                    .background(
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                                    )
+                                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                            )
+
+                            null -> Spacer(Modifier.height(32.dp))
+                        }
+                    }
+                }
+
+                QuizControlButtons(
+                    enabled = uiState.isSubmitMessageEnabled,
+                    isAnswerWrong = uiState.isAnswerWrong,
+                    onSkipButtonClicked = { viewModel.skipFlag() },
+                    onSubmitButtonClicked = { viewModel.checkUserGuess() },
+                    modifier = Modifier.padding(bottom = 24.dp)
+                )
+            }
+        }
 
         if (uiState.isGameOver) {
             QuizFinalScoreDialog(
@@ -239,20 +277,16 @@ private fun QuestionCard(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-//                .padding(horizontal = 24.dp, vertical = 16.dp),
+            modifier = Modifier.fillMaxWidth()
         ) {
             Card(
                 modifier = modifier.fillMaxWidth(),
                 elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
             ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(end = 12.dp, start = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth().padding(end = 12.dp, start = 4.dp)
                 ) {
                     BookmarkButton(
                         iconSize = 30.dp,
@@ -269,7 +303,6 @@ private fun QuestionCard(
                             .clip(MaterialTheme.shapes.medium)
                             .background(MaterialTheme.colorScheme.surfaceTint)
                             .padding(horizontal = 12.dp, vertical = 4.dp)
-                            //.align(Alignment.End)
                     )
                 }
             }
@@ -321,9 +354,10 @@ private fun OptionsGroup(
         modifier = modifier.selectableGroup()
     ) {
         options.forEachIndexed { index, option ->
+            val labelText = labels.getOrNull(index)?.let { "$it." } ?: "${index + 1}."
             OptionButton(
                 text = option,
-                label = "${labels[index]}.",
+                label = labelText,
                 enabled = enabled,
                 isSelected = index == selectedOptionIndex,
                 onOptionSelected = { onOptionSelected(index) }

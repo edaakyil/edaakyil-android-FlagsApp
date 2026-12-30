@@ -1,5 +1,6 @@
 package com.edaakyil.app.flags.ui.quiz
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,9 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.paddingFromBaseline
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -24,16 +27,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.draw.innerShadow
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.edaakyil.app.flags.R
-import com.edaakyil.app.flags.data.imageContinentOnGlobeUri
 import com.edaakyil.app.flags.model.Continent
+import com.edaakyil.app.flags.model.imageContinentOnGlobeUri
 import com.edaakyil.app.flags.ui.components.ShadowedAsyncImage
 import com.edaakyil.app.flags.ui.components.ShadowedIcon
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
@@ -52,7 +60,7 @@ fun QuizMenuScreen(
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Card(modifier = Modifier.fillMaxWidth()) {
+        OutlinedCard(modifier = Modifier.fillMaxWidth()) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -98,37 +106,53 @@ fun ContinentOptionElement(
     onPreviousButtonClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = continent.name,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.paddingFromBaseline(bottom = 24.dp)
-        )
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-
-            IconButton(
-                onClick = onPreviousButtonClicked,
-                modifier = Modifier.size(36.dp)
-            ) {
-                ShadowedIcon(
-                    painter = painterResource(R.drawable.arrow_back_ios),
-                    contentDescription = stringResource(R.string.back)
-                )
-            }
-
-            ShadowedAsyncImage(
-                model = continent.imageContinentOnGlobeUri,
-                contentDescription = continent.name,
-                modifier = Modifier.weight(1f).height(120.dp)
+    ElevatedCard(
+        modifier = modifier
+            .dropShadow(
+                shape = CardDefaults.elevatedShape,
+                shadow = Shadow(radius = 0.dp, spread = 2.dp, alpha = 0.2f, offset = DpOffset(x = 0.1.dp, y = 0.1.dp))
             )
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(12.dp)
+                .background(color = CardDefaults.elevatedCardColors().containerColor)
+                .innerShadow(
+                    shape = CardDefaults.elevatedShape,
+                    shadow = Shadow(radius = 0.dp, spread = 3.dp, alpha = 0.3f, offset = DpOffset(x = 0.1.dp, y = 0.1.dp))
+                )
+                .clip(CardDefaults.elevatedShape)
+        ) {
+            Text(
+                text = continent.name,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.paddingFromBaseline(bottom = 8.dp, top = 36.dp)
+            )
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.padding(all = 16.dp)
+            ) {
+
+                IconButton(
+                    onClick = onPreviousButtonClicked,
+                    modifier = Modifier.size(36.dp)
+                ) {
+                    ShadowedIcon(
+                        painter = painterResource(R.drawable.arrow_back_ios),
+                        contentDescription = stringResource(R.string.back)
+                    )
+                }
+
+                ShadowedAsyncImage(
+                    model = continent.imageContinentOnGlobeUri,
+                    contentDescription = continent.name,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(120.dp)
+                )
 
 //            AsyncImage(
 //                model = continent.imageContinentOnGlobeUri,
@@ -136,15 +160,16 @@ fun ContinentOptionElement(
 //                modifier = Modifier.weight(1f).height(120.dp)
 //            )
 
-            IconButton(
-                onClick = onNextButtonClicked,
-                modifier = Modifier.size(36.dp)
-            ) {
-                ShadowedIcon(
-                    scaleX = -1f,
-                    painter = painterResource(R.drawable.arrow_back_ios),
-                    contentDescription = stringResource(R.string.forward),
-                )
+                IconButton(
+                    onClick = onNextButtonClicked,
+                    modifier = Modifier.size(36.dp)
+                ) {
+                    ShadowedIcon(
+                        scaleX = -1f,
+                        painter = painterResource(R.drawable.arrow_back_ios),
+                        contentDescription = stringResource(R.string.forward),
+                    )
+                }
             }
         }
     }

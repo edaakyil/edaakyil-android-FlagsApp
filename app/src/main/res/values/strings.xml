@@ -57,6 +57,9 @@
 
     <!-- Search Screen -->
     <string name="search_title">Search</string>
+    <string name="search_prompt">Search by entering a country name or code.</string>
+    <string name="error_prompt">Sorry. Something\'s went wrong.</string>
+    <string name="search_no_results">No results found for \"%1$s\".</string>
 
     <!-- Info Screen -->
     <string name="info_title">Info Screen</string>

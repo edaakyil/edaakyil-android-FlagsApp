@@ -1,4 +1,4 @@
-package com.edaakyil.app.flags.ui.search
+package com.edaakyil.app.flags.ui.search.alternative
 /*
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column

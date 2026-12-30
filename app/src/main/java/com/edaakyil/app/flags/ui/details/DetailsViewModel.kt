@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.edaakyil.app.flags.data.ContinentRepository
-import com.edaakyil.app.flags.data.CountryRepository
+import com.edaakyil.app.flags.data.ICountryRepository
 import com.edaakyil.app.flags.ui.navigation.DetailsRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
@@ -21,7 +21,7 @@ import javax.inject.Inject
 class DetailsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val continentRepository: ContinentRepository,
-    private val countryRepository: CountryRepository,
+    private val countryRepository: ICountryRepository,
 ) : ViewModel() {
     private val route = savedStateHandle.toRoute<DetailsRoute>()
     private val continentCode: String = route.continentCode

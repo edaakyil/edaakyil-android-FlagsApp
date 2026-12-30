@@ -16,8 +16,7 @@ data class AppDestination(
     val showTopBar: Boolean = false,
     val showDrawer: Boolean = false,
     val showBottomBar: Boolean = false,
-    val showInBottomBar: Boolean = false,
-    val isSearchBar: Boolean = false
+    val showInBottomBar: Boolean = false
 )
 
 object AppDestinations {
@@ -57,14 +56,15 @@ object AppDestinations {
         routeClass = SearchRoute::class,
         titleResId = R.string.search_title,
         iconResId = R.drawable.search,
+        showTopBar = true,
         showDrawer = true,
         showBottomBar = true,
-        isSearchBar = true
+        showInBottomBar = true,
     )
 
     val Settings = AppDestination(
         route = SettingsRoute,
-        routeClass = SearchRoute::class,
+        routeClass = SettingsRoute::class,
         titleResId = R.string.settings_title,
         iconResId = R.drawable.settings,
         showTopBar = true,
