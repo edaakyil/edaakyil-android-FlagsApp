@@ -12,7 +12,7 @@ import javax.inject.Singleton
 class OrganizationRepository @Inject constructor(
     private val json: Json,
     @ApplicationContext private val context: Context,
-    private val countryRepository: ICountryRepository
+    private val countryRepository: CountryRepository
 ) {
     val organizations: List<Organization> by lazy {
         context.assets.open(ASSET_ORGANIZATIONS_DATA)

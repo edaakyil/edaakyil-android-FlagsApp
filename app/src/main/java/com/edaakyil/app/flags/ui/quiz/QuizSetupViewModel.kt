@@ -11,7 +11,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class QuizMenuViewModel @Inject constructor(
+class QuizSetupViewModel @Inject constructor(
     continentRepository: ContinentRepository
 ) : ViewModel() {
     val continentsList: List<Continent> = continentRepository.continents

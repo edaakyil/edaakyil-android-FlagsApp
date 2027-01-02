@@ -13,17 +13,17 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.collections.associateBy
 
-interface ICountryRepository {
+interface CountryRepository {
     suspend fun getAllCountries(): List<Country>
     suspend fun getCountryByCode(alpha3: String): Country?
     suspend fun getCountriesByContinentCode(continentCode: String): List<Country>
 }
 
 @Singleton
-class CountryRepository @Inject constructor(
+class CountryRepositoryImpl @Inject constructor(
     private val json: Json,
     @ApplicationContext private val context: Context
-) : ICountryRepository {
+) : CountryRepository {
 
     private val mutex = Mutex()
     private var cache: CountryCache? = null

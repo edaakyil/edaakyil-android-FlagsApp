@@ -9,7 +9,7 @@ import com.edaakyil.app.flags.model.Country
 import com.edaakyil.app.flags.model.flagUri
 
 @Composable
-fun CountryFlag(
+fun CountryFlagImage(
     country: Country,
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Fit,

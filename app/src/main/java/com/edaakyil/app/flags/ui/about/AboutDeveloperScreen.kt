@@ -1,4 +1,4 @@
-package com.edaakyil.app.flags.ui.aboutme
+package com.edaakyil.app.flags.ui.about
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -60,7 +60,7 @@ private object Contacts {
 }
 
 @Composable
-fun InfoScreen(modifier: Modifier = Modifier) {
+fun AboutDeveloperScreen(modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
 
     Column(
@@ -186,8 +186,8 @@ private fun ContactIcon(
 
 @Preview(device = Devices.PIXEL, showSystemUi = true)
 @Composable
-private fun InfoScreenPreview() {
+private fun AboutDeveloperScreenPreview() {
     FlagsTheme {
-        InfoScreen()
+        AboutDeveloperScreen()
     }
 }

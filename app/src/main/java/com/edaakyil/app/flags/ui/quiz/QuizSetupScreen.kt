@@ -47,10 +47,10 @@ import com.edaakyil.app.flags.ui.components.ShadowedIcon
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
-fun QuizMenuScreen(
+fun QuizSetupScreen(
     onStartQuiz: (Int, String) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: QuizMenuViewModel = hiltViewModel()
+    viewModel: QuizSetupViewModel = hiltViewModel()
 ) {
     val quizTypes = listOf("Flags", "Capitals")
     var quizTypeIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -199,9 +199,9 @@ fun SingleChoiceSegmentedButton(
 
 @Preview
 @Composable
-private fun QuizMenuScreenPreview() {
+private fun QuizSetupScreenPreview() {
     FlagsTheme {
-        QuizMenuScreen(
+        QuizSetupScreen(
             onStartQuiz = { _, _ -> }
         )
     }

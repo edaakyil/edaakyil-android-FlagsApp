@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.InlineTextContent
-import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,14 +25,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.model.Country
+import com.edaakyil.app.flags.ui.util.annotatedString
+import com.edaakyil.app.flags.ui.util.inlineContent
 
 @Composable
 fun CountryRow(
@@ -44,7 +42,7 @@ fun CountryRow(
     onCapitalNameRead: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val volumeId = "volumeIcon"
+    /*val volumeId = "volumeIcon"
     val countryTitle = buildAnnotatedString {
         append(country.names.common)
         append(" ")
@@ -72,13 +70,13 @@ fun CountryRow(
             //    modifier = Modifier.size(28.dp)
             //)
         }
-    )
+    )*/
 
     Row(
         modifier = modifier.fillMaxHeight(),
         verticalAlignment = Alignment.Top
     ) {
-        CountryFlag(
+        CountryFlagImage(
             country = country,
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -124,8 +122,19 @@ fun CountryRow(
             }*/
 
             Text(
-                text = countryTitle,
-                inlineContent = inlineContent,
+                text = annotatedString(text = country.names.common, iconId = "volumeIcon", alternateText = "volume"),
+                inlineContent = inlineContent(
+                    iconId = "volumeIcon",
+                    painter = painterResource(R.drawable.volume_up),
+                    iconContentDescription = stringResource(R.string.speech_icon),
+                    iconWidth = 24.sp,
+                    iconHeight = 24.sp,
+                    iconTint = Color(0xFF242127),
+                    placeholderVerticalAlign = PlaceholderVerticalAlign.Center,
+                    modifier= Modifier
+                        .clickable(role = Role.Tab, onClick = onCountryNameRead)
+                        .padding(bottom = 8.dp)
+                ),
                 style = MaterialTheme.typography.headlineSmall,
                 fontSize = 20.sp,
                 lineHeight = 28.sp,

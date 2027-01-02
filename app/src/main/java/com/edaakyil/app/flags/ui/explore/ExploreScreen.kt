@@ -1,4 +1,4 @@
-package com.edaakyil.app.flags.ui.details
+package com.edaakyil.app.flags.ui.explore
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -19,7 +19,7 @@ import com.edaakyil.app.flags.ui.components.ContinentCard
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
-fun DetailsMenuScreen(
+fun ExploreScreen(
     onContinentClicked: (String) -> Unit,
     modifier: Modifier = Modifier,
     continents: List<Continent> = ContinentRepository().continents
@@ -134,8 +134,8 @@ fun StaticContinentGrid(
 
 @Preview(device = PIXEL_XL)
 @Composable
-private fun DetailsMenuScreenPreview() {
+private fun ExploreScreenPreview() {
     FlagsTheme {
-        DetailsMenuScreen({})
+        ExploreScreen({})
     }
 }

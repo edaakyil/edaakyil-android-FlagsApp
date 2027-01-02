@@ -37,7 +37,7 @@ fun AppDrawer() {
         )
 
         NavigationDrawerItem(
-            label = { Text(stringResource(id = R.string.details_menu_title)) },
+            label = { Text(stringResource(id = R.string.explore_title)) },
             icon = { Icon(painterResource(R.drawable.list_alt_filled), null) },
             selected = false,
             onClick = { /*TODO*/ },

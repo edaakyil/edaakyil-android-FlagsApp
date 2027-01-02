@@ -4,10 +4,11 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import com.edaakyil.app.flags.data.ICountryRepository
+import com.edaakyil.app.flags.data.BookmarkRepository
+import com.edaakyil.app.flags.data.CountryRepository
 import com.edaakyil.app.flags.data.SCORE_INCREASE
 import com.edaakyil.app.flags.model.Country
-import com.edaakyil.app.flags.ui.navigation.DetailsRoute
+import com.edaakyil.app.flags.ui.navigation.QuizRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,11 +21,12 @@ import javax.inject.Inject
  * ViewModel containing the app data and methods to process the data
  */
 @HiltViewModel
-class FlagsQuizViewModel @Inject constructor(
+class FlagQuizViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val countryRepository: ICountryRepository
+    private val countryRepository: CountryRepository,
+    private val bookmarkRepository: BookmarkRepository
 ) : ViewModel() {
-    private val route = savedStateHandle.toRoute<DetailsRoute>()
+    private val route = savedStateHandle.toRoute<QuizRoute>()
     private val continentCode: String = route.continentCode
 
     private var countries: List<Country> = emptyList()
@@ -32,11 +34,12 @@ class FlagsQuizViewModel @Inject constructor(
     private var correctOptionIndex: Int? = null
 
     /** Flags Quiz UI state */
-    private val _uiState = MutableStateFlow(FlagsQuizUIState())
-    val uiState: StateFlow<FlagsQuizUIState> = _uiState.asStateFlow()
+    private val _uiState = MutableStateFlow(FlagQuizUIState())
+    val uiState: StateFlow<FlagQuizUIState> = _uiState.asStateFlow()
 
     init {
         loadQuiz()
+        observeBookmarks()
     }
 
     private fun loadQuiz() {
@@ -48,7 +51,7 @@ class FlagsQuizViewModel @Inject constructor(
             }.onSuccess { loadedCountries ->
                 countries = loadedCountries
                 if (countries.isEmpty()) {
-                    _uiState.value = FlagsQuizUIState(
+                    _uiState.value = FlagQuizUIState(
                         isLoading = false,
                         errorMessage = "Bu kıta için ülke bulunamadı."
                     )
@@ -60,14 +63,16 @@ class FlagsQuizViewModel @Inject constructor(
                 val firstCountry = remainingCountries.removeFirst()
                 val options = buildOptions(firstCountry)
 
-                _uiState.value = FlagsQuizUIState(
-                    isLoading = false,
-                    score = 0,
-                    currentCountry = firstCountry,
-                    currentOptions = options,
-                    totalQuestionCount = countries.size,
-                    currentQuestionNumber = 1
-                )
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        score = 0,
+                        currentCountry = firstCountry,
+                        currentOptions = options,
+                        totalQuestionCount = countries.size,
+                        currentQuestionNumber = 1
+                    )
+                }
             }.onFailure { throwable ->
                 _uiState.update {
                     it.copy(
@@ -76,6 +81,17 @@ class FlagsQuizViewModel @Inject constructor(
                     )
                 }
             }
+        }
+    }
+
+    private fun observeBookmarks() {
+        viewModelScope.launch {
+            bookmarkRepository.observeBookmarkedCountryCodes()
+                .collect { codes ->
+                    _uiState.update { currentState ->
+                        currentState.copy(bookmarkedCountryCodes = codes)
+                    }
+                }
         }
     }
 
@@ -96,6 +112,8 @@ class FlagsQuizViewModel @Inject constructor(
     fun resetQuiz() {
         loadQuiz()
     }
+
+    fun isBookmarked(alpha3: String): Boolean = alpha3 in _uiState.value.bookmarkedCountryCodes
 
     /** Update the user's guess */
     fun updateUserAnswer(selectedOptionIndex: Int?) {
@@ -164,7 +182,9 @@ class FlagsQuizViewModel @Inject constructor(
         _uiState.update { it.copy(isQuizEnded = isQuizEnded) }
     }
 
-    fun onBookmarked() {
-        _uiState.update { it.copy(isBookmarked = !it.isBookmarked) }
+    fun toggleBookmark(alpha3: String) {
+        viewModelScope.launch {
+            bookmarkRepository.toggleBookmark(alpha3)
+        }
     }
 }

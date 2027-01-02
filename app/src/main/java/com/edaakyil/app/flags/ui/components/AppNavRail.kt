@@ -15,8 +15,8 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.ui.navigation.AppDestination
-import com.edaakyil.app.flags.ui.navigation.AppDestinations.Info
-import com.edaakyil.app.flags.ui.navigation.InfoRoute
+import com.edaakyil.app.flags.ui.navigation.AppDestinations.DeveloperCard
+import com.edaakyil.app.flags.ui.navigation.DeveloperCardRoute
 
 @Composable
 fun AppNavRail(
@@ -57,15 +57,15 @@ fun AppNavRail(
         HorizontalDivider()
 
         NavigationRailItem(
-            selected = currentDestination?.hasRoute(InfoRoute::class) == true,
+            selected = currentDestination?.hasRoute(DeveloperCardRoute::class) == true,
             alwaysShowLabel = false,
-            onClick = { onNavigate(Info.route!!) },
-            label = { Text(stringResource(Info.titleResId)) },
+            onClick = { onNavigate(DeveloperCard.route!!) },
+            label = { Text(stringResource(DeveloperCard.titleResId)) },
             icon = {
-                Info.iconResId?.let { resId ->
+                DeveloperCard.iconResId?.let { resId ->
                     Icon(
                         painter = painterResource(resId),
-                        contentDescription = stringResource(Info.titleResId)
+                        contentDescription = stringResource(DeveloperCard.titleResId)
                     )
                 }
             }

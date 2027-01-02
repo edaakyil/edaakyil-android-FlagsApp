@@ -5,7 +5,7 @@ import com.edaakyil.app.flags.model.Country
 /**
  * Data class that represents the quiz UI state
  */
-data class FlagsQuizUIState(
+data class FlagQuizUIState(
     val score: Int = 0,
     val currentCountry: Country? = null,
     val currentOptions: List<String> = emptyList(),
@@ -15,8 +15,8 @@ data class FlagsQuizUIState(
     val isAnswerWrong: Boolean? = null,
     val isGameOver: Boolean = false,
     val isSubmitMessageEnabled: Boolean = false,
-    val isBookmarked: Boolean = false,
     val isQuizEnded: Boolean = false,
     val isLoading: Boolean = true,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val bookmarkedCountryCodes: Set<String> = emptySet()
 )

@@ -63,10 +63,10 @@ import com.edaakyil.app.flags.ui.components.BookmarkButton
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 
 @Composable
-fun FlagsQuizScreen(
+fun FlagQuizScreen(
     onExitQuiz: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: FlagsQuizViewModel = hiltViewModel()
+    viewModel: FlagQuizViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -128,7 +128,7 @@ fun FlagsQuizScreen(
                             textAlign = TextAlign.Center
                         )
                         Button(onClick = { viewModel.resetQuiz() }) {
-                            Text("Tekrar Dene")
+                            Text(stringResource(R.string.try_again))
                         }
                     }
                 }
@@ -136,11 +136,13 @@ fun FlagsQuizScreen(
 
             uiState.currentCountry != null -> {
                 val currentCountry = requireNotNull(uiState.currentCountry)
+                val currentCountryCode = currentCountry.codes.alpha3
+                //val isBookmarked = rememberSaveable(currentCountryCode, uiState.bookmarkedCountryCodes) {
+                //    currentCountryCode in uiState.bookmarkedCountryCodes
+                //}
 
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
+                    modifier = Modifier.fillMaxWidth().weight(1f),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -148,8 +150,8 @@ fun FlagsQuizScreen(
                         flagUri = currentCountry.flagUri,
                         totalQuestionCount = uiState.totalQuestionCount,
                         currentQuestionNumber = uiState.currentQuestionNumber,
-                        isBookmarked = uiState.isBookmarked,
-                        onBookmarked = { viewModel.onBookmarked() },
+                        isBookmarked = viewModel.isBookmarked(currentCountryCode),
+                        onBookmarkClicked = { viewModel.toggleBookmark(currentCountryCode) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f, fill = false)
@@ -267,7 +269,7 @@ private fun QuestionCard(
     totalQuestionCount: Int,
     currentQuestionNumber: Int,
     isBookmarked: Boolean,
-    onBookmarked: () -> Unit,
+    onBookmarkClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -291,7 +293,7 @@ private fun QuestionCard(
                     BookmarkButton(
                         iconSize = 30.dp,
                         isMarked = isBookmarked,
-                        onIconClicked = onBookmarked
+                        onIconClicked = onBookmarkClicked
                     )
 
                     Text(
@@ -415,8 +417,8 @@ private fun OptionButton(
 
 @Preview
 @Composable
-private fun FlagsQuizScreenPreview() {
+private fun FlagQuizScreenPreview() {
     FlagsTheme {
-        FlagsQuizScreen(onExitQuiz = {})
+        FlagQuizScreen(onExitQuiz = {})
     }
 }

@@ -17,7 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,7 +28,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.edaakyil.app.flags.R
 import com.edaakyil.app.flags.model.Country
 import com.edaakyil.app.flags.ui.components.CountryRow
-import com.edaakyil.app.flags.ui.components.DetailsDialogElement
+import com.edaakyil.app.flags.ui.components.CountryDetailDialog
+import com.edaakyil.app.flags.ui.util.rememberTextToSpeech
 
 @Composable
 fun SearchScreen(
@@ -38,7 +39,9 @@ fun SearchScreen(
 ) {
     val uiState = viewModel.uiState
     val query by viewModel.query.collectAsStateWithLifecycle()
-    var selectedCountry by remember { mutableStateOf<Country?>(null) }
+    var selectedCountry by rememberSaveable { mutableStateOf<Country?>(null) }
+    //val bookmarkedCodes by viewModel.bookmarkedCountryCodes.collectAsStateWithLifecycle()
+    val tts = rememberTextToSpeech(languageTag = "en")
 
     val trimmedQuery = query.trim()
 
@@ -53,7 +56,7 @@ fun SearchScreen(
                 )
             is SearchUiState.Loading ->
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-            is SearchUiState.NotFount ->
+            is SearchUiState.NotFound ->
                 SearchEmptyState(
                     message = stringResource(R.string.search_no_results, trimmedQuery),
                     modifier = Modifier
@@ -109,8 +112,11 @@ fun SearchScreen(
     }
 
     selectedCountry?.let { country ->
-        DetailsDialogElement(
+        CountryDetailDialog(
+            isBookmarked = viewModel.isBookmarked(selectedCountry!!.codes.alpha3),
             country = country,
+            onBookmarkedClicked = viewModel::toggleBookmark,
+            onRead = { text -> viewModel.readText(text, tts) },
             onDismissRequest = { selectedCountry = null }
         )
     }

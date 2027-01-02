@@ -9,6 +9,8 @@
     <string name="skip">Skip</string>
     <string name="next">Next</string>
     <string name="cancel">Cancel</string>
+    <string name="clean">Clean</string>
+    <string name="check">Check</string>
     <string name="submit">Submit</string>
     <string name="remove">Remove</string>
     <string name="search">Search</string>
@@ -18,39 +20,46 @@
     <string name="speech_icon">Speech Icon</string>
     <string name="hamburger_menu">Hamburger Menu</string>
     <string name="number_of_countries">%d Countries</string>
+    <string name="unexpected_error_message">An unexpected error occurred.</string>
+    <string name="try_again">Try Again</string>
+    <string name="countries_load_error">Countries could not be loaded</string>
 
     <!-- Home Screen -->
     <string name="home_title">Home</string>
     <string name="greeting_message">Welcome To Our App</string>
 
-    <!-- Interests Screen -->
-    <string name="interests_title">Interests</string>
+    <!-- Bookmarks Screen -->
+    <string name="bookmarks_title">Bookmarks</string>
+    <string name="saved_countries">Saved Countries</string>
+    <string name="remove_from_list">Remove from the list</string>
+    <string name="add_bookmark">You can add a bookmark</string>
+    <string name="no_countries_added">No countries have been recorded yet</string>
 
-    <!-- Details Menu Screen -->
-    <string name="details_menu_title">Details Menu</string>
+    <!-- Explore Screen -->
+    <string name="explore_title">Explore</string>
 
-    <!-- Details Screen -->
-    <string name="details_title">Details</string>
+    <!-- Countries Screen -->
+    <string name="countries_title">Countries</string>
     <string name="capital">Capital: %s</string>
     <string name="country_code">Country Code: %s</string>
     <string name="languages">Languages: %s</string>
 
-    <!-- Quiz Menu Screen -->
+    <!-- Country Detail Screen -->
+    <string name="country_detail_title">Countries</string>
+
+    <!-- Quiz Setup Screen -->
     <string name="quiz_menu_title">Quiz Time</string>
     <string name="start_quiz">Let\'s start</string>
 
-    <!-- Quiz Screen -->
+    <!-- Quiz Screens -->
     <string name="quiz_title">Quiz</string>
+    <string name="flag_quiz_title">Flag Quiz</string>
+    <string name="congratulations">Congratulations!</string>
     <string name="game_score">Score: %d</string>
     <string name="game_count">%d / 10</string>
+    <string name="you_scored">"You scored: %d"</string>
     <string name="exit_quiz">Exit the quiz</string>
     <string name="exit_quiz_message">Are you sure you want to finish the exam?</string>
-
-    <!-- Flags Quiz Screen -->
-    <string name="flags_quiz_title">Flags Quiz</string>
-    <string name="congratulations">Congratulations!</string>
-    <string name="you_scored">"You scored: %d"</string>
-    <string name="try_again">Try Again</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Settings</string>
@@ -61,7 +70,7 @@
     <string name="error_prompt">Sorry. Something\'s went wrong.</string>
     <string name="search_no_results">No results found for \"%1$s\".</string>
 
-    <!-- Info Screen -->
+    <!-- About Developer Screen -->
     <string name="info_title">Info Screen</string>
     <string name="developer_name">Eda Akyıl</string>
     <string name="developer_title">Android Developer</string>

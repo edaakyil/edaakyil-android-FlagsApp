@@ -1,6 +1,5 @@
-package com.edaakyil.app.flags.ui.details
+package com.edaakyil.app.flags.ui.explore
 
-import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +22,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,18 +39,18 @@ import com.edaakyil.app.flags.model.Country
 import com.edaakyil.app.flags.model.CountryCodes
 import com.edaakyil.app.flags.model.Names
 import com.edaakyil.app.flags.ui.components.CountryRow
-import com.edaakyil.app.flags.ui.components.DetailsDialogElement
+import com.edaakyil.app.flags.ui.components.CountryDetailDialog
 import com.edaakyil.app.flags.ui.theme.FlagsTheme
 import com.edaakyil.app.flags.ui.util.AppIcons
 import com.edaakyil.app.flags.ui.util.rememberTextToSpeech
 
 @Composable
-fun DetailsScreen(
+fun CountriesScreen(
     navigateUp: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: DetailsViewModel = hiltViewModel()
+    viewModel: CountriesViewModel = hiltViewModel()
 ) {
-    val uiState: DetailsUiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val uiState: CountriesUiState by viewModel.uiState.collectAsStateWithLifecycle()
     val scrollBehaviorState = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val tts = rememberTextToSpeech(languageTag = "en")
 
@@ -59,7 +59,7 @@ fun DetailsScreen(
         modifier = modifier.nestedScroll(scrollBehaviorState.nestedScrollConnection),
     ) {
         // Add DetailsTopAppBar to Scaffold
-        DetailsTopAppBar(
+        CountriesScreenTopBar(
             scrollBehavior = scrollBehaviorState,
             continentName = uiState.continentName,
             onNavigateBack = navigateUp
@@ -70,20 +70,21 @@ fun DetailsScreen(
         CountryColumnList(
             countriesList = uiState.countries,
             onImageClicked = { code -> viewModel.openDetailsDialog(code) },
-            onRead = { text ->
-                tts?.speak(
-                    text,
-                    TextToSpeech.QUEUE_FLUSH,
-                    null,
-                    text
-                )
-            },
+            onRead = { text -> viewModel.readText(text, tts) },
             modifier = Modifier.weight(1f)
         )
 
         if (uiState.openDialog) {
-            DetailsDialogElement(
+            val code = uiState.selectedCountry!!.codes.alpha3
+            val isBookmarked = rememberSaveable(code, uiState.bookmarkedCountryCodes) {
+                code in uiState.bookmarkedCountryCodes
+            }
+
+            CountryDetailDialog(
+                isBookmarked = isBookmarked,
                 country = uiState.selectedCountry!!,
+                onBookmarkedClicked = { viewModel.toggleBookmark(code) },
+                onRead = { text -> viewModel.readText(text, tts) },
                 onDismissRequest = { viewModel.closeDetailsDialog() }
             )
         }
@@ -91,7 +92,7 @@ fun DetailsScreen(
 }
 
 @Composable
-private fun DetailsTopAppBar(
+private fun CountriesScreenTopBar(
     scrollBehavior: TopAppBarScrollBehavior,
     continentName: String,
     onNavigateBack: () -> Unit,
@@ -175,7 +176,7 @@ private fun CountryColumnList(
 
 @Preview
 @Composable
-private fun CountryDetailsCardPreview() {
+private fun CountriesCardPreview() {
     val country = Country(
         codes = CountryCodes(alpha2 = "AR", alpha3 = "ARG"),
         names = Names(common = "United States Minor Outlying Islands", official = "Argentine Republic"),

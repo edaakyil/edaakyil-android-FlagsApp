@@ -6,13 +6,13 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 //import javax.inject.Singleton
 
-interface ISearchRepository {
+interface SearchRepository {
     suspend fun searchCountries(query: String): List<Country>
 }
 
-class SearchRepository @Inject constructor(
-    private val countryRepository: ICountryRepository
-) : ISearchRepository {
+class SearchRepositoryImpl @Inject constructor(
+    private val countryRepository: CountryRepository
+) : SearchRepository {
 
     override suspend fun searchCountries(query: String): List<Country> =
         withContext(Dispatchers.IO) {

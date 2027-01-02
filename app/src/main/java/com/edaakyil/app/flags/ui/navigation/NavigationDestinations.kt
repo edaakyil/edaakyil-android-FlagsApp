@@ -31,19 +31,19 @@ object AppDestinations {
         showInBottomBar = true,
     )
 
-    val Interests = AppDestination(
-        route = InterestsRoute,
-        routeClass = InterestsRoute::class,
-        titleResId = R.string.interests_title,
+    val Bookmarks = AppDestination(
+        route = BookmarksRoute,
+        routeClass = BookmarksRoute::class,
+        titleResId = R.string.bookmarks_title,
         iconResId = R.drawable.bookmark,
         showTopBar = true,
         showDrawer = true,
         showBottomBar = true,
     )
 
-    val Info = AppDestination(
-        route = InfoRoute,
-        routeClass = InfoRoute::class,
+    val DeveloperCard = AppDestination(
+        route = DeveloperCardRoute,
+        routeClass = DeveloperCardRoute::class,
         titleResId = R.string.info_title,
         iconResId = R.drawable.info,
         showTopBar = true,
@@ -72,10 +72,10 @@ object AppDestinations {
         showBottomBar = true,
     )
 
-    val DetailsMenu = AppDestination(
-        route = DetailsMenuRoute,
-        routeClass = DetailsMenuRoute::class,
-        titleResId = R.string.details_menu_title,
+    val Explore = AppDestination(
+        route = ExploreRoute,
+        routeClass = ExploreRoute::class,
+        titleResId = R.string.explore_title,
         iconResId = R.drawable.list_alt,
         showTopBar = true,
         showDrawer = true,
@@ -83,16 +83,23 @@ object AppDestinations {
         showInBottomBar = true
     )
 
-    val Details = AppDestination(
+    val Countries = AppDestination(
         route = null,
-        routeClass = DetailsRoute::class,
-        titleResId = R.string.details_title,
+        routeClass = CountriesRoute::class,
+        titleResId = R.string.countries_title,
         showTopBar = false, // It has its own TopAppBar
     )
 
-    val QuizMenu = AppDestination(
-        route = QuizMenuRoute,
-        routeClass = QuizMenuRoute::class,
+    val CountryDetail = AppDestination(
+        route = null,
+        routeClass = CountryDetailRoute::class,
+        titleResId = R.string.countries_title,
+        showTopBar = false,
+    )
+
+    val QuizSetup = AppDestination(
+        route = QuizSetupRoute,
+        routeClass = QuizSetupRoute::class,
         titleResId = R.string.quiz_menu_title,
         iconResId = R.drawable.quiz,
         showTopBar = true,
@@ -110,24 +117,25 @@ object AppDestinations {
 
     val all: List<AppDestination> = listOf(
         Home,
-        Info,
-        Interests,
+        DeveloperCard,
+        Bookmarks,
         Search,
         Settings,
-        DetailsMenu,
-        Details,
-        QuizMenu,
+        Explore,
+        Countries,
+        CountryDetail,
+        QuizSetup,
         Quiz
     )
 
     val drawerItems: List<AppDestination> = listOf(
         Home,
         Search,
-        Interests,
-        DetailsMenu,
-        QuizMenu,
+        Bookmarks,
+        Explore,
+        QuizSetup,
         Settings,
-        Info,
+        DeveloperCard,
     )
 
     /*val drawerItems: List<AppDestination>
@@ -144,14 +152,15 @@ object AppDestinations {
 }
 
 @Serializable data object HomeRoute
-@Serializable data object InfoRoute
-@Serializable data object InterestsRoute
+@Serializable data object DeveloperCardRoute
+@Serializable data object BookmarksRoute
 @Serializable data object SettingsRoute
-@Serializable data object QuizMenuRoute
-@Serializable data object DetailsMenuRoute
+@Serializable data object QuizSetupRoute
+@Serializable data object ExploreRoute
 @Serializable data class SearchRoute(val initialQuery: String? = null)
 @Serializable data class QuizRoute(val quizType: Int, val continentCode: String)
-@Serializable data class DetailsRoute(val continentCode: String)
+@Serializable data class CountriesRoute(val continentCode: String)
+@Serializable data class CountryDetailRoute(val countryCode: String)
 
 /*
 interface NavigationDestination {
