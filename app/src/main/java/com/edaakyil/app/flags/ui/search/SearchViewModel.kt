@@ -1,18 +1,23 @@
 package com.edaakyil.app.flags.ui.search
 
+import android.speech.tts.TextToSpeech
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.edaakyil.app.flags.data.ISearchRepository
+import com.edaakyil.app.flags.data.BookmarkRepository
+import com.edaakyil.app.flags.data.SearchRepository
 import com.edaakyil.app.flags.model.Country
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
@@ -21,22 +26,31 @@ sealed interface SearchUiState {
     data object Idle : SearchUiState
     data object Error : SearchUiState
     data object Loading : SearchUiState
-    data class NotFount(val query: String) : SearchUiState
+    data class NotFound(val query: String) : SearchUiState
     data class Success(val results: List<Country>) : SearchUiState
 }
 
 @HiltViewModel
 class SearchViewModel @Inject constructor(
-    private val searchRepository: ISearchRepository
+    private val searchRepository: SearchRepository,
+    private val bookmarkRepository: BookmarkRepository
 ) : ViewModel() {
 
-    var uiState: SearchUiState by mutableStateOf(SearchUiState.Idle)
-        private set
+    private var searchJob: Job? = null
 
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
 
-    private var searchJob: Job? = null
+    val bookmarkedCountryCodes: StateFlow<Set<String>> = bookmarkRepository
+        .observeBookmarkedCountryCodes()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptySet()
+        )
+
+    var uiState: SearchUiState by mutableStateOf(SearchUiState.Idle)
+        private set
 
     private suspend fun executeSearch(rawQuery: String) {
         val trimmed = rawQuery.trim()
@@ -51,11 +65,24 @@ class SearchViewModel @Inject constructor(
                 uiState = if (it.isNotEmpty())
                     SearchUiState.Success(it)
                 else
-                    SearchUiState.NotFount(trimmed)
+                    SearchUiState.NotFound(trimmed)
             }
             .onFailure {
                 uiState = SearchUiState.Error
             }
+    }
+
+    fun isBookmarked(alpha3: String): Boolean = alpha3 in bookmarkedCountryCodes.value
+
+    fun observeIsBookmarked(alpha3: String): StateFlow<Boolean> {
+        val normalized = alpha3.trim().uppercase()
+        return bookmarkedCountryCodes
+            .map { codes -> normalized in codes }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = normalized in bookmarkedCountryCodes.value
+            )
     }
 
     fun onQueryChange(newQuery: String) {
@@ -80,6 +107,20 @@ class SearchViewModel @Inject constructor(
         uiState = SearchUiState.Idle
     }
 
+    fun toggleBookmark(alpha3: String) {
+        viewModelScope.launch {
+            bookmarkRepository.toggleBookmark(alpha3)
+        }
+    }
+
+    fun readText(text: String, tts: TextToSpeech?) {
+        tts?.speak(
+            text,
+            TextToSpeech.QUEUE_FLUSH,
+            null,
+            text
+        )
+    }
 }
 
 

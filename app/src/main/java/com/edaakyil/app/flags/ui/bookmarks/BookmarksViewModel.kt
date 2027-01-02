@@ -19,6 +19,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.text.Collator
+import java.util.Locale
 import javax.inject.Inject
 
 private sealed interface CountriesLoadResult {
@@ -26,16 +28,16 @@ private sealed interface CountriesLoadResult {
     data class Failure(val throwable: Throwable) : CountriesLoadResult
 }
 
-data class BookmarkedCountryUi(
-    val country: Country,
-    val continentName: String
+data class ContinentBookmarksGroup(
+    val continentName: String,
+    val countries: List<Country>
 )
 
 sealed interface BookmarksUiState {
     data object Empty : BookmarksUiState
     data object Loading : BookmarksUiState
     data class Error(val message: String? = null) : BookmarksUiState
-    data class Success(val items: List<BookmarkedCountryUi>) : BookmarksUiState
+    data class Success(val groups: List<ContinentBookmarksGroup>) : BookmarksUiState
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -70,6 +72,10 @@ class BookmarksViewModel @Inject constructor(
                 .flowOn(Dispatchers.IO)
         }
 
+    private val textCollator: Collator = Collator.getInstance(Locale.getDefault()).apply {
+        strength = Collator.PRIMARY
+    }
+
     val uiState: StateFlow<BookmarksUiState> = combine(
         countriesResultFlow,
         bookmarkRepository.observeBookmarkedCountryCodes()
@@ -80,41 +86,30 @@ class BookmarksViewModel @Inject constructor(
             }
 
             is CountriesLoadResult.Success -> {
-                val bookmarkedItems = loadResult.countries
+                val groupedItems: List<ContinentBookmarksGroup> = loadResult.countries
                     .filter { country ->
                         country.codes.alpha3.trim().uppercase() in bookmarkedCountryCodes
                     }
-                    .map { country ->
-                        val continentCode = country.continentCode.trim().uppercase()
-                        val continentName = continentRepository.getNameByCode(continentCode)
-                            ?: continentCode
-
-                        BookmarkedCountryUi(
-                            country = country,
-                            continentName = continentName
+                    .groupBy { country ->
+                        val code = country.continentCode.trim().uppercase()
+                        continentRepository.getNameByCode(code) ?: code
+                    }
+                    .map { (continentName, countriesInContinent) ->
+                        ContinentBookmarksGroup(
+                            continentName = continentName,
+                            countries = countriesInContinent.sortedWith { a, b ->
+                                textCollator.compare(a.names.common, b.names.common)
+                            }
                         )
                     }
-
-                /*val sortedItems = bookmarkedItems.sortedWith(
-                    compareBy<BookmarkedCountryUi> { item ->
-                        continentOrder[item.country.continentCode.trim().uppercase()] ?: Int.MAX_VALUE
-                    }.thenBy { item ->
-                        item.country.names.common.lowercase()
+                    .sortedWith { a, b ->
+                        textCollator.compare(a.continentName, b.continentName)
                     }
-                )*/
 
-                val sortedItems = bookmarkedItems.sortedWith(
-                    compareBy<BookmarkedCountryUi> { item ->
-                        item.continentName.lowercase()
-                    }.thenBy { item ->
-                        item.country.names.common.lowercase()
-                    }
-                )
-
-                if (sortedItems.isEmpty()) {
+                if (groupedItems.isEmpty()) {
                     BookmarksUiState.Empty
                 } else {
-                    BookmarksUiState.Success(items = sortedItems)
+                    BookmarksUiState.Success(groups = groupedItems)
                 }
             }
         }

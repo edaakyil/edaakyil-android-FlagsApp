@@ -108,16 +108,27 @@ private fun BookmarksContent(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(
-                        items = uiState.items,
-                        key = { it.country.codes.alpha3 }
-                    ) { item ->
-                        BookmarkedCountryRow(
-                            country = item.country,
-                            continentName = item.continentName,
-                            onClick = { onCountryClick(item.country.codes.alpha3) },
-                            onRemoveClick = { onToggleBookmark(item.country.codes.alpha3) }
-                        )
+                    uiState.groups.forEach { group ->
+                        item(key = "header_${group.continentName}") {
+                            Text(
+                                text = group.continentName,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(top = 8.dp, bottom = 2.dp)
+                            )
+                        }
+
+                        items(
+                            items = group.countries,
+                            key = { it.codes.alpha3 }
+                        ) { country ->
+                            BookmarkedCountryRow(
+                                country = country,
+                                continentName = group.continentName,
+                                onClick = { onCountryClick(country.codes.alpha3) },
+                                onRemoveClick = { onToggleBookmark(country.codes.alpha3) }
+                            )
+                        }
                     }
                 }
             }
